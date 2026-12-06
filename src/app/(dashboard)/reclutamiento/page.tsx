@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { Briefcase, Plus, Users } from 'lucide-react';
 import { EvaluacionesLider } from '@/components/reclutamiento/evaluaciones-lider';
+import { formatearFecha } from '@/lib/utils';
 
 const ESTADO_LABEL: Record<string, string> = { abierta: 'Abierta', pausada: 'En pausa', cancelada: 'Cancelada', cubierta: 'Cubierto', cerrada: 'Cerrada' };
 const ESTADO_CLASE: Record<string, string> = {
@@ -85,14 +86,17 @@ export default async function ReclutamientoPage() {
                 <p className="font-medium text-marmol-800">{v.titulo}</p>
                 <p className="text-xs text-marmol-400 mt-0.5">
                   {v.cargo?.nombre ?? 'Sin cargo'}
-                  {v.lider_solicitante?.nombre_completo ? ` · Solicita: ${v.lider_solicitante.nombre_completo}` : ''} · Abierta el {v.fecha_apertura}
-                  {v.fecha_cierre ? ` · Cerrada el ${v.fecha_cierre}` : ''}
+                  {v.lider_solicitante?.nombre_completo ? ` · Solicita: ${v.lider_solicitante.nombre_completo}` : ''} · Abierta el {formatearFecha(v.fecha_apertura)}
+                  {v.fecha_cierre ? ` · Cerrada el ${formatearFecha(v.fecha_cierre)}` : ''}
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs text-marmol-400">
-                  {v.postulaciones?.[0]?.count ?? 0} candidato{(v.postulaciones?.[0]?.count ?? 0) === 1 ? '' : 's'}
-                </span>
+                {/* El líder solo puede leer los candidatos que le asignaron: el total le saldría en cero. */}
+                {perfil.rol === 'admin_th' && (
+                  <span className="text-xs text-marmol-400">
+                    {v.postulaciones?.[0]?.count ?? 0} candidato{(v.postulaciones?.[0]?.count ?? 0) === 1 ? '' : 's'}
+                  </span>
+                )}
                 <span className={`text-xs font-medium rounded-full px-2.5 py-1 ${ESTADO_CLASE[v.estado]}`}>
                   {ESTADO_LABEL[v.estado]}
                 </span>

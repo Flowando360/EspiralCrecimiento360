@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2, Plus } from 'lucide-react';
 import { registrarSeguimientoSer, eliminarSeguimientoSer } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/guia-flow/seguimiento-actions';
+import { formatearFecha } from '@/lib/utils';
 
 export interface SeguimientoSerVista {
   id: string;
@@ -118,7 +119,7 @@ export function SeguimientoSer({
             <li key={s.id} className="rounded-lg border border-marmol-200 p-3 space-y-1.5">
               <div className="flex items-start justify-between gap-2">
                 <p className="text-xs text-marmol-500">
-                  {s.fecha}
+                  {formatearFecha(s.fecha)}
                   {s.registrado_por_nombre ? ` · ${s.registrado_por_nombre}` : ''}
                   {s.proxima_revision ? ` · próxima revisión ${s.proxima_revision}` : ''}
                 </p>

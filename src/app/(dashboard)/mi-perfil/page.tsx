@@ -5,6 +5,7 @@ import { createClient, createAdminClient } from '@/lib/supabase/server';
 import { obtenerUrlFirmadaDocumentoColaborador } from '@/lib/supabase/storage';
 import { SemaforoBadge } from '@/components/espiral-crecimiento/semaforo-badge';
 import { formatearFecha } from '@/lib/utils';
+import { TextoInforme } from '@/components/ui/texto-informe';
 import { EmptyState } from '@/components/ui/empty-state';
 import { User, HeartPulse, Paperclip } from 'lucide-react';
 import { FechasPersonalesForm } from '@/components/espiral-crecimiento/fechas-personales-form';
@@ -189,7 +190,7 @@ export default async function MiPerfilPage() {
         <div className="card p-5">
           <h3 className="font-display font-semibold text-secundario mb-2">Mi Guía del Flow</h3>
           {ser.informe_colaborador ? (
-            <p className="text-sm text-marmol-700 whitespace-pre-wrap">{ser.informe_colaborador}</p>
+            <TextoInforme texto={ser.informe_colaborador} className="text-sm text-marmol-700" />
           ) : (
             <p className="text-sm text-marmol-400">
               Ya completaste tu Guía del Flow — tu informe de desarrollo se está generando, revisa de nuevo en un

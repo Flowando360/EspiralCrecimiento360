@@ -14,7 +14,7 @@ interface Paso {
 function pasosPorRol(rol: string): Paso[] {
   const comunes: Paso[] = [
     {
-      titulo: 'Bienvenida a Espiral de Crecimiento 360°',
+      titulo: 'Te damos la bienvenida a Espiral de Crecimiento 360°',
       texto:
         'Aquí cada persona tiene una ficha con cuatro dimensiones: Ser, Saber, Hacer y Deber. Sirve para acompañar el crecimiento, no para juzgar. Te mostramos en un minuto dónde está todo.',
     },

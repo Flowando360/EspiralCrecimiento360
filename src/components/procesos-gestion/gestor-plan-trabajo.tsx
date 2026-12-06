@@ -23,6 +23,7 @@ import {
   estaAtrasada,
   formatoPesos,
 } from '@/lib/plan-trabajo/catalogos';
+import { formatearFecha } from '@/lib/utils';
 
 export interface ActividadVista {
   id: string;
@@ -351,8 +352,8 @@ function FilaActividad({ a, puedeEditar, responsables, aliados, anio, hoy }: { a
             {atrasada && <span className="text-xs rounded-full px-2 py-0.5 font-medium bg-red-100 text-bajo">Atrasada</span>}
           </div>
           <p className="text-xs text-marmol-500">
-            {etiqueta(TIPOS_ACTIVIDAD, a.tipo)} · {etiqueta(SISTEMAS, a.sistema)} · Programada {a.fecha_programada}
-            {a.fecha_ejecutada ? ` · Ejecutada ${a.fecha_ejecutada}` : ''}
+            {etiqueta(TIPOS_ACTIVIDAD, a.tipo)} · {etiqueta(SISTEMAS, a.sistema)} · Programada {formatearFecha(a.fecha_programada)}
+            {a.fecha_ejecutada ? ` · Ejecutada ${formatearFecha(a.fecha_ejecutada)}` : ''}
           </p>
           <p className="text-xs text-marmol-400">
             {a.responsable ? `Responsable: ${a.responsable}` : 'Sin responsable'}

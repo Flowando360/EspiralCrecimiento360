@@ -31,7 +31,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        'card p-4',
+        'card p-4 relative',
         destacado && 'border-l-4',
         destacado && tono === 'bajo' && 'border-l-bajo bg-bajo/5',
         destacado && tono === 'medio' && 'border-l-medio bg-medio/5'
@@ -41,13 +41,13 @@ export function StatCard({
         <p className="text-xs font-medium text-marmol-500 flex items-center gap-1">
           {label}
           {info && (
-            <span className="relative group inline-flex">
+            <span className="group inline-flex">
               <button type="button" aria-label={`¿Qué mide «${label}»?`} className="text-marmol-300 hover:text-flow-600 focus:text-flow-600 outline-none">
                 <Info size={12} />
               </button>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute left-0 top-full z-20 mt-1 w-60 rounded-lg bg-secundario text-white text-[11px] font-normal leading-snug p-2.5 shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+                className="pointer-events-none absolute inset-x-2 top-10 z-20 rounded-lg bg-secundario text-white text-[11px] font-normal leading-snug p-2.5 shadow-lg hidden group-hover:block group-focus-within:block"
               >
                 {info}
               </span>

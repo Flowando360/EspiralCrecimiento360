@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
-import { guardarRespuesta, guardarBorrador, enviarValoracion } from '@/app/(dashboard)/espiral-crecimiento/evaluar/actions';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { guardarBorrador, enviarValoracion } from '@/app/(dashboard)/espiral-crecimiento/evaluar/actions';
 import { cn } from '@/lib/utils';
 import { Check, Lock, Save, Send } from 'lucide-react';
 import { EvidenciasItem } from '@/components/espiral-crecimiento/evidencias-item';
@@ -19,6 +19,14 @@ interface Criterio {
   nivel: number;
   criterio: string;
 }
+
+type RespuestaPendiente = {
+  evaluacionItemId: string;
+  nota: number | null;
+  noAplica: boolean;
+  observacion?: string;
+  resultadoReal?: string;
+};
 
 type Bloque =
   | 'competencias_organizacionales'
@@ -84,7 +92,11 @@ export function FormularioEvaluacion({
   const [resultadosReales, setResultadosReales] = useState<Record<string, string>>(
     Object.fromEntries(Object.entries(respuestasIniciales).map(([k, v]) => [k, v.resultadoReal ?? '']))
   );
-  const [, startTransition] = useTransition();
+  // Autoguardado por lotes: lo que se marca mientras hay un envío en curso sale junto en el siguiente,
+  // para que responder rápido no deje una fila de peticiones que se pierde al cerrar la página.
+  const pendientes = useRef(new Map<string, RespuestaPendiente>());
+  const envioEnCurso = useRef<Promise<void> | null>(null);
+  const [autoguardado, setAutoguardado] = useState<'al_dia' | 'guardando' | 'error' | null>(null);
   const [guardados, setGuardados] = useState<Record<string, boolean>>({});
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [expandido, setExpandido] = useState<string | null>(null);
@@ -109,8 +121,12 @@ export function FormularioEvaluacion({
     setMensaje(null);
     setAccion('guardando');
     try {
+      await envioEnCurso.current;
       const res = await guardarBorrador({ evaluacionTareaId, respuestas: respuestasActuales() });
       if (res.ok) {
+        pendientes.current.clear();
+        setAutoguardado('al_dia');
+        setErrores({});
         const hora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
         setMensaje({ tipo: 'ok', texto: `Avance guardado a las ${hora}. Puedes seguir después: aún no se ha enviado.` });
       } else {
@@ -133,6 +149,7 @@ export function FormularioEvaluacion({
     setMensaje(null);
     setAccion('enviando');
     try {
+      await envioEnCurso.current;
       const guardado = await guardarBorrador({ evaluacionTareaId, respuestas: respuestasActuales() });
       if (!guardado.ok) {
         setMensaje({ tipo: 'error', texto: `No se pudo guardar antes de enviar: ${guardado.error}` });
@@ -154,6 +171,57 @@ export function FormularioEvaluacion({
     }
   }
 
+  async function enviarPendientes() {
+    while (pendientes.current.size > 0) {
+      const lote = Array.from(pendientes.current.values());
+      pendientes.current.clear();
+      let error: string | null = null;
+      try {
+        const res = await guardarBorrador({ evaluacionTareaId, respuestas: lote });
+        if (!res.ok) error = res.error;
+      } catch {
+        error = 'revisa tu conexión';
+      }
+      const ids = lote.map((r) => r.evaluacionItemId);
+      setGuardados((prev) => ({ ...prev, ...Object.fromEntries(ids.map((id) => [id, !error])) }));
+      setErrores((prev) => {
+        const siguiente = { ...prev };
+        for (const id of ids) {
+          if (error) siguiente[id] = error;
+          else delete siguiente[id];
+        }
+        return siguiente;
+      });
+      if (error) {
+        // Se conservan para reintentar con el siguiente cambio o con «Guardar avance».
+        for (const r of lote) if (!pendientes.current.has(r.evaluacionItemId)) pendientes.current.set(r.evaluacionItemId, r);
+        setAutoguardado('error');
+        return;
+      }
+    }
+    setAutoguardado('al_dia');
+  }
+
+  function vaciarPendientes() {
+    if (!envioEnCurso.current) {
+      setAutoguardado('guardando');
+      envioEnCurso.current = enviarPendientes().finally(() => {
+        envioEnCurso.current = null;
+      });
+    }
+    return envioEnCurso.current;
+  }
+
+  useEffect(() => {
+    const avisar = (e: BeforeUnloadEvent) => {
+      if (pendientes.current.size === 0 && !envioEnCurso.current) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', avisar);
+    return () => window.removeEventListener('beforeunload', avisar);
+  }, []);
+
   /** `valor` es la nota de 1 a 5, o 'na' para «No aplica». */
   function guardar(itemId: string, valor: number | 'na') {
     if (enviada) return;
@@ -168,26 +236,14 @@ export function FormularioEvaluacion({
       setNotas((prev) => ({ ...prev, [itemId]: valor }));
       setNoAplica((prev) => ({ ...prev, [itemId]: false }));
     }
-    startTransition(async () => {
-      const res = await guardarRespuesta({
-        evaluacionTareaId,
-        evaluacionItemId: itemId,
-        nota: esNa ? null : valor,
-        noAplica: esNa,
-        observacion: observaciones[itemId],
-        resultadoReal: resultadosReales[itemId],
-      });
-      if (res.ok) {
-        setGuardados((prev) => ({ ...prev, [itemId]: true }));
-        setErrores((prev) => {
-          const { [itemId]: _quitado, ...resto } = prev;
-          return resto;
-        });
-      } else {
-        setGuardados((prev) => ({ ...prev, [itemId]: false }));
-        setErrores((prev) => ({ ...prev, [itemId]: res.error ?? 'No se pudo guardar' }));
-      }
+    pendientes.current.set(itemId, {
+      evaluacionItemId: itemId,
+      nota: esNa ? null : valor,
+      noAplica: esNa,
+      observacion: observaciones[itemId] || undefined,
+      resultadoReal: resultadosReales[itemId] || undefined,
     });
+    vaciarPendientes();
   }
 
   const itemsPorBloque = ORDEN_BLOQUES.map((bloque) => ({
@@ -303,6 +359,15 @@ export function FormularioEvaluacion({
             {faltan > 0
               ? `Puedes guardar tu avance y terminar después. Para enviar necesitas responder todos los ítems (faltan ${faltan}).`
               : 'Respondiste todos los ítems. Cuando estés lista o listo, envía tu valoración: después no podrás cambiarla.'}
+          </p>
+        )}
+        {!enviada && autoguardado && (
+          <p role="status" className={cn('text-xs font-medium', autoguardado === 'error' ? 'text-bajo' : autoguardado === 'guardando' ? 'text-medio' : 'text-alto')}>
+            {autoguardado === 'guardando'
+              ? 'Guardando tus respuestas…'
+              : autoguardado === 'error'
+                ? 'Algunas respuestas no se guardaron. Pulsa «Guardar avance» para reintentar.'
+                : 'Todas tus respuestas están guardadas.'}
           </p>
         )}
         {mensaje && (

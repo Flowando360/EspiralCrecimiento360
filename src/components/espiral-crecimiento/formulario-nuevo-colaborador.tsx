@@ -5,6 +5,7 @@ import { crearColaborador } from '@/app/(dashboard)/espiral-crecimiento/colabora
 import { CargaHojaVidaIA } from '@/components/espiral-crecimiento/carga-hoja-vida-ia';
 import type { EstadoColaborador, TipoContrato } from '@/types/colaborador';
 import { TIPOS_CONTRATO, calcularFinPrueba } from '@/lib/contratos';
+import { formatearFecha } from '@/lib/utils';
 
 const ESTADOS: { value: EstadoColaborador; label: string }[] = [
   { value: 'periodo_prueba', label: 'Período de prueba' },
@@ -275,7 +276,7 @@ export function FormularioNuevoColaborador({
               if (prueba) {
                 return (
                   <p className="text-xs text-marmol-500 mt-1">
-                    Período de prueba: hasta el <strong>{prueba.fecha}</strong> ({prueba.descripcion}).
+                    Período de prueba: hasta el <strong>{formatearFecha(prueba.fecha)}</strong> ({prueba.descripcion}).
                   </p>
                 );
               }

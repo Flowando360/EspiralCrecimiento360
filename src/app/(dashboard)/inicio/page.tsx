@@ -179,7 +179,13 @@ export default async function InicioPage() {
                     return <span className="text-marmol-400 text-xs flex items-center gap-0.5"><Minus size={12} /> sin cambio</span>;
                   })()
                 ) : (
-                  <span className="text-marmol-300 text-xs">sin ciclo anterior</span>
+                  <span className="text-marmol-400 text-xs text-right">
+                    {!cicloAnterior
+                      ? 'sin ciclo anterior'
+                      : cicloActual.promedioHacer == null
+                        ? `aún sin valoraciones enviadas · anterior: ${cicloAnterior.promedioHacer ?? '—'}`
+                        : 'el ciclo anterior no tiene dato'}
+                  </span>
                 )}
               </div>
               <div className="flex items-center justify-between pl-0 sm:pl-4">
@@ -195,7 +201,13 @@ export default async function InicioPage() {
                     return <span className="text-marmol-400 text-xs flex items-center gap-0.5"><Minus size={12} /> sin cambio</span>;
                   })()
                 ) : (
-                  <span className="text-marmol-300 text-xs">sin ciclo anterior</span>
+                  <span className="text-marmol-400 text-xs text-right">
+                    {!cicloAnterior
+                      ? 'sin ciclo anterior'
+                      : cicloActual.promedioDeber == null
+                        ? `aún sin valoraciones enviadas · anterior: ${cicloAnterior.promedioDeber ?? '—'}`
+                        : 'el ciclo anterior no tiene dato'}
+                  </span>
                 )}
               </div>
             </div>

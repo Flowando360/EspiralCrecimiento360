@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, Trash2, Check } from 'lucide-react';
 import { crearObjetivo, eliminarObjetivo, responderObjetivo, cerrarObjetivo, reabrirObjetivo } from '@/app/(dashboard)/espiral-crecimiento/evaluaciones/[evaluacionId]/objetivos/actions';
 import { ETIQUETA_RESULTADO_OBJETIVO, type ResultadoObjetivo } from '@/lib/desempeno/objetivos';
-import { cn } from '@/lib/utils';
+import { cn, formatearFecha } from '@/lib/utils';
 
 export interface ObjetivoVista {
   id: string;
@@ -82,7 +82,7 @@ export function ObjetivosCiclo({
                   <span className="font-medium">Se cumple cuando:</span> {o.criterio_exito}
                 </p>
                 <p className="text-xs text-marmol-400 mt-0.5">
-                  {o.fecha_meta ? `Meta: ${o.fecha_meta} · ` : ''}
+                  {o.fecha_meta ? `Meta: ${formatearFecha(o.fecha_meta)} · ` : ''}
                   {o.creado_por_nombre ? `Propuesto por ${o.creado_por_nombre}` : ''}
                 </p>
               </div>

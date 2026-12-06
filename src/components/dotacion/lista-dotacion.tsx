@@ -6,6 +6,7 @@ import { Clock, ShieldCheck, Camera, FileImage, Ticket } from 'lucide-react';
 import { ConfirmarRecibido } from '@/components/dotacion/confirmar-recibido';
 import { etiquetaPeriodo, type CorteDotacion } from '@/lib/dotacion/normativa';
 import type { RolUsuario } from '@/types/colaborador';
+import { formatearFecha } from '@/lib/utils';
 
 type Entrega = {
   id: string;
@@ -101,10 +102,10 @@ function FilaEntrega({ entrega, puedeAdministrar, esPropia }: { entrega: Entrega
           )}
         </p>
         <p className="text-xs text-marmol-400">
-          {entrega.colaborador.nombre_completo} · {esDotacion ? 'Dotación' : 'Equipo de trabajo'} · Entregado {entrega.fecha_entrega}
+          {entrega.colaborador.nombre_completo} · {esDotacion ? 'Dotación' : 'Equipo de trabajo'} · Entregado {formatearFecha(entrega.fecha_entrega)}
           {esDotacion && entrega.periodo_anio && entrega.periodo_corte && <span> · {etiquetaPeriodo(entrega.periodo_anio, entrega.periodo_corte)}</span>}
           {entrega.fecha_vencimiento && (
-            <span className={vencidaProximo ? 'text-medio font-medium' : ''}> · Renovar antes de {entrega.fecha_vencimiento}</span>
+            <span className={vencidaProximo ? 'text-medio font-medium' : ''}> · Renovar antes de {formatearFecha(entrega.fecha_vencimiento)}</span>
           )}
         </p>
         {entrega.excepcion_motivo && <p className="text-xs text-medio mt-0.5">Entregada con excepción: {entrega.excepcion_motivo}</p>}

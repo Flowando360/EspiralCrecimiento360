@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { redirect } from 'next/navigation';
 import { ArrowLeft, FileBarChart } from 'lucide-react';
 import { etiquetaPeriodo } from '@/lib/dotacion/normativa';
+import { formatearFecha } from '@/lib/utils';
 
 const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
@@ -170,7 +171,7 @@ export default async function ReporteConsumoDotacionPage({
                 {cumplimiento.map((c) => (
                   <tr key={c.corte} className="border-b border-marmol-50 last:border-0">
                     <td className="py-1.5 text-marmol-700">
-                      {etiquetaPeriodo(anioCumplimiento, c.corte)} <span className="text-xs text-marmol-400">· {c.fecha_corte}</span>
+                      {etiquetaPeriodo(anioCumplimiento, c.corte)} <span className="text-xs text-marmol-400">· {formatearFecha(c.fecha_corte)}</span>
                     </td>
                     <td className="py-1.5 text-right">{c.elegibles}</td>
                     <td className="py-1.5 text-right">{c.entregados}</td>

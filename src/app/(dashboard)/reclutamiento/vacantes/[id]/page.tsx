@@ -10,6 +10,7 @@ import { EditarVacante } from '@/components/reclutamiento/editar-vacante';
 import { EnviarALider } from '@/components/reclutamiento/enviar-a-lider';
 import { ArrowLeft, Briefcase, Wallet, UserCog } from 'lucide-react';
 import { IA_OFERTA_DISPONIBLE } from '@/lib/reclutamiento/oferta';
+import { formatearFecha } from '@/lib/utils';
 
 const ESTADO_LABEL: Record<string, string> = { abierta: 'Abierta', pausada: 'En pausa', cancelada: 'Cancelada', cubierta: 'Cubierto', cerrada: 'Cerrada' };
 const ESTADO_CLASE: Record<string, string> = {
@@ -112,7 +113,7 @@ export default async function DetalleVacantePage({ params }: { params: { id: str
               <Briefcase size={22} className="text-flow-600" /> {vacante.titulo}
             </h1>
             <p className="text-sm text-marmol-500 mt-1">
-              Cargo: {(vacante.cargo as any)?.nombre ?? 'Sin cargo'} · Abierta el {vacante.fecha_apertura}
+              Cargo: {(vacante.cargo as any)?.nombre ?? 'Sin cargo'} · Abierta el {formatearFecha(vacante.fecha_apertura)}
             </p>
             <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-marmol-500">
               <span className="inline-flex items-center gap-1">
