@@ -14,6 +14,14 @@ const SEMAFORO: Record<string, string> = { alto: 'alto', medio: 'medio', bajo: '
 const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
 const n1 = (v: number | null) => (v == null ? '—' : String(v));
 
+/** Las funciones del cargo suelen ser párrafos: dentro de una frase solo se cita su comienzo. */
+function breve(texto: string, max = 60): string {
+  const t = texto.trim().replace(/[.;:,]+$/, '');
+  if (t.length <= max) return t;
+  const corte = t.slice(0, max);
+  return `«${corte.slice(0, corte.lastIndexOf(' ')).replace(/[,;:]+$/, '')}…»`;
+}
+
 /** Nota "de los demás": lo que puso el líder y el promedio de pares/colaboradores. */
 const notaOtros = (i: ItemEval) => {
   const v = [i.lider, i.terceros].filter((x): x is number => x != null);
@@ -36,8 +44,8 @@ function resumenDimension(ctx: ContextoBrief, dim: 'hacer' | 'deber'): string {
   const orden = [...items].sort((a, b) => (notaOtros(b) ?? 0) - (notaOtros(a) ?? 0));
   const fuertes = orden.filter((i) => (notaOtros(i) ?? 0) >= 4).slice(0, 3);
   const debiles = [...orden].reverse().filter((i) => (notaOtros(i) ?? 5) < 3.5).slice(0, 3);
-  if (fuertes.length) partes.push(`Lo más fuerte: ${lista(fuertes.map((i) => `${i.titulo} (${(notaOtros(i) as number).toFixed(1)})`))}.`);
-  if (debiles.length) partes.push(`Por mejorar: ${lista(debiles.map((i) => `${i.titulo} (${(notaOtros(i) as number).toFixed(1)})`))}.`);
+  if (fuertes.length) partes.push(`Lo más fuerte: ${lista(fuertes.map((i) => `${breve(i.titulo)} (${(notaOtros(i) as number).toFixed(1)})`))}.`);
+  if (debiles.length) partes.push(`Por mejorar: ${lista(debiles.map((i) => `${breve(i.titulo)} (${(notaOtros(i) as number).toFixed(1)})`))}.`);
   if (brecha != null && Math.abs(brecha) >= 0.3) {
     partes.push(
       brecha < 0
@@ -59,7 +67,7 @@ export function redactarBorrador(ctx: ContextoBrief): CamposBrief {
     .sort((a, b) => (notaOtros(b) ?? 0) - (notaOtros(a) ?? 0))
     .filter((i) => (notaOtros(i) ?? 0) >= 4)
     .slice(0, 2)
-    .map((i) => i.titulo);
+    .map((i) => breve(i.titulo));
   const talento: string[] = [];
   if (fuertesSer.length) talento.push(`En su Ser destacan ${lista(fuertesSer)}`);
   if (mejores.length) talento.push(`en el desempeño sobresale ${lista(mejores)}`);
@@ -91,7 +99,7 @@ export function redactarBorrador(ctx: ContextoBrief): CamposBrief {
   const ps: string[] = [];
   if (saber.cumplimiento != null) {
     ps.push(
-      `Cumple el ${saber.cumplimiento}% del perfil de su cargo (${saber.cumple} ítems cumplen, ${saber.parcial} parcialmente y ${saber.pendiente} están pendientes).`
+      `Cumple el ${saber.cumplimiento}% del perfil de su cargo (cumplidos: ${saber.cumple} · parciales: ${saber.parcial} · pendientes: ${saber.pendiente}).`
     );
   } else {
     ps.push('Aún no se ha verificado el Saber contra el perfil del cargo.');

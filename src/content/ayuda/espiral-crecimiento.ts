@@ -378,7 +378,7 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
         { nombre: 'Evidencias por ítem', explicacion: 'Debajo de cada ítem puedes adjuntar hasta 5 archivos que sustenten la nota (fotos, PDF, Word o Excel, de hasta 4 MB cada uno). Primero elige la nota o «No aplica» y luego adjunta. Mientras la valoración esté en borrador puedes subir y quitar archivos; al enviarla quedan fijos. Son privados: solo los ves tú, quien administra Talento Humano y —en el Resultado— el líder y la persona valorada, pero solo las de la autoevaluación y las del líder; las de pares y colaboradores a cargo nunca se muestran, para proteger su anonimato.' },
         { nombre: 'No aplica', explicacion: 'Junto a las notas de 1 a 5 hay un botón «No aplica» para los criterios que no corresponden a esa persona o que no pudiste observar. NO cuenta como cero: se excluye del promedio y los índices se calculan solo con lo que sí valoraste. Cada «No aplica» pide una breve explicación (obligatoria para poder enviar) y no puedes marcar todos los ítems como No aplica: debe quedar al menos uno valorado.' },
         { nombre: 'Barra fija de arriba', explicacion: 'Se queda visible aunque bajes por la pantalla. Muestra el promedio general, cuántos ítems llevas, el promedio de cada bloque y los botones «Guardar avance» y «Enviar valoración».' },
-        { nombre: 'Guardar avance (borrador)', explicacion: 'Cada nota también se guarda al instante (aparece "Guardado" junto al ítem), pero «Guardar avance» asegura todo lo que llevas, incluidas las observaciones. Mientras no envíes, puedes salir, volver y cambiar lo que quieras. Un borrador todavía no cuenta en los resultados.' },
+        { nombre: 'Guardar avance (borrador)', explicacion: 'Cada nota se guarda sola (aparece "Guardado" junto al ítem y, en la barra de arriba, «Todas tus respuestas están guardadas»). Si respondes seguido, se guardan por tandas; mientras diga «Guardando tus respuestas…» no cierres la página. «Guardar avance» asegura todo lo que llevas, incluidas las observaciones. Mientras no envíes, puedes salir, volver y cambiar lo que quieras. Un borrador todavía no cuenta en los resultados.' },
         { nombre: 'Enviar valoración', explicacion: 'Se activa cuando respondiste todos los ítems. Pide confirmación porque, una vez enviada, ya no se puede modificar nada: queda en solo lectura y empieza a contar en los resultados (índices, semáforo y brecha). Un Encuentro de Crecimiento sin enviar sigue apareciendo como pendiente en tu Inicio.' },
       ],
       proceso: [
@@ -541,8 +541,8 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
       titulo: 'Acuerdo de crecimiento',
       resumen: 'Los compromisos que quedan de la sesión de retroalimentación, tanto de la persona como de la empresa, con su firma.',
       camposYBotones: [
-        { nombre: 'Compromisos del colaborador / de la empresa', explicacion: 'Editables por admin_th y el líder directo.' },
-        { nombre: 'Firma', explicacion: 'Cada parte (colaborador y líder) firma con una casilla + fecha — no es una firma dibujada.' },
+        { nombre: 'Compromisos del colaborador / de la empresa', explicacion: 'Editables por admin_th y el líder directo. Pulsa «Guardar compromisos»; al quedar guardados aparece «Compromisos guardados».' },
+        { nombre: 'Firma', explicacion: 'Cada parte (colaborador y líder) entra con su usuario y pulsa «Firmar» en su recuadro; queda la fecha. No es una firma dibujada. Talento Humano puede registrar cualquiera de las dos.' },
       ],
     },
     {

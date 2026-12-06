@@ -4,7 +4,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { FirmaAcuerdo } from '@/components/espiral-crecimiento/firma-acuerdo';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, HandshakeIcon } from 'lucide-react';
-import { guardarCompromisosForm } from './actions';
+import { FormCompromisos } from '@/components/espiral-crecimiento/form-compromisos';
 
 export default async function AcuerdoCrecimientoPage({ params }: { params: { evaluacionId: string } }) {
   const perfil = await getPerfilActual();
@@ -53,44 +53,12 @@ export default async function AcuerdoCrecimientoPage({ params }: { params: { eva
         <p className="text-sm text-marmol-500 mt-1">Compromisos acordados con {colaborador.nombre_completo}.</p>
       </div>
 
-      <form action={guardarCompromisosForm} className="card p-5 space-y-4">
-        <input type="hidden" name="evaluacionId" value={params.evaluacionId} />
-
-        <div>
-          <label className="block text-sm font-medium text-marmol-700 mb-1">
-            Compromisos del colaborador
-          </label>
-          <textarea
-            name="compromisos_colaborador"
-            defaultValue={acuerdo?.compromisos_colaborador ?? ''}
-            rows={3}
-            disabled={!puedeEditarCompromisos}
-            className="w-full rounded-lg border border-marmol-200 px-3 py-2 text-sm disabled:bg-marmol-50 disabled:text-marmol-500"
-            placeholder="Qué se compromete a hacer el colaborador…"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-marmol-700 mb-1">Compromisos de la empresa</label>
-          <textarea
-            name="compromisos_empresa"
-            defaultValue={acuerdo?.compromisos_empresa ?? ''}
-            rows={3}
-            disabled={!puedeEditarCompromisos}
-            className="w-full rounded-lg border border-marmol-200 px-3 py-2 text-sm disabled:bg-marmol-50 disabled:text-marmol-500"
-            placeholder="Qué se compromete a proveer/apoyar la empresa…"
-          />
-        </div>
-
-        {puedeEditarCompromisos && (
-          <button
-            type="submit"
-            className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white text-sm font-medium px-4 py-2 transition"
-          >
-            Guardar
-          </button>
-        )}
-      </form>
+      <FormCompromisos
+        evaluacionId={params.evaluacionId}
+        colaboradorInicial={acuerdo?.compromisos_colaborador ?? ''}
+        empresaInicial={acuerdo?.compromisos_empresa ?? ''}
+        puedeEditar={puedeEditarCompromisos}
+      />
 
       <div className="grid sm:grid-cols-2 gap-4">
         <FirmaAcuerdo

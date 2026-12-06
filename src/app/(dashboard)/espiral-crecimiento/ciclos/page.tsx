@@ -3,7 +3,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
 import { EmptyState } from '@/components/ui/empty-state';
 import { FormularioCrearCiclo } from '@/components/espiral-crecimiento/formulario-crear-ciclo';
-import { formatearFecha } from '@/lib/utils';
+import { diasHasta, formatearFecha } from '@/lib/utils';
 import { BotonEliminarCiclo } from '@/components/espiral-crecimiento/boton-eliminar-ciclo';
 import { CalendarClock } from 'lucide-react';
 
@@ -72,7 +72,7 @@ export default async function CiclosPage() {
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-display font-semibold text-secundario">{c.nombre}</h3>
                   <span className="text-xs rounded-full bg-flow-50 text-flow-700 px-2.5 py-0.5 font-medium">
-                    {ETIQUETA_ESTADO[c.estado] ?? c.estado}
+                    {c.estado === 'abierto' && diasHasta(c.fecha_cierre_respuestas) < 0 ? 'Abierto · plazo vencido' : (ETIQUETA_ESTADO[c.estado] ?? c.estado)}
                   </span>
                 </div>
                 <p className="text-xs text-marmol-500">
