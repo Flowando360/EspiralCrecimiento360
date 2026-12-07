@@ -18,7 +18,7 @@ export interface CamposBriefUI {
 
 const SECCIONES: { k: keyof CamposBriefUI; titulo: string; ayuda: string; filas: number }[] = [
   { k: 'talento_central', titulo: 'Talento central', ayuda: 'Lo más fuerte de esta persona, para partir la conversación desde ahí.', filas: 2 },
-  { k: 'resumen_ser', titulo: 'Resumen de Ser (Guía del Flow)', ayuda: 'Quién es y qué la mueve, solo con los aspectos de relevancia laboral.', filas: 3 },
+  { k: 'resumen_ser', titulo: 'Resumen de Ser (Guía del Flow)', ayuda: 'Quién es y qué le mueve, solo con los aspectos de relevancia laboral.', filas: 3 },
   { k: 'resumen_saber', titulo: 'Resumen de Saber (hoja de vida, cursos y cargo)', ayuda: 'Lo que sabe frente a lo que su cargo exige: cumplimiento, certificaciones y formación.', filas: 3 },
   { k: 'resumen_hacer', titulo: 'Resumen de Hacer', ayuda: 'Lo más relevante del resultado en Hacer.', filas: 3 },
   { k: 'resumen_deber', titulo: 'Resumen de Deber', ayuda: 'Lo más relevante del resultado en Deber (cultura).', filas: 3 },

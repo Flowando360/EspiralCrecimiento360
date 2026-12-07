@@ -32,7 +32,7 @@ export const GRUPOS_SER: GrupoSer[] = [
   {
     clave: 'motivacion',
     titulo: 'Propósito y motivación',
-    pregunta: '¿Qué la mueve y qué le da sentido a su trabajo?',
+    pregunta: '¿Qué mueve a esta persona y qué da sentido a su trabajo?',
     aspectos: ['Propósito – Intuición', 'Propósito – Equilibrio'],
   },
   {

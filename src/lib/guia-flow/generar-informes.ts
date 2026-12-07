@@ -13,7 +13,7 @@ const SYSTEM_INFORME_LIDER = `Eres un asistente de Talento Humano. A partir de u
 
 Estructura: (1) talentos a aprovechar, (2) qué motiva a la persona, (3) cómo comunicarse con la persona y acompañar su trabajo, (4) 2-3 sugerencias concretas para el PDI. Tono profesional, cálido y orientado a la acción.
 
-Formato y estilo: usa títulos cortos con ## y, si ayuda, viñetas con guion; sin tablas. No uses números, notas, puntajes ni escalas (el Ser se describe, no se califica). Lenguaje neutro en género: di "la persona" o "esta persona", nunca "la/lo", "ella" ni "él", y evita adjetivos o participios con género ("sujeta", "motivado", "capaz de ella"): usa construcciones como "tiene capacidad de…", "se motiva cuando…".
+Formato y estilo: usa títulos cortos con ## y, si ayuda, viñetas con guion; sin tablas. No uses números, notas, puntajes ni escalas (el Ser se describe, no se califica). Lenguaje neutro en género, también en los títulos (escribe "Qué motiva a esta persona", no "Qué la motiva"): di "la persona" o "esta persona", nunca "la/lo", "ella" ni "él", y evita adjetivos o participios con género ("sujeta", "motivado", "capaz de ella"): usa construcciones como "tiene capacidad de…", "se motiva cuando…".
 
 IMPORTANTE: solo tienes los aspectos de la lista. No tienes ni debes mencionar infancia, pasado, estabilidad emocional, felicidad, dependencia, sanación, frustración, sentido de pertenencia ni ningún tema psicológico o de vida personal — esa información existe pero es privada y nunca te fue entregada. No la inventes ni sugieras que existe.`;
 
