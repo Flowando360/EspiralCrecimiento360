@@ -255,4 +255,4 @@ Recorrido como Talento Humano, líder, colaborador, gerencia, auditor y en celul
 ## Actualización (2026-12-06/07, Género y arreglos del Ser y del Brief)
 - **0147 aplicada y probada:** campo opcional «Género» (femenino, masculino, no binario, prefiere no decir) en Nuevo colaborador, Editar y ficha; tabla aparte `colaboradores_genero`, solo Talento Humano y la propia persona. No entra en valoraciones ni va a la IA.
 - Textos del Ser y del Brief ya no suponen género; la IA del Brief no llama «en curso» a lo que solo está sin verificar. La IA del Brief falló una vez (límite de 45 s).
-- Pendiente de decidir con Diana: revisión de permisos de lectura de la ficha del colaborador (detalle fuera del repositorio); desglose por género en el informe de Equidad y columna en la exportación a Excel.
+- **0148 aplicada y probada:** los datos delicados de la ficha quedaron solo para Talento Humano y la propia persona (gerencia ya no los ve; decisión delegada por Diana), y el líder no ve movimientos salariales en el historial. Pendiente de decidir: desglose por género en el informe de Equidad y columna en la exportación a Excel.

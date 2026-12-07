@@ -20,16 +20,9 @@ export interface DatosPrivados {
   contrato_url: string | null;
 }
 
-/** Mientras la migración 0148 no esté aplicada la vista no existe y los datos siguen en la tabla. */
-export async function fuentePrivada(supabase: Supabase): Promise<typeof VISTA_PRIVADA> {
-  const { error } = await supabase.from(VISTA_PRIVADA).select('id').limit(1);
-  return (error ? 'colaboradores' : VISTA_PRIVADA) as typeof VISTA_PRIVADA;
-}
-
 /** Datos delicados por id de persona; vacío para quien no puede verlos. */
 export async function datosPrivados(supabase: Supabase, filtro: { id: string } | { empresaId: string }): Promise<Map<string, DatosPrivados>> {
-  const fuente = await fuentePrivada(supabase);
-  const base = supabase.from(fuente).select('id, salario, numero_documento, eps, arl, afp, caja_compensacion, contrato_url');
+  const base = supabase.from(VISTA_PRIVADA).select('id, salario, numero_documento, eps, arl, afp, caja_compensacion, contrato_url');
   const { data } = await ('id' in filtro ? base.eq('id', filtro.id) : base.eq('empresa_id', filtro.empresaId));
   return new Map(((data ?? []) as DatosPrivados[]).map((d) => [d.id, d]));
 }

@@ -62,3 +62,4 @@ Existen cuentas `pru.*` en CONVERGIA (admin, líder, colaborador, gerencia, audi
 - Insertar colaboradores/hoja de vida en masa dispara alertas duplicadas: revisar y borrar los duplicados.
 - Los correos de ejemplo no deben ser de ninguna empresa concreta.
 - En Vercel, las variables "sensitive" no se pueden leer: solo reemplazar.
+- **Datos delicados de la ficha (0148):** salario, documento, EPS, ARL, AFP, caja y contrato se leen solo por `v_colaboradores_datos_privados` (`src/lib/colaboradores/privados.ts`); la ven Talento Humano de la empresa y la propia persona. Con sesión de usuario, `select('*')` sobre `colaboradores` falla; **toda columna nueva** necesita `grant select (columna) on colaboradores to authenticated, anon`.

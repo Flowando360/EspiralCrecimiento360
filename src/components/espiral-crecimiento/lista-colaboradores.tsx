@@ -123,7 +123,7 @@ export function ListaColaboradores({
           <tbody>
             {visibles.length === 0 ? (
               <tr>
-                <td colSpan={puedeEliminar ? 6 : 5} className="px-4 py-8 text-center text-sm text-marmol-500">
+                <td colSpan={puedeEliminar ? 7 : 5} className="px-4 py-8 text-center text-sm text-marmol-500">
                   Ninguna persona coincide con estos filtros.
                 </td>
               </tr>

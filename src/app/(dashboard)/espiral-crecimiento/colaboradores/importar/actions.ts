@@ -5,7 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { asignarItemsInduccion } from '@/lib/induccion/asignar';
 import { analizarExcelColaboradores, claveDocumento, norm, type FilaImportacion } from '@/lib/colaboradores/importacion';
-import { fuentePrivada } from '@/lib/colaboradores/privados';
+import { VISTA_PRIVADA } from '@/lib/colaboradores/privados';
 
 const MAX_BYTES = 1024 * 1024; // límite de las acciones del servidor (1 MB): sobra para 200 filas
 
@@ -13,7 +13,7 @@ async function leerContexto(empresaId: string) {
   const supabase = createClient();
   const [{ data: cargos }, { data: existentes }] = await Promise.all([
     supabase.from('cargos').select('id, nombre').eq('empresa_id', empresaId).eq('activo', true),
-    supabase.from(await fuentePrivada(supabase)).select('id, nombre_completo, numero_documento').eq('empresa_id', empresaId),
+    supabase.from(VISTA_PRIVADA).select('id, nombre_completo, numero_documento').eq('empresa_id', empresaId),
   ]);
   return {
     supabase,

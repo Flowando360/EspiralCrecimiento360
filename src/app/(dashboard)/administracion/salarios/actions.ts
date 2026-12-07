@@ -5,7 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { formatearCOP } from '@/lib/utils';
 import { z } from 'zod';
-import { fuentePrivada } from '@/lib/colaboradores/privados';
+import { VISTA_PRIVADA } from '@/lib/colaboradores/privados';
 
 const FiltroSchema = z.object({
   comparador: z.enum(['igual', 'menor_o_igual', 'mayor_o_igual']),
@@ -36,7 +36,7 @@ async function colaboradoresFiltrados(
   filtro: Pick<Filtro, 'comparador' | 'monto'>
 ) {
   let query = supabase
-    .from(await fuentePrivada(supabase))
+    .from(VISTA_PRIVADA)
     .select('id, nombre_completo, salario')
     .eq('empresa_id', empresaId)
     .eq('estado', 'activo')
