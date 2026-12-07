@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { formatearFecha } from '@/lib/utils';
 
 const CATEGORIAS = [
   'induccion_sst',
@@ -330,6 +331,27 @@ export async function asignarCursoAColaborador(input: z.infer<typeof AsignarCola
   });
 
   if (error) return { ok: false as const, error: error.message };
+
+  // Aviso dentro del aplicativo para que la persona se entere (si falla, la asignación queda igual).
+  try {
+    const [{ data: persona }, { data: curso }] = await Promise.all([
+      supabase.from('colaboradores').select('usuario_id').eq('id', parsed.data.colaboradorId).maybeSingle(),
+      supabase.from('nexa_cursos').select('titulo').eq('id', parsed.data.cursoId).maybeSingle(),
+    ]);
+    if (persona?.usuario_id) {
+      const plazo = parsed.data.fechaLimite ? ` Tienes hasta el ${formatearFecha(parsed.data.fechaLimite)}.` : '';
+      await supabase.from('notificaciones').insert({
+        destinatario_usuario_id: persona.usuario_id,
+        canal: 'in_app',
+        asunto: 'Tienes un curso nuevo',
+        cuerpo: `Te asignaron «${curso?.titulo ?? 'un curso'}». Lo encuentras en Formación individual.${plazo}`,
+        enviado: true,
+        enviado_en: new Date().toISOString(),
+      });
+    }
+  } catch {
+    /* sin aviso, pero con asignación */
+  }
   revalidatePath('/nexa/formacion');
   return { ok: true as const };
 }
