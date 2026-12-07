@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Send, FileText } from 'lucide-react';
+import { TextoInforme } from '@/components/ui/texto-informe';
 
 interface Mensaje {
   rol: 'usuario' | 'asistente';
@@ -90,7 +91,7 @@ export function AsistenteChat({ esAdminTh, nombre }: { esAdminTh: boolean; nombr
                   : 'inline-block rounded-2xl rounded-bl-sm bg-marmol-100 text-marmol-800 px-4 py-2 text-sm max-w-[85%]'
               }
             >
-              {m.texto}
+              {m.rol === 'usuario' ? m.texto : <TextoInforme texto={m.texto} className="inline-block text-left" />}
             </span>
           </div>
         ))}

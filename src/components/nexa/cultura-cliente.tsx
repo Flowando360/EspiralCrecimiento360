@@ -236,6 +236,7 @@ export function FormularioCultura({
       >
         {pending ? 'Enviando…' : 'Enviar respuesta'}
       </button>
+      {!completo && <p className="text-xs text-marmol-500">Para enviar, marca en cada comportamiento cuánto ocurre hoy y cuánto debería ocurrir.</p>}
     </div>
   );
 }

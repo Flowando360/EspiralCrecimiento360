@@ -22,6 +22,14 @@ function fragmentosDelManual(pregunta: string): string {
   return hallazgos.map((h) => `--- ${h.titulo} (${h.tipo === 'manual' ? 'manual' : h.tipo === 'faq' ? 'pregunta frecuente' : 'glosario'}) ---\n${h.texto.slice(0, 3000)}`).join('\n\n');
 }
 
+const ROL_EN_PALABRAS: Record<string, string> = {
+  admin_th: 'de Talento Humano',
+  lider: 'líder de un equipo',
+  colaborador: 'colaborador (ve solo lo suyo)',
+  gerencia: 'de gerencia (consulta resultados agregados)',
+  auditor_externo: 'auditor externo (solo consulta evidencia)',
+};
+
 type SupabaseServerClient = ReturnType<typeof createClient>;
 
 /**
@@ -131,10 +139,11 @@ export async function POST(req: NextRequest) {
         },
         body: JSON.stringify({
           model: process.env.ANTHROPIC_MODEL_GINO || 'claude-sonnet-5-5',
-          max_tokens: 900,
+          max_tokens: 3000,
           system:
             `Eres Gino, el asistente y amigo de las personas de ${nombreEmpresa} dentro de Espiral de Crecimiento 360° (la plataforma de Talento Humano para acompañar el crecimiento de cada persona en cuatro dimensiones: Ser, Saber, Hacer y Deber). Hablas en español, con tuteo, cercano, cálido y sin tecnicismos, como un compañero que apoya; presentas tu nombre solo si te lo preguntan. Si alguien pregunta cómo usar una pantalla de la plataforma, oriéntalo con pasos simples y recuérdale que tu botón flotante (esquina inferior derecha) abre la ayuda de la pantalla donde está. Respondes dudas sobre SST, políticas internas y procedimientos de forma breve, clara y práctica, basándote en los fragmentos de documentos propios que se te den como contexto cuando existan. Si la pregunta es normativa/de procedimiento y NO tienes ningún fragmento relevante en el contexto, dilo explícitamente (no inventes la política) y sugiere contactar a Talento Humano o al líder SST.` +
             ` Cuando te pregunten por la plataforma (qué hace una pantalla, cómo se hace algo, qué significa un término), responde con base en el MAPA DEL APLICATIVO y en los FRAGMENTOS DEL MANUAL que siguen: di en qué parte del menú se hace (con el nombre de la pantalla), da los pasos y cuenta lo importante. Si algo no aparece ahí, dilo con honestidad y sugiere buscarlo en el Centro de Ayuda o dejar un requerimiento desde el botón de Gino; nunca inventes botones, pantallas ni funciones.` +
+            ` La persona que pregunta es ${ROL_EN_PALABRAS[perfil.rol] ?? perfil.rol}: indícale solo lo que su rol puede hacer. Escribe en texto sencillo, sin tablas ni títulos, y sin pasar de unas 150 palabras salvo que pida detalle.` +
             `\n\n${CONOCIMIENTO_PLATAFORMA}` +
             `\n\nMAPA DEL APLICATIVO (todas las pantallas y su ruta):\n${MAPA_APLICATIVO}` +
             (fragmentosManual ? `\n\nFRAGMENTOS DEL MANUAL relacionados con esta pregunta:\n${fragmentosManual}` : '') +
@@ -150,7 +159,14 @@ export async function POST(req: NextRequest) {
         console.error('Error de la API de Anthropic:', r.status, JSON.stringify(data));
         respuesta = 'Hubo un problema consultando el asistente. Ya quedó registrado para revisión.';
       } else {
-        respuesta = data?.content?.[0]?.text ?? 'No obtuve una respuesta, intenta de nuevo.';
+        // El modelo puede enviar un bloque de razonamiento antes del texto: se juntan solo los de texto.
+        const texto = ((data?.content ?? []) as { type: string; text?: string }[])
+          .filter((b) => b.type === 'text')
+          .map((b) => b.text ?? '')
+          .join('\n')
+          .trim();
+        if (!texto) console.error('Gino sin texto:', data?.stop_reason);
+        respuesta = texto || 'No obtuve una respuesta, intenta de nuevo.';
       }
     } catch (e) {
       console.error('Error de red consultando Anthropic:', e);
