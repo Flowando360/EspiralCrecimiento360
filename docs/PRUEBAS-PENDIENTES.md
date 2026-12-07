@@ -248,6 +248,6 @@ Recorrido como Talento Humano, líder, colaborador, gerencia, auditor y en celul
 
 ## Actualización (2026-12-06, noche: 0144 y 0145 aplicadas; 0146)
 - 0144 y 0145 aplicadas por Diana (base en hora de Colombia). Brechas, Dimensiones e Inicio quedaron en ~4 s.
-- Hallazgo grave: a Talento Humano la lectura de `respuestas_evaluacion` se cortaba a los 8 s (el resultado tardaba 20 s y salía sin detalle). **0146** lo corrige; **pendiente `supabase db push`** y volver a medir.
+- Hallazgo grave: a Talento Humano la lectura de `respuestas_evaluacion` se cortaba a los 8 s (el resultado tardaba 20 s y salía sin detalle). **0146** lo corrige; **Aplicada y verificada:** resultado de 21 s a 2 s, detalle completo, cada rol ve lo mismo que antes, guardar y editar una valoración funciona.
 - Decisiones de Diana: los requisitos del Saber sin revisar ya no cuentan como cero (0146); a Gino se le pasan solo las fechas del ciclo abierto, ningún dato personal (decisión delegada).
 - Lista de limpieza antes de mostrar CONVERGIA: `docs/LIMPIEZA-CONVERGIA.md` (nada borrado todavía).
