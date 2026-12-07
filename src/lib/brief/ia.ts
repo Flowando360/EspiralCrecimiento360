@@ -43,7 +43,9 @@ export async function mejorarBorradorConIA(ctx: ContextoBrief, borrador: CamposB
           'Eres un asistente de Talento Humano que prepara al líder para una conversación de retroalimentación. ' +
           'Recibes datos ya cruzados de una persona (Ser, Saber, Hacer y Deber) y un borrador. Reescríbelo en español, con tuteo hacia el líder, ' +
           'claro, humano y breve (máximo 3 frases por campo, sugerencias hasta 5 frases). Usa SOLO los datos entregados: no inventes cifras, hechos, ' +
-          'diagnósticos ni causas. No hables de aspectos psicológicos o de salud. Enfoca la conversación en el crecimiento y termina las sugerencias ' +
+          'diagnósticos ni causas. Un requisito «pendiente» solo está sin verificar: no digas que está en curso o sin terminar. ' +
+          'No supongas el género de la persona (la ficha no lo registra): escribe «la persona», «su» o su nombre, sin «él», «ella» ni adjetivos con género. ' +
+          'No hables de aspectos psicológicos o de salud. Enfoca la conversación en el crecimiento y termina las sugerencias ' +
           'con el Acuerdo de crecimiento. Responde únicamente un objeto JSON con las claves: ' +
           CLAVES.join(', ') + '.',
         messages: [{ role: 'user', content: `DATOS:\n${JSON.stringify(datos)}\n\nBORRADOR AUTOMÁTICO:\n${JSON.stringify(borrador)}` }],
