@@ -22,7 +22,7 @@ Esta sección manda: las secciones de abajo son el historial y varios «pendient
 ### Pendiente: lo siguiente
 1. **Recibir el concepto de Leany** y convertirlo en ajustes.
 2. **Limpieza de CONVERGIA** cuando ella termine (`docs/LIMPIEZA-CONVERGIA.md`); se ofreció un guion único que ejecuta Diana.
-3. **Guía pública `/guia-lider-th`**: faltan pantallas de noviembre en los capítulos 9 y 10 (Movilidad interna, Objetivos concertados, Perfil integral, Equidad, Sedes, Reabrir valoración, Clientes internos, Brecha cultural, Exámenes médicos, organigrama matricial, recorrido de bienvenida). «Leer con IA» tampoco está en el manual en línea. Después, probar preguntas a Gino.
+3. ~~Guía pública y ayuda para quien empieza~~ **Hecho (2026-12-06):** capítulos 9 y 10 completos, preguntas de principiante en el manual y ayuda de dotación desde la ficha; 70 de 72 pantallas recorridas como Talento Humano ya tenían ayuda de Gino (la que faltaba se agregó; la otra es una redirección).
 4. **Sin probar:** importar colaboradores e incapacidades desde Excel (leen el documento: probar antes de la próxima carga real), crear usuarios y roles, crear un ciclo, aplicar un alza salarial (solo se vio la vista previa), respaldo, panel del proveedor, tareas programadas, registro real en la Guía del Flow.
 5. **Esquema del Ser de las Guías migradas:** en Mármoles ninguna persona tiene todavía las descripciones del esquema (CONVERGIA, 1 de 26). Falta el relleno `scripts/rellenar-esquema-ser.ts` (repo GuiaDelFlow); en Mármoles solo con permiso expreso.
 
