@@ -13,6 +13,12 @@ Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefij
 - **Fallas del proceso:** el envío del esquema a Espiral depende de la pestaña de la persona (solo tras `/api/generar-guia`) y «Reintentar» del panel no sincroniza; por eso hay Guías sin esquema en Espiral.
 - **Por decidir con Diana:** metodología de consulta (panel de la Guía como única fuente y cargar allí las hechas a mano) y retirar de GuiaDelFlow (repositorio público) un script con nombres y correos reales.
 
+## Sugerencias de Mármoles (2026-12-07)
+- «No aplica» (no cuenta en el puntaje; exige explicación) y guardar para responder después: **ya existían**.
+- **Nuevo y publicado:** al pulsar «Enviar valoración» con algo pendiente, se marca en rojo cada ítem que falta y la pantalla va al primero. Probado en local con ítems ficticios; falta verlo con una valoración real.
+- La fecha de cierre del ciclo **no bloquea** respuestas (informativa). Por decidir si debe bloquear.
+- La barra fija de la valoración es muy alta en pantallas bajas o celular: se ofreció compactarla.
+
 ## DÓNDE QUEDAMOS (2026-12-06)
 Esta sección manda: las secciones de abajo son el historial y varios «pendientes» que mencionan ya están resueltos.
 

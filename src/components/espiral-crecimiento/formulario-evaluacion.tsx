@@ -104,6 +104,9 @@ export function FormularioEvaluacion({
   const [fechaEnvio, setFechaEnvio] = useState<string | null>(enviadaEn);
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
   const [accion, setAccion] = useState<'guardando' | 'enviando' | null>(null);
+  // Al intentar enviar con algo pendiente, lo que falta se marca en rojo hasta completarlo.
+  const [marcarPendientes, setMarcarPendientes] = useState(false);
+  const barraRef = useRef<HTMLDivElement>(null);
 
   function respuestasActuales() {
     return items
@@ -139,7 +142,34 @@ export function FormularioEvaluacion({
     }
   }
 
+  /** Qué le falta a un ítem para poder enviar, o null si ya está completo. */
+  function pendienteDe(itemId: string): 'respuesta' | 'explicacion' | null {
+    if (noAplica[itemId]) return (observaciones[itemId] ?? '').trim().length < 5 ? 'explicacion' : null;
+    return typeof notas[itemId] === 'number' ? null : 'respuesta';
+  }
+
+  function irAlPrimerPendiente() {
+    // En el mismo orden en que se ven en pantalla (por bloques).
+    const primero = itemsPorBloque.flatMap((g) => g.items).find((i) => pendienteDe(i.id));
+    if (!primero) return;
+    // Se espera a que aparezca el aviso y se deja el ítem justo debajo de la barra fija, sin que lo tape.
+    setTimeout(() => {
+      const el = document.getElementById(`item-${primero.id}`);
+      const barra = barraRef.current;
+      if (!el || !barra) return;
+      // Se mueve la ventana (scrollIntoView también correría la tarjeta, que recorta su contenido).
+      const debajoDeLaBarra = (parseFloat(getComputedStyle(barra).top) || 0) + barra.offsetHeight + 8;
+      window.scrollBy({ top: el.getBoundingClientRect().top - debajoDeLaBarra, behavior: 'smooth' });
+    }, 50);
+  }
+
   async function enviar() {
+    if (items.some((i) => pendienteDe(i.id))) {
+      setMarcarPendientes(true);
+      setMensaje(null);
+      irAlPrimerPendiente();
+      return;
+    }
     if (
       !confirm(
         'Vas a enviar tu valoración. Una vez enviada ya no podrás cambiar ninguna respuesta. ¿Quieres enviarla ahora?'
@@ -270,6 +300,7 @@ export function FormularioEvaluacion({
   const totalNoAplica = items.filter((i) => noAplica[i.id]).length;
 
   const faltan = items.length - totalRespondidos;
+  const sinExplicar = items.filter((i) => pendienteDe(i.id) === 'explicacion').length;
 
   return (
     <div className="space-y-6">
@@ -289,7 +320,7 @@ export function FormularioEvaluacion({
       )}
 
       {/* ── Barra fija: avance, subtotales y acciones (se queda arriba al hacer scroll) ── */}
-      <div className="card p-4 sticky top-16 sm:top-[4.5rem] z-10 backdrop-blur bg-white/95 space-y-3">
+      <div ref={barraRef} className="card p-4 sticky top-16 sm:top-[4.5rem] z-10 backdrop-blur bg-white/95 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="h-11 w-11 shrink-0 rounded-full bg-flow-50 flex items-center justify-center">
@@ -323,8 +354,7 @@ export function FormularioEvaluacion({
               <button
                 type="button"
                 onClick={enviar}
-                disabled={accion !== null || faltan > 0}
-                title={faltan > 0 ? `Faltan ${faltan} ítems por responder` : undefined}
+                disabled={accion !== null}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-flow-500 hover:bg-flow-600 text-white disabled:opacity-50 text-sm font-medium px-3.5 py-2 transition"
               >
                 <Send size={14} /> {accion === 'enviando' ? 'Enviando…' : 'Enviar valoración'}
@@ -357,9 +387,22 @@ export function FormularioEvaluacion({
         {!enviada && (
           <p className="text-xs text-marmol-500">
             {faltan > 0
-              ? `Puedes guardar tu avance y terminar después. Para enviar necesitas responder todos los ítems (faltan ${faltan}).`
+              ? `Puedes guardar tu avance y terminar después. Para enviar necesitas responder todos los ítems (faltan ${faltan}). Si pulsas «Enviar valoración», se marcan en rojo.`
               : 'Respondiste todos los ítems. Cuando estés lista o listo, envía tu valoración: después no podrás cambiarla.'}
           </p>
+        )}
+        {!enviada && marcarPendientes && faltan + sinExplicar > 0 && (
+          <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-bajo bg-red-50 px-3 py-2 text-sm text-bajo">
+            <span>
+              Todavía no se puede enviar. Lo que está en rojo falta:
+              {faltan > 0 && ` ${faltan} sin responder`}
+              {faltan > 0 && sinExplicar > 0 && ' y'}
+              {sinExplicar > 0 && ` ${sinExplicar} «No aplica» sin explicar`}.
+            </span>
+            <button type="button" onClick={irAlPrimerPendiente} className="font-medium underline">
+              Ir al primero
+            </button>
+          </div>
         )}
         {!enviada && autoguardado && (
           <p role="status" className={cn('text-xs font-medium', autoguardado === 'error' ? 'text-bajo' : autoguardado === 'guardando' ? 'text-medio' : 'text-alto')}>
@@ -405,9 +448,15 @@ export function FormularioEvaluacion({
               const valorVigente: number | 'na' | undefined = esNoAplica ? 'na' : nota;
               const criterioSeleccionado = item.criterios?.find((c) => c.nivel === nota);
               const estaExpandido = expandido === item.id;
+              const pendiente = !enviada && marcarPendientes ? pendienteDe(item.id) : null;
 
               return (
-                <div key={item.id} className="p-4">
+                <div key={item.id} id={`item-${item.id}`} className={cn('p-4', pendiente && 'border-l-4 border-l-bajo bg-red-50')}>
+                  {pendiente && (
+                    <p className="mb-1.5 text-xs font-semibold text-bajo">
+                      {pendiente === 'respuesta' ? 'Falta responder' : 'Falta explicar por qué no aplica'}
+                    </p>
+                  )}
                   <div className="flex items-start justify-between gap-4 flex-wrap sm:flex-nowrap">
                     <div className="min-w-0 flex-1">
                       <h3 className="font-medium text-marmol-900 text-sm">{item.titulo}</h3>
@@ -507,8 +556,9 @@ export function FormularioEvaluacion({
                     tieneRespuesta={typeof nota === 'number' || esNoAplica}
                   />
 
-                  {estaExpandido && (
+                  {(estaExpandido || pendiente === 'explicacion') && (
                     <textarea
+                      onFocus={() => setExpandido(item.id)}
                       placeholder={esNoAplica ? '¿Por qué no aplica o no se pudo observar? (obligatorio)…' : 'Observación (opcional)…'}
                       defaultValue={observaciones[item.id] ?? ''}
                       onChange={(e) => setObservaciones((prev) => ({ ...prev, [item.id]: e.target.value }))}
@@ -518,7 +568,7 @@ export function FormularioEvaluacion({
                       readOnly={enviada}
                       className="mt-2 w-full rounded-lg border border-marmol-200 p-2.5 text-sm read-only:bg-marmol-50"
                       rows={2}
-                      autoFocus
+                      autoFocus={estaExpandido}
                     />
                   )}
                 </div>
