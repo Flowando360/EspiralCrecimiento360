@@ -87,7 +87,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
       .from('evaluacion_tareas')
       .select(
         `tipo_evaluador,
-         respuestas:respuestas_evaluacion(nota, no_aplica, adjuntos, evaluacion_item_id, item:evaluacion_item_id(id, bloque, titulo, descripcion, orden, activo))`
+         respuestas:respuestas_evaluacion(nota, no_aplica, adjuntos, evaluacion_item_id, item:evaluacion_item_id(id, bloque, titulo, descripcion, orden, activo, competencia:competencia_id(dimension)))`
       )
       .eq('evaluacion_id', params.evaluacionId)
       .eq('completada', true),
@@ -104,7 +104,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
   // Pares y colaboradores a cargo alimentan el índice oficial (arriba, ya
   // calculado por el trigger) pero no se muestran desglosados acá — se
   // protege el anonimato de quien califica, buena práctica en 360°.
-  type FilaItem = { bloque: Bloque; titulo: string; descripcion: string | null; orden: number; auto: number | null; lider: number | null; autoNA: boolean; liderNA: boolean; evidencias: { fuente: string; nombre: string; ruta: string; tipo: string; tamano: number }[] };
+  type FilaItem = { dimension: 'hacer' | 'deber'; bloque: Bloque; titulo: string; descripcion: string | null; orden: number; auto: number | null; lider: number | null; autoNA: boolean; liderNA: boolean; evidencias: { fuente: string; nombre: string; ruta: string; tipo: string; tamano: number }[] };
   const porItem = new Map<string, FilaItem>();
 
   for (const tarea of (tareas ?? []) as any[]) {
@@ -113,6 +113,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
       const item = r.item;
       if (!item || !item.activo) continue;
       const actual: FilaItem = porItem.get(item.id) ?? {
+        dimension: primero<any>(item.competencia)?.dimension === 'deber' ? 'deber' : 'hacer',
         bloque: item.bloque,
         titulo: item.titulo,
         descripcion: item.descripcion,
@@ -155,7 +156,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
   const sugerenciasPdi: SugerenciaPdi[] = Array.from(porItem.values())
     .filter((i) => i.lider != null && i.lider <= 2)
     .map((i) => ({
-      origen: i.bloque === 'cultura' ? 'deber' : 'hacer',
+      origen: i.dimension,
       brecha: `${i.titulo}: el líder calificó ${i.lider}${i.auto != null ? ` (autoevaluación ${i.auto})` : ''}`,
     }));
   const puedeGestionarPdi =
@@ -249,7 +250,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
           const brecha = dim === 'hacer' ? resultado?.brecha_hacer : resultado?.brecha_deber;
           const autoevalDim = promedio(
             Array.from(porItem.values())
-              .filter((i) => (dim === 'hacer' ? i.bloque !== 'cultura' : i.bloque === 'cultura'))
+              .filter((i) => i.dimension === dim)
               .map((i) => i.auto)
               .filter((n): n is number => typeof n === 'number')
           );

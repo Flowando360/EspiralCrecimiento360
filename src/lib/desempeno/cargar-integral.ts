@@ -15,6 +15,8 @@ export interface DesempenoIntegral {
   pesos: PesosDimensiones;
   pesosPersonalizados: boolean;
   saberPct: number | null;
+  /** Requisitos del Saber que nadie ha revisado todavía (cuentan como no cumplidos). */
+  saberSinRevisar: number;
   hacer: number | null;
   deber: number | null;
   integral: IndiceIntegral;
@@ -42,7 +44,7 @@ export async function cargarDesempenoIntegral(params: {
 }): Promise<DesempenoIntegral> {
   const supabase = createClient();
   const nivel = nivelEfectivo(params.cargo?.nivel_cargo, Boolean(params.cargo?.tiene_personal_a_cargo));
-  const [vivos, { data: saber }, { data: evaluacion }, { data: tareas }] = await Promise.all([
+  const [vivos, { data: saber }, { data: evaluacion }, { data: tareas }, { count: sinRevisar }] = await Promise.all([
     obtenerPesosNivel(supabase, params.empresaId, nivel),
     supabase.from('v_saber_cumplimiento').select('porcentaje_cumplimiento').eq('colaborador_id', params.colaboradorId).maybeSingle(),
     supabase
@@ -55,6 +57,12 @@ export async function cargarDesempenoIntegral(params: {
       .select('tipo_evaluador, respuestas:respuestas_evaluacion(nota, no_aplica, item:evaluacion_item_id(id, titulo, activo, criterios_congelados, competencia:competencia_id(umbral_critico, umbral_justificacion)))')
       .eq('evaluacion_id', params.evaluacionId)
       .eq('completada', true),
+    supabase
+      .from('verificaciones_saber')
+      .select('id', { count: 'exact', head: true })
+      .eq('colaborador_id', params.colaboradorId)
+      .eq('estado', 'no_cumple_pendiente')
+      .is('certificado_por', null),
   ]);
 
   // Pesos congelados al generar la evaluación (si existen); si no, los vigentes del nivel de cargo.
@@ -103,6 +111,7 @@ export async function cargarDesempenoIntegral(params: {
     pesos,
     pesosPersonalizados: personalizados,
     saberPct,
+    saberSinRevisar: sinRevisar ?? 0,
     hacer: params.indiceHacer,
     deber: params.indiceDeber,
     integral,

@@ -67,6 +67,16 @@ export function TarjetaIndiceIntegral({ datos }: { datos: DesempenoIntegral }) {
         </tbody>
       </table>
 
+      {datos.saberSinRevisar > 0 && (
+        <p className="text-xs text-medio bg-medio/10 border border-medio/20 rounded-lg px-3 py-2 flex gap-2">
+          <Info size={14} className="shrink-0 mt-0.5" />
+          <span>
+            {datos.saberSinRevisar === 1 ? 'Hay 1 requisito del Saber' : `Hay ${datos.saberSinRevisar} requisitos del Saber`} sin revisar por Talento Humano y por ahora{' '}
+            {datos.saberSinRevisar === 1 ? 'cuenta' : 'cuentan'} como no cumplido{datos.saberSinRevisar === 1 ? '' : 's'}. Conviene revisarlo en la ficha (Saber) antes de la retroalimentación: el índice puede cambiar.
+          </span>
+        </p>
+      )}
+
       {integral.incompleto && (
         <p className="text-xs text-medio bg-medio/10 border border-medio/20 rounded-lg px-3 py-2 flex gap-2">
           <Info size={14} className="shrink-0 mt-0.5" />

@@ -92,7 +92,7 @@ export async function recopilarContextoBrief(supabase: Cliente, evaluacionId: st
       supabase.from('ciclos_evaluacion').select('nombre').eq('id', ev.ciclo_id).maybeSingle(),
       supabase
         .from('evaluacion_tareas')
-        .select('tipo_evaluador, respuestas:respuestas_evaluacion(nota, item:evaluacion_item_id(id, bloque, titulo, activo))')
+        .select('tipo_evaluador, respuestas:respuestas_evaluacion(nota, item:evaluacion_item_id(id, bloque, titulo, activo, competencia:competencia_id(dimension)))')
         .eq('evaluacion_id', evaluacionId)
         .eq('completada', true),
       supabase
@@ -111,13 +111,13 @@ export async function recopilarContextoBrief(supabase: Cliente, evaluacionId: st
     ]);
 
   // ── Hacer / Deber: nota por ítem según quién la dio ──
-  type Acum = { titulo: string; bloque: BloqueEval; auto: number | null; lider: number | null; t: number[] };
+  type Acum = { titulo: string; dimension: 'hacer' | 'deber'; bloque: BloqueEval; auto: number | null; lider: number | null; t: number[] };
   const porItem = new Map<string, Acum>();
   for (const t of (tareas ?? []) as any[]) {
     for (const r of t.respuestas ?? []) {
       const it = primero(r.item as any) as any;
       if (!it || it.activo === false) continue;
-      const x: Acum = porItem.get(it.id) ?? { titulo: it.titulo, bloque: it.bloque, auto: null, lider: null, t: [] as number[] };
+      const x: Acum = porItem.get(it.id) ?? { titulo: it.titulo, dimension: (primero(it.competencia as any) as any)?.dimension === 'deber' ? 'deber' : 'hacer', bloque: it.bloque, auto: null, lider: null, t: [] as number[] };
       if (t.tipo_evaluador === 'autoevaluacion') x.auto = r.nota;
       else if (t.tipo_evaluador === 'lider') x.lider = r.nota;
       else if (r.nota != null) x.t.push(r.nota);
@@ -127,7 +127,7 @@ export async function recopilarContextoBrief(supabase: Cliente, evaluacionId: st
   const items: ItemEval[] = Array.from(porItem.values()).map((x) => ({
     titulo: x.titulo,
     bloque: x.bloque,
-    dimension: x.bloque === 'cultura' ? 'deber' : 'hacer',
+    dimension: x.dimension,
     auto: x.auto,
     lider: x.lider,
     terceros: prom(x.t),
