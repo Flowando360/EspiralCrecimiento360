@@ -6,7 +6,7 @@ import {
   registrarSeguimientoExterno,
   eliminarSeguimientoExterno,
 } from '@/app/(dashboard)/espiral-crecimiento/externos/actions';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 export interface Seguimiento {
   id: string;
@@ -26,7 +26,7 @@ export function SeguimientoExterno({
   puedeRegistrar: boolean;
   puedeBorrar: boolean;
 }) {
-  const [fecha, setFecha] = useState(() => new Date().toISOString().slice(0, 10));
+  const [fecha, setFecha] = useState(() => hoyISO());
   const [calificacion, setCalificacion] = useState('');
   const [comentario, setComentario] = useState('');
   const [error, setError] = useState<string | null>(null);

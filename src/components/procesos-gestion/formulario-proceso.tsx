@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { crearProcesoCompleto, actualizarProcesoCompleto } from '@/app/(dashboard)/procesos-gestion/actions';
-import { cn } from '@/lib/utils';
+import { cn, hoyISO } from '@/lib/utils';
 import { X, ChevronLeft, ChevronRight, Check, Plus, Trash2 } from 'lucide-react';
 import { ETIQUETA_MARCO, type Proceso, type Interaccion, type TipoProceso, type MarcoNormativo } from '@/components/procesos-gestion/mapa-procesos';
 
@@ -140,7 +140,7 @@ export function FormularioProceso({
             estado: 'vigente',
             responsable_id: responsableId || null,
             version: version || null,
-            fecha_actualizacion: new Date().toISOString().slice(0, 10),
+            fecha_actualizacion: hoyISO(),
             marcos,
             indice_madurez: 0,
           },
@@ -161,7 +161,7 @@ export function FormularioProceso({
             objetivo: objetivo || null,
             responsable_id: responsableId || null,
             version: version || null,
-            fecha_actualizacion: new Date().toISOString().slice(0, 10),
+            fecha_actualizacion: hoyISO(),
             marcos,
           },
           false

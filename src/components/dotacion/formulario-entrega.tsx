@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from 'react';
 import { consultarElegibilidadDotacion, crearEntrega, crearEntregaDesdeCatalogo } from '@/app/(dashboard)/dotacion/actions';
 import { etiquetaPeriodo, periodoDeFecha, proximoCorte } from '@/lib/dotacion/normativa';
 import { Plus, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { hoyISO } from '@/lib/utils';
 
 interface TallaCatalogo {
   id: string;
@@ -36,7 +37,7 @@ export function FormularioEntrega({
   const [colaboradorId, setColaboradorId] = useState('');
   const [categoria, setCategoria] = useState<'elemento_personal' | 'equipo_trabajo'>('elemento_personal');
   const [cantidad, setCantidad] = useState('1');
-  const [fechaEntrega, setFechaEntrega] = useState(() => new Date().toISOString().slice(0, 10));
+  const [fechaEntrega, setFechaEntrega] = useState(() => hoyISO());
   // Solo equipos de trabajo: en dotación el vencimiento lo fija el próximo corte obligatorio.
   const [fechaVencimiento, setFechaVencimiento] = useState('');
   const [excepcionMotivo, setExcepcionMotivo] = useState('');

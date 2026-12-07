@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/legal';
 
@@ -54,7 +55,7 @@ export async function crearRequisitoLegal(input: z.infer<typeof RequisitoLegalSc
       observaciones: parsed.data.observaciones || null,
       proceso_id: parsed.data.procesoId || null,
       responsable_id: parsed.data.responsableId || null,
-      fecha_ultima_revision: new Date().toISOString().slice(0, 10),
+      fecha_ultima_revision: hoyISO(),
     })
     .select('id')
     .single();
@@ -105,7 +106,7 @@ export async function marcarRequisitoLegalRevisado(id: string) {
   if (!perfil) return { ok: false as const, error: 'No autorizado' };
 
   const supabase = createClient();
-  const { error } = await supabase.from('requisitos_legales').update({ fecha_ultima_revision: new Date().toISOString().slice(0, 10) }).eq('id', id).eq('empresa_id', perfil.empresa_id);
+  const { error } = await supabase.from('requisitos_legales').update({ fecha_ultima_revision: hoyISO() }).eq('id', id).eq('empresa_id', perfil.empresa_id);
   if (error) return { ok: false as const, error: error.message };
   revalidatePath(RUTA);
   return { ok: true as const };

@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { otorgarPuntos, PUNTOS_PROCESOS } from '@/lib/nexa/gamificacion';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion';
 
@@ -69,7 +70,7 @@ export async function actualizarProceso(input: z.infer<typeof EditarProcesoSchem
       nombre: parsed.data.nombre,
       descripcion: parsed.data.descripcion || null,
       version: parsed.data.version || null,
-      fecha_actualizacion: new Date().toISOString().slice(0, 10),
+      fecha_actualizacion: hoyISO(),
     })
     .eq('id', parsed.data.id)
     .eq('empresa_id', perfil.empresa_id);
@@ -129,7 +130,7 @@ export async function crearRiesgo(input: z.infer<typeof RiesgoSchema>) {
       acciones_a_realizar: parsed.data.accionesARealizar || null,
       proceso_id: parsed.data.procesoId || null,
       frecuencia_revision: parsed.data.frecuenciaRevision || null,
-      fecha_ultima_revision: new Date().toISOString().slice(0, 10),
+      fecha_ultima_revision: hoyISO(),
     })
     .select('id')
     .single();
@@ -184,7 +185,7 @@ export async function marcarRiesgoRevisado(id: string) {
   const supabase = createClient();
   const { error } = await supabase
     .from('matriz_riesgos_controles')
-    .update({ fecha_ultima_revision: new Date().toISOString().slice(0, 10) })
+    .update({ fecha_ultima_revision: hoyISO() })
     .eq('id', id)
     .eq('empresa_id', perfil.empresa_id);
 
@@ -248,7 +249,7 @@ export async function actualizarEstadoChecklist(id: string, estado: 'cumple' | '
   const supabase = createClient();
   const { error } = await supabase
     .from('checklist_cumplimiento')
-    .update({ estado, fecha_verificacion: new Date().toISOString().slice(0, 10) })
+    .update({ estado, fecha_verificacion: hoyISO() })
     .eq('id', id)
     .eq('empresa_id', perfil.empresa_id);
 
@@ -416,7 +417,7 @@ export async function actualizarProcesoCompleto(input: z.infer<typeof EditarProc
       objetivo: d.objetivo || null,
       descripcion: d.descripcion || null,
       version: d.version || null,
-      fecha_actualizacion: new Date().toISOString().slice(0, 10),
+      fecha_actualizacion: hoyISO(),
     })
     .eq('id', d.id)
     .eq('empresa_id', perfil.empresa_id);

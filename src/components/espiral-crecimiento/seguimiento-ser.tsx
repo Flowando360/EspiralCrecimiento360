@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2, Plus } from 'lucide-react';
 import { registrarSeguimientoSer, eliminarSeguimientoSer } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/guia-flow/seguimiento-actions';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 export interface SeguimientoSerVista {
   id: string;
@@ -28,7 +28,7 @@ export function SeguimientoSer({
 }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   const [fecha, setFecha] = useState(hoy);
   const [fortalezas, setFortalezas] = useState('');
   const [motivadores, setMotivadores] = useState('');

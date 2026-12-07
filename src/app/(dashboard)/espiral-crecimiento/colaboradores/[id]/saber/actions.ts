@@ -9,6 +9,7 @@ import { z } from 'zod';
 import type { VerificacionSaber } from '@/types/colaborador';
 import { habilidadAplicaAlCargo } from '@/lib/competencias/nivel-cargo';
 import { estadoSugerido, nivelDesdeEsperado } from '@/lib/saber/dominio';
+import { hoyISO } from '@/lib/utils';
 
 const BLOQUES = [
   'formacion_academica',
@@ -115,7 +116,7 @@ export async function actualizarVerificacionSaber(input: z.infer<typeof Actualiz
       evidencia_url: parsed.data.evidenciaUrl || null,
       observaciones: parsed.data.observaciones || null,
       certificado_por: permiso.perfil.usuario_id,
-      fecha_verificacion: new Date().toISOString().slice(0, 10),
+      fecha_verificacion: hoyISO(),
     })
     .eq('id', parsed.data.id)
     .eq('colaborador_id', parsed.data.colaboradorId);
@@ -191,7 +192,7 @@ export async function generarChecklistSaber(colaboradorId: string) {
   ]);
   const yaEstan = new Set((existentes ?? []).map((e: any) => String(e.item_evaluado).trim().toLowerCase()));
   const registros = (hoja ?? []) as any[];
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   const nuevos: { bloque: string; item_evaluado: string; estado: string; evidencia_url?: string | null; observaciones: string; nivel_requerido?: number | null; fuente_evidencia?: string | null }[] = [];
   const origen = 'Generado desde el cargo y la hoja de vida.';

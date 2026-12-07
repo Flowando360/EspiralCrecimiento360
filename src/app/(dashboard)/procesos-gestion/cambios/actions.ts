@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/cambios';
 
@@ -109,7 +110,7 @@ export async function marcarCambioImplementado(id: string) {
   const supabase = createClient();
   const { error } = await supabase
     .from('solicitudes_cambio')
-    .update({ estado: 'implementado', fecha_implementacion: new Date().toISOString().slice(0, 10) })
+    .update({ estado: 'implementado', fecha_implementacion: hoyISO() })
     .eq('id', id)
     .eq('estado', 'aprobado');
   if (error) return { ok: false as const, error: error.message };

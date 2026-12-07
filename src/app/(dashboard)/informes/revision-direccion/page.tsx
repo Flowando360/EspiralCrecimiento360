@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { obtenerRevisionDireccion } from './data';
 import { SeccionesManuales } from '@/components/informes/secciones-manuales-revision';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 import { AlertTriangle, ShieldCheck, ListChecks, FileStack, GitPullRequestArrow, GraduationCap, Target } from 'lucide-react';
 
 function hace90Dias() {
@@ -13,7 +13,7 @@ function hace90Dias() {
 
 export default async function RevisionDireccionPage({ searchParams }: { searchParams: { desde?: string; hasta?: string } }) {
   const periodoInicio = searchParams.desde || hace90Dias();
-  const periodoFin = searchParams.hasta || new Date().toISOString().slice(0, 10);
+  const periodoFin = searchParams.hasta || hoyISO();
 
   const { perfil, revision } = await obtenerRevisionDireccion(periodoInicio, periodoFin);
   if (!perfil || !revision) redirect('/informes');

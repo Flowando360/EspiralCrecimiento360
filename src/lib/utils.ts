@@ -34,6 +34,14 @@ export function formatearFecha(fecha: string | Date): string {
   }).format(d);
 }
 
+/**
+ * «Hoy» en Colombia (AAAA-MM-DD). El servidor trabaja en hora universal: sin esto,
+ * desde las 7 p. m. todo quedaba fechado al día siguiente.
+ */
+export function hoyISO(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
+}
+
 export function diasHasta(fecha: string | Date): number {
   let d: Date;
   if (typeof fecha === 'string') {
@@ -41,8 +49,7 @@ export function diasHasta(fecha: string | Date): number {
   } else {
     d = new Date(fecha.getTime());
   }
-  const hoy = new Date();
-  hoy.setHours(0, 0, 0, 0);
+  const hoy = parsearFechaLocal(hoyISO());
   d.setHours(0, 0, 0, 0);
   return Math.round((d.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
 }

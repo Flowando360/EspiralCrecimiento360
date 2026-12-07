@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { obtenerInformeSST } from '@/app/(dashboard)/informes/sst/data';
 import { InformeSSTDocument } from '@/app/(dashboard)/informes/sst/pdf-document';
+import { hoyISO } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="informe-sst-${new Date().toISOString().slice(0, 10)}.pdf"`,
+      'Content-Disposition': `attachment; filename="informe-sst-${hoyISO()}.pdf"`,
     },
   });
 }

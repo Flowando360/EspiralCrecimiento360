@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { leerFiltrosEquipo } from '@/lib/informes/filtros-equipo';
 import ExcelJS from 'exceljs';
 import { obtenerInformeBrechas, type Agrupacion } from '@/app/(dashboard)/informes/brechas/data';
+import { hoyISO } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -45,7 +46,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(buffer, {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition': `attachment; filename="informe-brechas-${agrupacion}-${new Date().toISOString().slice(0, 10)}.xlsx"`,
+      'Content-Disposition': `attachment; filename="informe-brechas-${agrupacion}-${hoyISO()}.xlsx"`,
     },
   });
 }

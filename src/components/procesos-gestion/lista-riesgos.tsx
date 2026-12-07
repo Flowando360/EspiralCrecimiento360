@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { crearRiesgo, eliminarRiesgo, actualizarRiesgo, marcarRiesgoRevisado } from '@/app/(dashboard)/procesos-gestion/actions';
 import { Trash2, Plus, Pencil, Check, X, RefreshCw, AlertTriangle, ListChecks, GitPullRequestArrow } from 'lucide-react';
-import { cn, formatearFecha } from '@/lib/utils';
+import { cn, formatearFecha, hoyISO } from '@/lib/utils';
 import {
   CATEGORIAS_RIESGO,
   ETIQUETA_CATEGORIA,
@@ -166,7 +166,7 @@ export function ListaRiesgos({
             acciones_a_realizar: accionesARealizar || null,
             proceso_id: procesoId || null,
             frecuencia_revision: frecuenciaRevision || null,
-            fecha_ultima_revision: new Date().toISOString().slice(0, 10),
+            fecha_ultima_revision: hoyISO(),
           },
         ]);
         setRiesgo('');
@@ -189,7 +189,7 @@ export function ListaRiesgos({
   }
 
   function revisar(r: Riesgo) {
-    setRiesgos((prev) => prev.map((x) => (x.id === r.id ? { ...x, fecha_ultima_revision: new Date().toISOString().slice(0, 10) } : x)));
+    setRiesgos((prev) => prev.map((x) => (x.id === r.id ? { ...x, fecha_ultima_revision: hoyISO() } : x)));
     startTransition(async () => {
       await marcarRiesgoRevisado(r.id);
     });

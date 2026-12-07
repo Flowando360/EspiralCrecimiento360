@@ -3,6 +3,7 @@ import ExcelJS from 'exceljs';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { obtenerActividadesPlan, leerFiltrosPlan } from '@/app/(dashboard)/procesos-gestion/plan-trabajo/data';
 import { TIPOS_ACTIVIDAD, SISTEMAS, ESTADOS_ACTIVIDAD, POBLACIONES, etiqueta, estaAtrasada, resumirPlan } from '@/lib/plan-trabajo/catalogos';
+import { hoyISO } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
 
   const filtros = leerFiltrosPlan(req.nextUrl.searchParams);
   const filas = await obtenerActividadesPlan(perfil.empresa_id, filtros);
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Espiral de Crecimiento 360°';

@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/server';
 import { asignarFormacionPorAlerta } from '@/lib/nexa/asignar-formacion-por-alerta';
 import { enviarEmail } from '@/lib/email/resend';
 import { proximoCorte, etiquetaPeriodo, periodoDeFecha } from '@/lib/dotacion/normativa';
+import { hoyISO } from '@/lib/utils';
 
 const DIAS_AVISO_CORTE_DOTACION = 15;
 
@@ -25,7 +26,7 @@ export async function GET(req: NextRequest) {
   }
 
   const supabase = createAdminClient();
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   // 1. Vencer alertas pasadas
   const { data: vencidas } = await supabase

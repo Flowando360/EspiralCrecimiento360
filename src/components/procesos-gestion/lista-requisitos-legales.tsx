@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { crearRequisitoLegal, actualizarRequisitoLegal, marcarRequisitoLegalRevisado, eliminarRequisitoLegal } from '@/app/(dashboard)/procesos-gestion/legal/actions';
 import { Trash2, Plus, Pencil, Check, X, RefreshCw, Scale } from 'lucide-react';
-import { cn, formatearFecha } from '@/lib/utils';
+import { cn, formatearFecha, hoyISO } from '@/lib/utils';
 
 interface RequisitoLegal {
   id: string;
@@ -98,7 +98,7 @@ export function ListaRequisitosLegales({ requisitosIniciales, procesos, puedeEdi
             acciones_a_seguir: form.accionesASeguir || null,
             observaciones: form.observaciones || null,
             proceso_id: form.procesoId || null,
-            fecha_ultima_revision: new Date().toISOString().slice(0, 10),
+            fecha_ultima_revision: hoyISO(),
           },
           ...prev,
         ]);
@@ -118,7 +118,7 @@ export function ListaRequisitosLegales({ requisitosIniciales, procesos, puedeEdi
   }
 
   function revisar(id: string) {
-    setRequisitos((prev) => prev.map((r) => (r.id === id ? { ...r, fecha_ultima_revision: new Date().toISOString().slice(0, 10) } : r)));
+    setRequisitos((prev) => prev.map((r) => (r.id === id ? { ...r, fecha_ultima_revision: hoyISO() } : r)));
     startTransition(async () => {
       await marcarRequisitoLegalRevisado(id);
     });

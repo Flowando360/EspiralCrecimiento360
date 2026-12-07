@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { itemsCompletos, promedioDimension, DIMENSIONES_ITEMS } from '@/lib/clima/items';
+import { hoyISO } from '@/lib/utils';
 
 const AbrirRondaSchema = z.object({
   nombre: z.string().trim().min(1, 'El nombre es requerido'),
@@ -43,7 +44,7 @@ export async function cerrarRondaClima(rondaId: string) {
   const supabase = createClient();
   const { error } = await supabase
     .from('clima_rondas')
-    .update({ estado: 'cerrada', fecha_cierre: new Date().toISOString().slice(0, 10) })
+    .update({ estado: 'cerrada', fecha_cierre: hoyISO() })
     .eq('id', rondaId)
     .eq('empresa_id', perfil.empresa_id);
 

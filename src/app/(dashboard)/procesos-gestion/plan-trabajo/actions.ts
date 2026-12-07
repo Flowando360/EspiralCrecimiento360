@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { crearAcpm } from '@/app/(dashboard)/procesos-gestion/acpm/actions';
 import { TIPOS_ACTIVIDAD, SISTEMAS, ESTADOS_ACTIVIDAD, POBLACIONES } from '@/lib/plan-trabajo/catalogos';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/plan-trabajo';
 
@@ -42,7 +43,7 @@ function aFila(d: EntradaActividad) {
     sistema: d.sistema,
     fecha_programada: d.fechaProgramada,
     // Si se marca ejecutada y no se puso fecha, se toma la de hoy.
-    fecha_ejecutada: d.fechaEjecutada || (d.estado === 'ejecutada' ? new Date().toISOString().slice(0, 10) : null),
+    fecha_ejecutada: d.fechaEjecutada || (d.estado === 'ejecutada' ? hoyISO() : null),
     responsable_id: d.responsableId || null,
     poblacion_tipo: d.poblacionTipo,
     poblacion_detalle: d.poblacionTipo === 'todos' ? null : d.poblacionDetalle || null,

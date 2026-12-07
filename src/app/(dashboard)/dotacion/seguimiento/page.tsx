@@ -4,6 +4,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { redirect } from 'next/navigation';
 import { ArrowLeft, Users } from 'lucide-react';
 import { etiquetaPeriodo, periodoDeFecha, proximoCorte, fechaCorte } from '@/lib/dotacion/normativa';
+import { hoyISO } from '@/lib/utils';
 
 export default async function SeguimientoDotacionPage() {
   const perfil = await getPerfilActual();
@@ -11,7 +12,7 @@ export default async function SeguimientoDotacionPage() {
   if (perfil.rol !== 'admin_th') redirect('/inicio');
 
   const supabase = createClient();
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   const periodo = periodoDeFecha(hoy);
   const anioPeriodo = periodo.anio;
 

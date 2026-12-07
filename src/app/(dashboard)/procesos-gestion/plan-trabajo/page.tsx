@@ -8,6 +8,7 @@ import { GestorPlanTrabajo, type ActividadVista } from '@/components/procesos-ge
 import type { AdjuntoVista } from '@/components/espiral-crecimiento/adjuntos-simulacro';
 import { obtenerActividadesPlan, leerFiltrosPlan } from './data';
 import { TIPOS_ACTIVIDAD, SISTEMAS, ESTADOS_ACTIVIDAD, resumirPlan, semaforoCumplimiento, formatoPesos } from '@/lib/plan-trabajo/catalogos';
+import { hoyISO } from '@/lib/utils';
 
 type Params = { anio?: string; vista?: string; sistema?: string; tipo?: string; estado?: string };
 
@@ -33,7 +34,7 @@ export default async function PlanTrabajoPage({ searchParams }: { searchParams: 
   const filtros = leerFiltrosPlan(searchParams as Record<string, string | undefined>);
   const supabase = createClient();
   const puedeEditar = perfil.rol === 'admin_th';
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   const [filas, { data: colabs }, { data: aliadosRaw }] = await Promise.all([
     obtenerActividadesPlan(perfil.empresa_id, filtros),

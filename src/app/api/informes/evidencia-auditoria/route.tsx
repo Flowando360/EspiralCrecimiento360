@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { obtenerEvidenciaAuditoria, type TipoPaqueteAuditoria } from '@/app/(dashboard)/informes/evidencia-auditoria/data';
 import { generarZipEvidencia } from '@/lib/informes/evidencia-auditoria-zip';
+import { hoyISO } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(new Uint8Array(zipBuffer), {
     headers: {
       'Content-Type': 'application/zip',
-      'Content-Disposition': `attachment; filename="evidencia-auditoria-${tipo}-${new Date().toISOString().slice(0, 10)}.zip"`,
+      'Content-Disposition': `attachment; filename="evidencia-auditoria-${tipo}-${hoyISO()}.zip"`,
     },
   });
 }

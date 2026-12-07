@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { leerFiltrosEquipo } from '@/lib/informes/filtros-equipo';
 import ExcelJS from 'exceljs';
 import { obtenerInformeHistorico } from '@/app/(dashboard)/informes/historico/data';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(buffer, {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition': `attachment; filename="informe-historico-${new Date().toISOString().slice(0, 10)}.xlsx"`,
+      'Content-Disposition': `attachment; filename="informe-historico-${hoyISO()}.xlsx"`,
     },
   });
 }

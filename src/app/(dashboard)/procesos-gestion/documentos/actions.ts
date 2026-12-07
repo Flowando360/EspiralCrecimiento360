@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { otorgarPuntos, PUNTOS_PROCESOS } from '@/lib/nexa/gamificacion';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/documentos';
 
@@ -248,7 +249,7 @@ export async function aprobarValidacion(id: string, comentarios?: string) {
         revisado_por: solicitud.revisado_por ?? null,
         ubicacion: solicitud.ubicacion ?? null,
         formato: solicitud.formato ?? null,
-        fecha_emision: new Date().toISOString().slice(0, 10),
+        fecha_emision: hoyISO(),
       })
       .select('id')
       .single();

@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { calcularValoracionInherente, calcularValoracionResidual, evaluarNivel, type TipoRiesgo } from '@/lib/calculos/matriz-riesgos';
+import { hoyISO } from '@/lib/utils';
 
 const ROLES_PERMITIDOS = ['admin_th', 'gerencia'] as const;
 
@@ -27,7 +28,7 @@ export async function obtenerRevisionDireccion(periodoInicio: string, periodoFin
   if (!perfil || !(ROLES_PERMITIDOS as readonly string[]).includes(perfil.rol)) return { perfil: null, revision: null };
 
   const supabase = createClient();
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   const [
     { data: auditoriasRaw },

@@ -5,7 +5,7 @@ import { crearColaborador } from '@/app/(dashboard)/espiral-crecimiento/colabora
 import { CargaHojaVidaIA } from '@/components/espiral-crecimiento/carga-hoja-vida-ia';
 import type { EstadoColaborador, TipoContrato } from '@/types/colaborador';
 import { TIPOS_CONTRATO, calcularFinPrueba } from '@/lib/contratos';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 const ESTADOS: { value: EstadoColaborador; label: string }[] = [
   { value: 'periodo_prueba', label: 'Período de prueba' },
@@ -39,7 +39,7 @@ export function FormularioNuevoColaborador({
   const [sinLiderConfirmado, setSinLiderConfirmado] = useState(false);
   const [equipoIds, setEquipoIds] = useState<string[]>([]);
   const [filtroEquipo, setFiltroEquipo] = useState('');
-  const [fechaIngreso, setFechaIngreso] = useState(() => new Date().toISOString().slice(0, 10));
+  const [fechaIngreso, setFechaIngreso] = useState(() => hoyISO());
   const [tipoContrato, setTipoContrato] = useState<TipoContrato>('indefinido');
   const [estado, setEstado] = useState<EstadoColaborador>('periodo_prueba');
   const [salario, setSalario] = useState('');

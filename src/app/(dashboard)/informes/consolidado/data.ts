@@ -4,6 +4,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { obtenerUmbralAnonimato } from '@/lib/informes/anonimato';
 import { calcularTalento, type TalentoResumen } from '@/lib/informes/talento';
 import { coincideEquipo, hayFiltrosEquipo, describirFiltrosEquipo, type FiltrosEquipo } from '@/lib/informes/filtros-equipo';
+import { hoyISO } from '@/lib/utils';
 
 export interface FilaArea {
   area: string;
@@ -47,7 +48,7 @@ export async function obtenerInformeConsolidado(filtros: FiltrosEquipo = {}, per
   if (!perfil || !['admin_th', 'gerencia'].includes(perfil.rol)) return { perfil: null, informe: null };
 
   const supabase = createClient();
-  const hastaP = periodo.hasta || new Date().toISOString().slice(0, 10);
+  const hastaP = periodo.hasta || hoyISO();
   const desdeP =
     periodo.desde ||
     (() => {

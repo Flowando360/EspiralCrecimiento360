@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { resumirPlan } from '@/lib/plan-trabajo/catalogos';
+import { hoyISO } from '@/lib/utils';
 
 /**
  * Indicadores de SST y de Reclutamiento para el módulo Indicadores
@@ -78,7 +79,7 @@ export async function calcularIndicadoresSst(empresaId: string): Promise<Indicad
       .in('tipo', ['preingreso', 'periodico']);
     const examenes = (examenesRaw ?? []) as { colaborador_id: string; tipo: string; fecha_realizado: string; proxima_fecha: string | null }[];
     if (examenes.length > 0) {
-      const hoyIso = new Date().toISOString().slice(0, 10);
+      const hoyIso = hoyISO();
       const cubiertos = idsActivos.filter((id) => {
         const suyos = examenes.filter((e) => e.colaborador_id === id).sort((a, b) => (a.fecha_realizado < b.fecha_realizado ? 1 : -1));
         if (suyos.length === 0) return false;
@@ -222,7 +223,7 @@ export async function calcularIndicadoresPlan(empresaId: string) {
     presupuesto_estimado: a.presupuesto_estimado != null ? Number(a.presupuesto_estimado) : null,
     presupuesto_ejecutado: a.presupuesto_ejecutado != null ? Number(a.presupuesto_ejecutado) : null,
   }));
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   return {
     anio,
     general: resumirPlan(filas, hoy),

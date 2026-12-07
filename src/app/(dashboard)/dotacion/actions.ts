@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/dotacion';
 
@@ -116,7 +117,7 @@ export async function actualizarEstadoDotacion(id: string, estado: 'entregado' |
   const supabase = createClient();
   const { error } = await supabase
     .from('dotacion_entregas')
-    .update({ estado, fecha_devolucion: estado === 'devuelto' ? new Date().toISOString().slice(0, 10) : null })
+    .update({ estado, fecha_devolucion: estado === 'devuelto' ? hoyISO() : null })
     .eq('id', id)
     .eq('empresa_id', perfil.empresa_id);
 

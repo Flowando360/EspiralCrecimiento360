@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { calcularValoracionInherente, calcularValoracionResidual, evaluarNivel, type TipoRiesgo } from '@/lib/calculos/matriz-riesgos';
 import { calcularIndicadoresPlan, calcularIndicadoresSst } from '@/lib/informes/indicadores-sst-reclutamiento';
+import { hoyISO } from '@/lib/utils';
 
 /**
  * Cadena de evidencias del SG-SST (informe de Luisa 10.3): peligros y controles → capacitación → ejecución
@@ -18,7 +19,7 @@ export interface CadenaSst {
 
 export async function calcularCadenaSst(empresaId: string): Promise<CadenaSst> {
   const supabase = createClient() as any;
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
 
   const [{ data: riesgosRaw }, { data: simulacros }, { data: acpmRaw }, plan, sst] = await Promise.all([
     supabase.from('matriz_riesgos_controles').select('tipo, grado_impacto, grado_probabilidad, grado_efectividad_control').eq('empresa_id', empresaId),

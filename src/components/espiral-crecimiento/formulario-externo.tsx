@@ -8,6 +8,7 @@ import {
   actualizarExterno,
 } from '@/app/(dashboard)/espiral-crecimiento/externos/actions';
 import { TIPOS_EXTERNO, type TipoExterno } from '@/lib/colaboradores/externos';
+import { hoyISO } from '@/lib/utils';
 
 export interface DatosExterno {
   nombreCompleto: string;
@@ -26,7 +27,7 @@ export interface DatosExterno {
 
 const campo = 'w-full rounded-lg border border-marmol-200 px-2.5 py-1.5 text-sm bg-white';
 const label = 'block text-xs text-marmol-500 mb-1';
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyISO();
 
 function CamposVinculo({
   v,

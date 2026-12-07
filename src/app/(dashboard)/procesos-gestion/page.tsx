@@ -6,6 +6,7 @@ import { PanelPhva, type Pendiente } from '@/components/procesos-gestion/panel-p
 import { MapaProcesos, type Proceso, type Interaccion, type MarcoNormativo } from '@/components/procesos-gestion/mapa-procesos';
 import { ChecklistKanban } from '@/components/procesos-gestion/checklist-kanban';
 import { calcularIndiceMadurez, fechaDentroDeMeses } from '@/lib/calculos/indice-madurez';
+import { hoyISO } from '@/lib/utils';
 
 export default async function ProcesosGestionPage() {
   const perfil = await getPerfilActual();
@@ -71,7 +72,7 @@ export default async function ProcesosGestionPage() {
     marcosPorProceso.set(m.proceso_id as string, lista);
   }
 
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   const procesosConMarcos: Proceso[] = (procesos ?? []).map((p: any) => {
     const elementosDelProceso = (elementosRaw ?? []).filter((e: any) => e.proceso_id === p.id);
     const tiposPresentes = new Set(elementosDelProceso.map((e: any) => e.tipo));

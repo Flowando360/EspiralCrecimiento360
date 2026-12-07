@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import { eliminarExamenMedico, registrarExamenMedico } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/examenes/actions';
-import { formatearFecha } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 export interface ExamenItem {
   id: string;
@@ -21,7 +21,7 @@ const CONCEPTO: Record<string, string> = { apto: 'Apto', apto_con_restricciones:
 
 function estadoVigencia(proxima: string | null): { texto: string; clase: string } | null {
   if (!proxima) return null;
-  const dias = Math.round((new Date(proxima).getTime() - new Date(new Date().toISOString().slice(0, 10)).getTime()) / 86400000);
+  const dias = Math.round((new Date(proxima).getTime() - new Date(hoyISO()).getTime()) / 86400000);
   if (dias < 0) return { texto: `Vencido hace ${-dias} días`, clase: 'text-bajo' };
   if (dias <= 30) return { texto: `Vence en ${dias} días`, clase: 'text-medio' };
   return { texto: `Vigente hasta ${formatearFecha(proxima)}`, clase: 'text-alto' };

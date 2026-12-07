@@ -14,7 +14,7 @@ import {
 } from '@dnd-kit/core';
 import Link from 'next/link';
 import { agregarHallazgo, actualizarEstadoHallazgo, eliminarHallazgo } from '@/app/(dashboard)/procesos-gestion/auditorias/actions';
-import { cn, formatearFecha } from '@/lib/utils';
+import { cn, formatearFecha, hoyISO } from '@/lib/utils';
 import { Plus, Trash2, User, Calendar, ListChecks } from 'lucide-react';
 
 type TipoHallazgo = 'no_conformidad_mayor' | 'no_conformidad_menor' | 'observacion' | 'oportunidad_mejora';
@@ -299,7 +299,7 @@ function FormularioHallazgo({
     startTransition(async () => {
       const res = await agregarHallazgo({ auditoriaId, procesoId: procesoId || undefined, tipo, descripcion, requisitoIncumplido: requisitoIncumplido || undefined });
       if (res.ok) {
-        onCreado({ id: res.id, codigo: res.codigo, proceso_id: procesoId || null, tipo, descripcion, requisito_incumplido: requisitoIncumplido || null, responsable_id: null, estado: 'abierto', fecha_deteccion: new Date().toISOString().slice(0, 10) });
+        onCreado({ id: res.id, codigo: res.codigo, proceso_id: procesoId || null, tipo, descripcion, requisito_incumplido: requisitoIncumplido || null, responsable_id: null, estado: 'abierto', fecha_deteccion: hoyISO() });
       } else {
         setError(res.error);
       }

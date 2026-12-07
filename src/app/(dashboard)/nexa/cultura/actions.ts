@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
+import { hoyISO } from '@/lib/utils';
 
 const NO_AUTORIZADO = { ok: false as const, error: 'No autorizado' };
 
@@ -64,7 +65,7 @@ export async function cerrarRondaCultura(id: string) {
   if (!perfil) return NO_AUTORIZADO;
   const supabase = createClient() as any;
   const { error } = await supabase.from('cultura_rondas')
-    .update({ estado: 'cerrada', fecha_cierre: new Date().toISOString().slice(0, 10) })
+    .update({ estado: 'cerrada', fecha_cierre: hoyISO() })
     .eq('id', id)
     .eq('empresa_id', perfil.empresa_id);
   if (error) return { ok: false as const, error: error.message };

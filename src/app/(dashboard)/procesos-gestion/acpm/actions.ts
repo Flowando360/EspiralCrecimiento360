@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { otorgarPuntos, PUNTOS_PROCESOS } from '@/lib/nexa/gamificacion';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/acpm';
 
@@ -153,7 +154,7 @@ export async function cerrarAcpm(input: z.infer<typeof CerrarAcpmSchema>) {
       eficaz: d.eficaz,
       evidencia_eficacia_url: d.evidenciaUrl || null,
       estado: d.eficaz ? 'cerrada_efectiva' : 'reabierta',
-      fecha_cierre: d.eficaz ? new Date().toISOString().slice(0, 10) : null,
+      fecha_cierre: d.eficaz ? hoyISO() : null,
     })
     .eq('id', d.id)
     .eq('empresa_id', perfil.empresa_id);

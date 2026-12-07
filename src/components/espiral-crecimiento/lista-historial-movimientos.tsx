@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { agregarMovimiento, subirSoporteSancion } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/historial/actions';
-import { cn, formatearFecha } from '@/lib/utils';
+import { cn, formatearFecha, hoyISO } from '@/lib/utils';
 import { Plus, Paperclip } from 'lucide-react';
 
 export type TipoMovimiento =
@@ -90,7 +90,7 @@ export function ListaHistorialMovimientos({
   const [items, setItems] = useState(itemsIniciales);
   const [mostrarForm, setMostrarForm] = useState(false);
   const [tipo, setTipo] = useState<TipoMovimiento>('reconocimiento');
-  const [fecha, setFecha] = useState(new Date().toISOString().slice(0, 10));
+  const [fecha, setFecha] = useState(hoyISO());
   const [descripcion, setDescripcion] = useState('');
   const [cargoNuevoId, setCargoNuevoId] = useState('');
   const [motivoSalida, setMotivoSalida] = useState<(typeof MOTIVOS_SALIDA)[number]['valor']>('renuncia_voluntaria');

@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { analizarExcelMatriz, claveRequisito, type FilaRequisito } from '@/lib/legal/importacion-matriz';
+import { hoyISO } from '@/lib/utils';
 
 const MAX_BYTES = 1024 * 1024; // límite de las acciones del servidor
 
@@ -58,7 +59,7 @@ export async function confirmarImportacionMatriz(formData: FormData) {
   const listas = filas.filter((x) => x.estado === 'ok' && x.datos);
   if (listas.length === 0) return { ok: false as const, error: 'No hay filas válidas para importar' };
 
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyISO();
   const filasInsert = listas.map((x) => {
     const d = x.datos!;
     return {

@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/procesos-gestion/auditorias';
 
@@ -169,7 +170,7 @@ export async function actualizarEstadoHallazgo(auditoriaId: string, id: string, 
   const supabase = createClient();
   const { error } = await supabase
     .from('hallazgos_auditoria')
-    .update({ estado, fecha_cierre: estado === 'cerrado' ? new Date().toISOString().slice(0, 10) : null })
+    .update({ estado, fecha_cierre: estado === 'cerrado' ? hoyISO() : null })
     .eq('id', id);
   if (error) return { ok: false as const, error: error.message };
   revalidatePath(`${RUTA}/${auditoriaId}`);

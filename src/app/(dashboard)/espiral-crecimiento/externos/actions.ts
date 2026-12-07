@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { hoyISO } from '@/lib/utils';
 
 const TIPOS = ['contratista', 'transportador', 'asesor', 'freelance', 'proveedor', 'otro'] as const;
 
@@ -256,7 +257,7 @@ export async function actualizarExterno(input: z.infer<typeof EditarSchema>) {
       lider_id: d.responsableId || null,
       estado: d.estado,
       fecha_ingreso: d.fechaInicio,
-      fecha_salida: d.estado === 'inactivo' ? new Date().toISOString().slice(0, 10) : null,
+      fecha_salida: d.estado === 'inactivo' ? hoyISO() : null,
       tipo_externo: d.tipoExterno,
       entidad_externa: d.entidad || null,
       servicio: d.servicio,

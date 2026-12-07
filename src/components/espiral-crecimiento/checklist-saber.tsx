@@ -6,7 +6,7 @@ import {
   actualizarVerificacionSaber,
   eliminarVerificacionSaber,
 } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/saber/actions';
-import { cn } from '@/lib/utils';
+import { cn, hoyISO } from '@/lib/utils';
 import { Plus, Trash2 } from 'lucide-react';
 import type { BloqueSaber, EstadoVerificacionSaber, VerificacionSaber } from '@/types/colaborador';
 import { FUENTES_EVIDENCIA, NIVELES_DOMINIO, NIVELES_REQUERIDOS, estadoSugerido } from '@/lib/saber/dominio';
@@ -163,7 +163,7 @@ export function ChecklistSaber({
                 Fuente de la evidencia
                 <select
                   value={item.fuente_evidencia ?? ''}
-                  onChange={(e) => actualizar(item.id, { fuente_evidencia: e.target.value === '' ? null : e.target.value, fecha_evidencia: e.target.value === '' ? null : item.fecha_evidencia ?? new Date().toISOString().slice(0, 10) })}
+                  onChange={(e) => actualizar(item.id, { fuente_evidencia: e.target.value === '' ? null : e.target.value, fecha_evidencia: e.target.value === '' ? null : item.fecha_evidencia ?? hoyISO() })}
                   className="mt-0.5 w-full rounded-lg border border-marmol-200 px-2 py-1 text-xs"
                 >
                   <option value="">Sin definir</option>

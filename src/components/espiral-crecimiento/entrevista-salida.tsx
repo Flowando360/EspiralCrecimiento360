@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { guardarEntrevistaSalida } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/historial/actions';
 import { Check } from 'lucide-react';
+import { hoyISO } from '@/lib/utils';
 
 const MOTIVOS = [
   { valor: 'renuncia_voluntaria', etiqueta: 'Renuncia voluntaria' },
@@ -28,7 +29,7 @@ export function EntrevistaSalida({
   colaboradorId: string;
   inicial: EntrevistaInicial | null;
 }) {
-  const [fecha, setFecha] = useState(inicial?.fecha ?? new Date().toISOString().slice(0, 10));
+  const [fecha, setFecha] = useState(inicial?.fecha ?? hoyISO());
   const [motivoCategoria, setMotivoCategoria] = useState(inicial?.motivo_categoria ?? 'renuncia_voluntaria');
   const [motivoDetalle, setMotivoDetalle] = useState(inicial?.motivo_detalle ?? '');
   const [recomendaria, setRecomendaria] = useState<'si' | 'no' | 'sin_dato'>(

@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { buscarCandidatoExistente } from '@/lib/reclutamiento/duplicados';
 import { borradorOferta, limpiarPerfilParaOferta, mejorarOfertaConIA, type PerfilCargoOferta } from '@/lib/reclutamiento/oferta';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/reclutamiento';
 
@@ -78,7 +79,7 @@ export async function actualizarEstadoVacante(id: string, estado: (typeof ESTADO
   const supabase = createClient();
   const { error } = await supabase
     .from('vacantes')
-    .update({ estado, fecha_cierre: seCierra ? new Date().toISOString().slice(0, 10) : null })
+    .update({ estado, fecha_cierre: seCierra ? hoyISO() : null })
     .eq('id', id)
     .eq('empresa_id', perfil.empresa_id);
 

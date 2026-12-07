@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
+import { hoyISO } from '@/lib/utils';
 
 const RUTA = '/espiral-crecimiento/pdi';
 const ESTADOS_PDI = ['pendiente', 'en_curso', 'cumplido', 'vencido'] as const;
@@ -18,7 +19,7 @@ export async function actualizarEstadoPdi(id: string, estado: EstadoPdi) {
     .from('planes_desarrollo')
     .update({
       estado,
-      fecha_cumplimiento: estado === 'cumplido' ? new Date().toISOString().slice(0, 10) : null,
+      fecha_cumplimiento: estado === 'cumplido' ? hoyISO() : null,
     })
     .eq('id', id);
 

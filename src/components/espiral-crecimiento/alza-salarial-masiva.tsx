@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { previsualizarAlzaSalarial, aplicarAlzaSalarialMasiva } from '@/app/(dashboard)/administracion/salarios/actions';
-import { formatearCOP } from '@/lib/utils';
+import { formatearCOP, hoyISO } from '@/lib/utils';
 import { AlertTriangle, ArrowRight, CheckCircle2, Search } from 'lucide-react';
 
 type Comparador = 'igual' | 'menor_o_igual' | 'mayor_o_igual';
@@ -21,7 +21,7 @@ export function AlzaSalarialMasiva() {
   const [monto, setMonto] = useState('');
   const [modo, setModo] = useState<Modo>('fijo');
   const [valor, setValor] = useState('');
-  const [fecha, setFecha] = useState(new Date().toISOString().slice(0, 10));
+  const [fecha, setFecha] = useState(hoyISO());
   const [nota, setNota] = useState('');
 
   const [preview, setPreview] = useState<FilaPreview[] | null>(null);

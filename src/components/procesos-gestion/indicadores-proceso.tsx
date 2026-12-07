@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { crearIndicador, eliminarIndicador, agregarMedicion, eliminarMedicion } from '@/app/(dashboard)/procesos-gestion/[id]/indicadores-actions';
-import { cn, formatearFecha } from '@/lib/utils';
+import { cn, formatearFecha, hoyISO } from '@/lib/utils';
 import { Plus, Trash2, TrendingUp, TrendingDown } from 'lucide-react';
 
 type Unidad = 'numero' | 'porcentaje' | 'dias' | 'moneda';
@@ -229,7 +229,7 @@ function FormularioMedicion({
     startTransition(async () => {
       const res = await agregarMedicion({ procesoId, indicadorId, periodo, valor: Number(valor) });
       if (res.ok) {
-        onCreada({ id: res.id, periodo, valor: Number(valor), fecha_medicion: new Date().toISOString().slice(0, 10), observaciones: null });
+        onCreada({ id: res.id, periodo, valor: Number(valor), fecha_medicion: hoyISO(), observaciones: null });
       } else {
         setError(res.error);
       }
