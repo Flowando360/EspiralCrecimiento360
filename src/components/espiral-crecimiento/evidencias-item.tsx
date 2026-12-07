@@ -52,9 +52,10 @@ export function EvidenciasItem({
   if (bloqueado && adjuntos.length === 0) return null;
 
   return (
-    <div className="mt-2.5 space-y-1.5">
+    // «contents»: el botón queda en la misma línea que «Agregar observación» y la lista de adjuntos baja completa.
+    <div className="contents">
       {adjuntos.length > 0 && (
-        <ul className="space-y-1">
+        <ul className="order-last w-full space-y-1">
           {adjuntos.map((a) => (
             <li key={a.ruta} className="flex items-center gap-2 text-xs">
               <Paperclip size={12} className="text-marmol-400 shrink-0" />
@@ -76,23 +77,27 @@ export function EvidenciasItem({
         </ul>
       )}
       {!bloqueado && (
-        <div className="flex items-center gap-2 flex-wrap">
+        <>
           <input
             ref={entrada}
             type="file"
             accept="image/jpeg,image/png,image/webp,application/pdf,.docx,.xlsx"
             disabled={pending || !tieneRespuesta}
             onChange={subir}
-            className="text-xs max-w-[14rem] disabled:opacity-50"
-            aria-label="Adjuntar evidencia"
+            className="hidden"
           />
-          <span className="text-[11px] text-marmol-400">
-            {tieneRespuesta ? 'Adjunta una evidencia que sustente la nota (foto, PDF, Word o Excel, hasta 4 MB; máx. 5).' : 'Elige primero la nota para poder adjuntar evidencia.'}
-          </span>
-          {pending && <span className="text-xs text-marmol-400">Subiendo…</span>}
-        </div>
+          <button
+            type="button"
+            disabled={pending || !tieneRespuesta}
+            onClick={() => entrada.current?.click()}
+            title={tieneRespuesta ? 'Foto, PDF, Word o Excel que sustente la nota, hasta 4 MB (máximo 5).' : 'Elige primero la nota para poder adjuntar evidencia.'}
+            className="inline-flex items-center gap-1 text-xs text-marmol-400 hover:text-flow-600 disabled:opacity-50 disabled:hover:text-marmol-400"
+          >
+            <Paperclip size={12} /> {pending ? 'Subiendo…' : 'Adjuntar evidencia'}
+          </button>
+        </>
       )}
-      {error && <p className="text-xs text-bajo">{error}</p>}
+      {error && <p className="w-full text-xs text-bajo">{error}</p>}
     </div>
   );
 }

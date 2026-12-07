@@ -17,7 +17,7 @@ Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefij
 - «No aplica» (no cuenta en el puntaje; exige explicación) y guardar para responder después: **ya existían**.
 - **Nuevo y publicado:** al pulsar «Enviar valoración» con algo pendiente, se marca en rojo cada ítem que falta y la pantalla va al primero. Probado en local con ítems ficticios; falta verlo con una valoración real.
 - La fecha de cierre del ciclo **no bloquea** respuestas (informativa). Por decidir si debe bloquear.
-- La barra fija de la valoración es muy alta en pantallas bajas o celular: se ofreció compactarla.
+- **Hecho y publicado (mejora visual pedida por una usuaria):** barra de una línea (de 416 a 54 px), «Ver resumen» (por bloque, qué respondió, qué falta y salto a la pregunta), bloques plegables, «Adjuntar evidencia» como enlace y arreglo en celular (las notas se montaban sobre el texto). Probado en local con 61 ítems ficticios; falta el visto bueno de la usuaria con su valoración real.
 
 ## DÓNDE QUEDAMOS (2026-12-06)
 Esta sección manda: las secciones de abajo son el historial y varios «pendientes» que mencionan ya están resueltos.

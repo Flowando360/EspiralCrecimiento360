@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { guardarBorrador, enviarValoracion } from '@/app/(dashboard)/espiral-crecimiento/evaluar/actions';
 import { cn } from '@/lib/utils';
-import { Check, Lock, Save, Send } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ListChecks, Lock, Save, Send, X } from 'lucide-react';
 import { EvidenciasItem } from '@/components/espiral-crecimiento/evidencias-item';
 import type { EvidenciaVista } from '@/app/(dashboard)/espiral-crecimiento/evaluar/evidencias-actions';
 
@@ -107,6 +107,17 @@ export function FormularioEvaluacion({
   // Al intentar enviar con algo pendiente, lo que falta se marca en rojo hasta completarlo.
   const [marcarPendientes, setMarcarPendientes] = useState(false);
   const barraRef = useRef<HTMLDivElement>(null);
+  const [resumenAbierto, setResumenAbierto] = useState(false);
+  const [soloFaltantes, setSoloFaltantes] = useState(false);
+  const [bloquesAbiertos, setBloquesAbiertos] = useState<Record<string, boolean>>({}); // dentro del resumen
+  const [plegados, setPlegados] = useState<Record<string, boolean>>({}); // en la lista de preguntas
+
+  useEffect(() => {
+    if (!resumenAbierto) return;
+    const cerrar = (e: KeyboardEvent) => e.key === 'Escape' && setResumenAbierto(false);
+    window.addEventListener('keydown', cerrar);
+    return () => window.removeEventListener('keydown', cerrar);
+  }, [resumenAbierto]);
 
   function respuestasActuales() {
     return items
@@ -148,19 +159,25 @@ export function FormularioEvaluacion({
     return typeof notas[itemId] === 'number' ? null : 'respuesta';
   }
 
-  function irAlPrimerPendiente() {
-    // En el mismo orden en que se ven en pantalla (por bloques).
-    const primero = itemsPorBloque.flatMap((g) => g.items).find((i) => pendienteDe(i.id));
-    if (!primero) return;
-    // Se espera a que aparezca el aviso y se deja el ítem justo debajo de la barra fija, sin que lo tape.
+  /** Lleva la ventana a un ítem o a un bloque, dejándolo justo debajo de la barra fija. */
+  function irA(elementoId: string, bloque: Bloque) {
+    setResumenAbierto(false);
+    setPlegados((prev) => ({ ...prev, [bloque]: false }));
+    // Se espera a que el bloque se despliegue y a que la barra tome su altura final.
     setTimeout(() => {
-      const el = document.getElementById(`item-${primero.id}`);
+      const el = document.getElementById(elementoId);
       const barra = barraRef.current;
       if (!el || !barra) return;
       // Se mueve la ventana (scrollIntoView también correría la tarjeta, que recorta su contenido).
       const debajoDeLaBarra = (parseFloat(getComputedStyle(barra).top) || 0) + barra.offsetHeight + 8;
       window.scrollBy({ top: el.getBoundingClientRect().top - debajoDeLaBarra, behavior: 'smooth' });
     }, 50);
+  }
+
+  function irAlPrimerPendiente() {
+    // En el mismo orden en que se ven en pantalla (por bloques).
+    const primero = itemsPorBloque.flatMap((g) => g.items).find((i) => pendienteDe(i.id));
+    if (primero) irA(`item-${primero.id}`, primero.bloque);
   }
 
   async function enviar() {
@@ -319,107 +336,6 @@ export function FormularioEvaluacion({
         </div>
       )}
 
-      {/* ── Barra fija: avance, subtotales y acciones (se queda arriba al hacer scroll) ── */}
-      <div ref={barraRef} className="card p-4 sticky top-16 sm:top-[4.5rem] z-10 backdrop-blur bg-white/95 space-y-3">
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="h-11 w-11 shrink-0 rounded-full bg-flow-50 flex items-center justify-center">
-              <span className="font-display text-base font-bold text-flow-700">{totalGeneral ?? '—'}</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-marmol-800">Promedio general</p>
-              <p className="text-xs text-marmol-500">
-                {totalRespondidos} de {items.length} ítems respondidos
-                {totalNoAplica > 0 && ` · ${totalNoAplica} «No aplica»`}
-              </p>
-              <div className="mt-1 h-1.5 w-40 max-w-full overflow-hidden rounded-full bg-marmol-100">
-                <div
-                  className="h-full bg-crecimiento transition-all"
-                  style={{ width: `${items.length ? Math.round((100 * totalRespondidos) / items.length) : 0}%` }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {!enviada && (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={guardarAvance}
-                disabled={accion !== null}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-flow-500 text-flow-700 hover:bg-flow-50 disabled:opacity-50 text-sm font-medium px-3.5 py-2 transition"
-              >
-                <Save size={14} /> {accion === 'guardando' ? 'Guardando…' : 'Guardar avance'}
-              </button>
-              <button
-                type="button"
-                onClick={enviar}
-                disabled={accion !== null}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-flow-500 hover:bg-flow-600 text-white disabled:opacity-50 text-sm font-medium px-3.5 py-2 transition"
-              >
-                <Send size={14} /> {accion === 'enviando' ? 'Enviando…' : 'Enviar valoración'}
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {itemsPorBloque.map(({ bloque, items: itemsBloque }) => (
-            <div key={bloque} className="rounded-lg bg-marmol-50 px-3 py-2">
-              <p className={cn('text-[11px] font-medium leading-tight', ETIQUETA_BLOQUE[bloque].color)}>
-                {ETIQUETA_BLOQUE[bloque].titulo}
-              </p>
-              <p className="mt-0.5 font-display text-base font-semibold text-marmol-800">
-                {subtotalesPorBloque[bloque] ?? '—'}
-                <span className="text-xs font-normal text-marmol-400">
-                  {' '}· {itemsBloque.length} {itemsBloque.length === 1 ? 'ítem' : 'ítems'}
-                </span>
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {!enviada && totalNoAplica > 0 && (
-          <p className="text-xs text-marmol-500">
-            Los ítems «No aplica» no cuentan como cero: se excluyen del promedio. Cada uno necesita una breve explicación.
-          </p>
-        )}
-        {!enviada && (
-          <p className="text-xs text-marmol-500">
-            {faltan > 0
-              ? `Puedes guardar tu avance y terminar después. Para enviar necesitas responder todos los ítems (faltan ${faltan}). Si pulsas «Enviar valoración», se marcan en rojo.`
-              : 'Respondiste todos los ítems. Cuando estés lista o listo, envía tu valoración: después no podrás cambiarla.'}
-          </p>
-        )}
-        {!enviada && marcarPendientes && faltan + sinExplicar > 0 && (
-          <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-bajo bg-red-50 px-3 py-2 text-sm text-bajo">
-            <span>
-              Todavía no se puede enviar. Lo que está en rojo falta:
-              {faltan > 0 && ` ${faltan} sin responder`}
-              {faltan > 0 && sinExplicar > 0 && ' y'}
-              {sinExplicar > 0 && ` ${sinExplicar} «No aplica» sin explicar`}.
-            </span>
-            <button type="button" onClick={irAlPrimerPendiente} className="font-medium underline">
-              Ir al primero
-            </button>
-          </div>
-        )}
-        {!enviada && autoguardado && (
-          <p role="status" className={cn('text-xs font-medium', autoguardado === 'error' ? 'text-bajo' : autoguardado === 'guardando' ? 'text-medio' : 'text-alto')}>
-            {autoguardado === 'guardando'
-              ? 'Guardando tus respuestas…'
-              : autoguardado === 'error'
-                ? 'Algunas respuestas no se guardaron. Pulsa «Guardar avance» para reintentar.'
-                : 'Todas tus respuestas están guardadas.'}
-          </p>
-        )}
-        {mensaje && (
-          <p role={mensaje.tipo === 'error' ? 'alert' : 'status'} className={cn('text-sm', mensaje.tipo === 'error' ? 'text-bajo' : 'text-alto')}>
-            {mensaje.texto}
-          </p>
-        )}
-      </div>
-
       <div className="rounded-lg border border-marmol-200 bg-marmol-50 px-3 py-2 text-xs text-marmol-600">
         <span className="font-medium text-marmol-700">Cómo leer la escala: </span>
         {DESCRIPTORES_ESCALA.map((d) => (
@@ -428,20 +344,198 @@ export function FormularioEvaluacion({
           </span>
         ))}
         <span className="block mt-0.5 text-marmol-400">1 = no cumple lo esperado · 3 = cumple lo esperado para el cargo · 5 = es referente para los demás.</span>
+        {!enviada && (
+          <span className="block mt-1 text-marmol-500">
+            Puedes parar y terminar después. «No aplica» no cuenta como cero y pide una breve explicación.
+          </span>
+        )}
       </div>
+
+      {/* ── Barra fija compacta: avance y acciones. El detalle por bloque está en «Ver resumen». ── */}
+      <div ref={barraRef} className="card sticky top-16 sm:top-[4.5rem] z-10 backdrop-blur bg-white/95 px-3 py-2 space-y-1.5">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-9 w-9 shrink-0 rounded-full bg-flow-50 flex items-center justify-center" title="Promedio general">
+              <span className="font-display text-sm font-bold text-flow-700">{totalGeneral ?? '—'}</span>
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-marmol-800">
+                {totalRespondidos} de {items.length} respondidos
+              </p>
+              <div className="mt-1 h-1.5 w-32 max-w-full overflow-hidden rounded-full bg-marmol-100">
+                <div
+                  className="h-full bg-crecimiento transition-all"
+                  style={{ width: `${items.length ? Math.round((100 * totalRespondidos) / items.length) : 0}%` }}
+                />
+              </div>
+            </div>
+            {!enviada && autoguardado && autoguardado !== 'error' && (
+              <p role="status" className={cn('text-xs font-medium', autoguardado === 'guardando' ? 'text-medio' : 'text-alto')}>
+                {autoguardado === 'guardando' ? 'Guardando…' : 'Guardado ✓'}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setResumenAbierto(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-marmol-200 text-marmol-700 hover:border-flow-300 text-xs font-medium px-2.5 py-1.5 transition"
+            >
+              <ListChecks size={14} /> <span><span className="hidden sm:inline">Ver resumen</span><span className="sm:hidden">Resumen</span></span>
+            </button>
+            {!enviada && (
+              <>
+                <button
+                  type="button"
+                  onClick={guardarAvance}
+                  disabled={accion !== null}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-flow-500 text-flow-700 hover:bg-flow-50 disabled:opacity-50 text-xs font-medium px-2.5 py-1.5 transition"
+                >
+                  <Save size={14} /> {accion === 'guardando' ? 'Guardando…' : <span>Guardar<span className="hidden sm:inline"> avance</span></span>}
+                </button>
+                <button
+                  type="button"
+                  onClick={enviar}
+                  disabled={accion !== null}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-flow-500 hover:bg-flow-600 text-white disabled:opacity-50 text-xs font-medium px-2.5 py-1.5 transition"
+                >
+                  <Send size={14} /> {accion === 'enviando' ? 'Enviando…' : <span>Enviar<span className="hidden sm:inline"> valoración</span></span>}
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {!enviada && marcarPendientes && faltan + sinExplicar > 0 && (
+          <div role="alert" className="flex flex-wrap items-center gap-x-2 rounded-lg border border-bajo bg-red-50 px-2.5 py-1 text-xs text-bajo">
+            <span>
+              No se puede enviar:
+              {faltan > 0 && ` ${faltan} sin responder`}
+              {faltan > 0 && sinExplicar > 0 && ' y'}
+              {sinExplicar > 0 && ` ${sinExplicar} «No aplica» sin explicar`} (en rojo).
+            </span>
+            <button type="button" onClick={irAlPrimerPendiente} className="font-medium underline">
+              Ir al primero
+            </button>
+          </div>
+        )}
+        {!enviada && autoguardado === 'error' && (
+          <p role="alert" className="text-xs font-medium text-bajo">
+            Algunas respuestas no se guardaron. Pulsa «Guardar avance» para reintentar.
+          </p>
+        )}
+        {mensaje && (
+          <p role={mensaje.tipo === 'error' ? 'alert' : 'status'} className={cn('text-xs', mensaje.tipo === 'error' ? 'text-bajo' : 'text-alto')}>
+            {mensaje.texto}
+          </p>
+        )}
+      </div>
+
+      {resumenAbierto && (
+        <div className="fixed inset-0 z-[70] !m-0 flex items-start justify-center bg-black/40 p-3 sm:p-6" onClick={() => setResumenAbierto(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Resumen de la valoración"
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-marmol-100 px-4 py-3">
+              <div>
+                <p className="font-display text-base font-semibold text-marmol-900">Promedio general: {totalGeneral ?? '—'}</p>
+                <p className="text-xs text-marmol-500">
+                  {totalRespondidos} de {items.length} respondidos
+                  {totalNoAplica > 0 && ` · ${totalNoAplica} «No aplica»`}
+                </p>
+              </div>
+              <button type="button" autoFocus onClick={() => setResumenAbierto(false)} aria-label="Cerrar resumen" className="rounded-lg p-1.5 text-marmol-500 hover:bg-marmol-50">
+                <X size={18} />
+              </button>
+            </div>
+
+            {!enviada && (
+              <label className="flex items-center gap-2 border-b border-marmol-100 px-4 py-2 text-sm text-marmol-700">
+                <input type="checkbox" checked={soloFaltantes} onChange={(e) => setSoloFaltantes(e.target.checked)} />
+                Ver solo lo que falta
+              </label>
+            )}
+
+            <div className="overflow-y-auto">
+              {soloFaltantes && !enviada && items.every((i) => !pendienteDe(i.id)) && (
+                <p className="px-4 py-4 text-sm text-alto">No falta nada. Ya puedes enviar la valoración.</p>
+              )}
+              {itemsPorBloque.map(({ bloque, items: itemsBloque }) => {
+                const faltanBloque = itemsBloque.filter((i) => pendienteDe(i.id)).length;
+                const filtrando = soloFaltantes && !enviada;
+                if (filtrando && faltanBloque === 0) return null;
+                const abierto = filtrando || Boolean(bloquesAbiertos[bloque]);
+                return (
+                  <div key={bloque} className="border-b border-marmol-100 last:border-0">
+                    <button
+                      type="button"
+                      aria-expanded={abierto}
+                      onClick={() => setBloquesAbiertos((prev) => ({ ...prev, [bloque]: !prev[bloque] }))}
+                      className="flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-marmol-50"
+                    >
+                      {abierto ? <ChevronDown size={14} className="shrink-0" /> : <ChevronRight size={14} className="shrink-0" />}
+                      <span className={cn('flex-1 text-sm font-medium', ETIQUETA_BLOQUE[bloque].color)}>{ETIQUETA_BLOQUE[bloque].titulo}</span>
+                      <span className="text-sm font-semibold text-marmol-800">{subtotalesPorBloque[bloque] ?? '—'}</span>
+                      <span className={cn('w-24 shrink-0 text-right text-xs', faltanBloque > 0 ? 'text-marmol-500' : 'text-alto')}>
+                        {faltanBloque > 0 ? `faltan ${faltanBloque} de ${itemsBloque.length}` : `completo ✓`}
+                      </span>
+                    </button>
+                    {abierto && (
+                      <ul className="pb-2">
+                        {itemsBloque
+                          .filter((i) => !filtrando || pendienteDe(i.id))
+                          .map((i) => {
+                            const falta = pendienteDe(i.id);
+                            return (
+                              <li key={i.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => irA(`item-${i.id}`, bloque)}
+                                  className="flex w-full items-start gap-3 px-4 py-1.5 pl-10 text-left text-xs hover:bg-flow-50"
+                                >
+                                  <span className="flex-1 text-marmol-700">{i.titulo}</span>
+                                  <span className={cn('shrink-0 font-semibold', falta ? 'text-bajo' : 'text-marmol-800')}>
+                                    {falta === 'respuesta' ? 'falta' : falta === 'explicacion' ? 'sin explicar' : noAplica[i.id] ? 'No aplica' : notas[i.id]}
+                                  </span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {itemsPorBloque.map(({ bloque, items: itemsBloque }) => (
         <div key={bloque}>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className={cn('font-display text-sm font-bold uppercase tracking-wide', ETIQUETA_BLOQUE[bloque].color)}>
+          <button
+            type="button"
+            id={`bloque-${bloque}`}
+            aria-expanded={!plegados[bloque]}
+            onClick={() => setPlegados((prev) => ({ ...prev, [bloque]: !prev[bloque] }))}
+            className="mb-3 flex w-full items-center gap-1.5 text-left"
+          >
+            {plegados[bloque] ? <ChevronRight size={16} className="shrink-0 text-marmol-500" /> : <ChevronDown size={16} className="shrink-0 text-marmol-500" />}
+            <h2 className={cn('flex-1 font-display text-sm font-bold uppercase tracking-wide', ETIQUETA_BLOQUE[bloque].color)}>
               {ETIQUETA_BLOQUE[bloque].titulo}
             </h2>
-            <span className="text-xs text-marmol-400">
-              Subtotal: <span className="font-semibold text-marmol-700">{subtotalesPorBloque[bloque] ?? '—'}</span>
+            <span className="shrink-0 text-xs text-marmol-400">
+              {itemsBloque.filter((i) => typeof notas[i.id] === 'number' || noAplica[i.id]).length} de {itemsBloque.length} · Subtotal:{' '}
+              <span className="font-semibold text-marmol-700">{subtotalesPorBloque[bloque] ?? '—'}</span>
             </span>
-          </div>
+          </button>
 
-          <div className="card divide-y divide-marmol-100 overflow-hidden">
+          <div className={cn('card divide-y divide-marmol-100 overflow-hidden', plegados[bloque] && 'hidden')}>
             {itemsBloque.map((item) => {
               const nota = notas[item.id];
               const esNoAplica = Boolean(noAplica[item.id]);
@@ -458,7 +552,7 @@ export function FormularioEvaluacion({
                     </p>
                   )}
                   <div className="flex items-start justify-between gap-4 flex-wrap sm:flex-nowrap">
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                       <h3 className="font-medium text-marmol-900 text-sm">{item.titulo}</h3>
                       {item.descripcion && (
                         <p className="text-xs text-marmol-500 mt-0.5">
@@ -530,7 +624,7 @@ export function FormularioEvaluacion({
                     </p>
                   )}
 
-                  <div className="mt-2.5 flex items-center gap-2">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     <button
                       type="button"
                       onClick={() => setExpandido(estaExpandido ? null : item.id)}
@@ -546,15 +640,14 @@ export function FormularioEvaluacion({
                         <Check size={11} /> Guardado
                       </span>
                     )}
-                  </div>
-
-                  <EvidenciasItem
+                    <EvidenciasItem
                     tareaId={evaluacionTareaId}
                     itemId={item.id}
                     iniciales={evidenciasIniciales[item.id] ?? []}
                     bloqueado={enviada}
                     tieneRespuesta={typeof nota === 'number' || esNoAplica}
-                  />
+                    />
+                  </div>
 
                   {(estaExpandido || pendiente === 'explicacion') && (
                     <textarea
