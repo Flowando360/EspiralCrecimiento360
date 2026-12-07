@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
 import { StatCard } from '@/components/ui/stat-card';
@@ -17,6 +18,8 @@ const MESES = [
 export default async function IndicadoresPage({ searchParams }: { searchParams?: { area?: string; liderId?: string } }) {
   const perfil = await getPerfilActual();
   if (!perfil) return null;
+  // Vistas de equipo: mismas personas que las ven en el menú (la dirección escrita a mano no basta).
+  if (perfil.rol === 'colaborador' || perfil.rol === 'auditor_externo') redirect(perfil.rol === 'colaborador' ? '/mi-perfil' : '/inicio');
 
   const supabase = createClient();
   const umbralAnonimato = await obtenerUmbralAnonimato(perfil.empresa_id);

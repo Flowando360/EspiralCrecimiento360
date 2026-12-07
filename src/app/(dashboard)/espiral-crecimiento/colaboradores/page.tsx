@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
@@ -9,6 +10,8 @@ import { ListaColaboradores } from '@/components/espiral-crecimiento/lista-colab
 export default async function ColaboradoresPage() {
   const perfil = await getPerfilActual();
   if (!perfil) return null;
+  // Vistas de equipo: mismas personas que las ven en el menú (la dirección escrita a mano no basta).
+  if (perfil.rol === 'colaborador' || perfil.rol === 'auditor_externo') redirect(perfil.rol === 'colaborador' ? '/mi-perfil' : '/inicio');
 
   const supabase = createClient();
 
@@ -42,14 +45,12 @@ export default async function ColaboradoresPage() {
           </p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
-        {perfil.rol !== 'colaborador' && perfil.rol !== 'auditor_externo' && (
-          <a
-            href="/api/colaboradores/exportar"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-marmol-200 hover:border-flow-300 text-marmol-600 text-sm font-medium px-3.5 py-2 transition"
-          >
-            <FileSpreadsheet size={16} /> Exportar a Excel
-          </a>
-        )}
+        <a
+          href="/api/colaboradores/exportar"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-marmol-200 hover:border-flow-300 text-marmol-600 text-sm font-medium px-3.5 py-2 transition"
+        >
+          <FileSpreadsheet size={16} /> Exportar a Excel
+        </a>
         {perfil.rol === 'admin_th' && (
           <>
           <Link

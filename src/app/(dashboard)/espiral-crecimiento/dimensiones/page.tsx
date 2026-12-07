@@ -32,6 +32,8 @@ function semaforoPorcentaje(valor: number | null): SemaforoNivel | null {
 export default async function DimensionesPage({ searchParams }: { searchParams?: { critico?: string } }) {
   const perfil = await getPerfilActual();
   if (!perfil) return null;
+  // Vistas de equipo: mismas personas que las ven en el menú (la dirección escrita a mano no basta).
+  if (perfil.rol === 'colaborador' || perfil.rol === 'auditor_externo') redirect(perfil.rol === 'colaborador' ? '/mi-perfil' : '/inicio');
   if (!['admin_th', 'lider', 'gerencia'].includes(perfil.rol)) redirect('/inicio');
 
   const supabase = createClient();

@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
@@ -7,6 +8,8 @@ import { ESTADOS_VIGENTES } from '@/lib/colaboradores/estados';
 export default async function OrganigramaPage() {
   const perfil = await getPerfilActual();
   if (!perfil) return null;
+  // Vistas de equipo: mismas personas que las ven en el menú (la dirección escrita a mano no basta).
+  if (perfil.rol === 'colaborador' || perfil.rol === 'auditor_externo') redirect(perfil.rol === 'colaborador' ? '/mi-perfil' : '/inicio');
 
   const supabase = createClient();
   const { data: colaboradores } = await supabase
