@@ -503,7 +503,7 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
         'Antes de evaluar, el líder (o Talento Humano) y la persona acuerdan qué se espera en el ciclo y con qué criterio se juzgará. Al cierre se registra si se cumplió, y de ahí sale el indicador de cumplimiento de objetivos.',
       camposYBotones: [
         { nombre: 'Proponer objetivo', explicacion: 'Talento Humano o el líder directo escriben el objetivo, su criterio de éxito (cómo se sabrá que se cumplió, medible u observable), un detalle y una fecha meta opcionales.' },
-        { nombre: 'Aceptar objetivo / Quiero conversarlo', explicacion: 'La propia persona acepta cada objetivo, o lo deja con un comentario para conversarlo con su líder. Si el líder modifica un objetivo ya aceptado, la aceptación se reinicia.' },
+        { nombre: 'Aceptar objetivo / Quiero conversarlo', explicacion: 'La propia persona se entera por un aviso en Inicio (y en Notificaciones), y acepta cada objetivo o lo deja con un comentario para conversarlo con su líder. Si el líder modifica un objetivo ya aceptado, la aceptación se reinicia.' },
         { nombre: 'Cierre (Cumplido, Parcial, No cumplido)', explicacion: 'Al terminar el ciclo, el líder o Talento Humano registran el resultado de cada objetivo acordado. Se puede reabrir para corregir.' },
         { nombre: 'Cumplimiento de objetivos', explicacion: 'Porcentaje sobre los objetivos cerrados: cumplido vale 100, parcial 50 y no cumplido 0. También aparece, agregado y protegido por el umbral de anonimato, en Espiral 360° → Indicadores.' },
       ],

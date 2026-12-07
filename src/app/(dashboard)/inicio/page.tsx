@@ -68,6 +68,33 @@ export default async function InicioPage() {
     </Link>
   ) : null;
 
+  // Objetivos que el líder propuso y la persona aún no ha respondido.
+  let objetivosPorResponder: string[] = [];
+  if (perfil.colaborador_id) {
+    const { data } = await supabase
+      .from('objetivos_ciclo')
+      .select('evaluacion_id')
+      .eq('colaborador_id', perfil.colaborador_id)
+      .is('aceptado_en', null)
+      .is('comentario_colaborador', null);
+    objetivosPorResponder = ((data ?? []) as { evaluacion_id: string }[]).map((o) => o.evaluacion_id);
+  }
+
+  const avisoObjetivos = objetivosPorResponder[0] ? (
+    <Link
+      href={`/espiral-crecimiento/evaluaciones/${objetivosPorResponder[0]}/objetivos`}
+      className="flex items-center justify-between gap-3 rounded-xl border border-flow-300 bg-flow-50 px-4 py-3"
+    >
+      <span className="text-sm text-marmol-800">
+        <span className="font-medium text-secundario">
+          {objetivosPorResponder.length === 1 ? 'Tienes un objetivo por aceptar.' : `Tienes ${objetivosPorResponder.length} objetivos por aceptar.`}
+        </span>{' '}
+        Revísalo y acéptalo, o pide conversarlo.
+      </span>
+      <span className="text-sm font-medium text-flow-700 whitespace-nowrap">Abrir →</span>
+    </Link>
+  ) : null;
+
   const { data: identidad } = await supabase
     .from('empresa_identidad')
     .select('proposito_superior')
@@ -126,7 +153,7 @@ export default async function InicioPage() {
         </div>
 
         {tarjetaProposito}
-        {avisoAcuerdo}
+        {avisoAcuerdo}{avisoObjetivos}
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard
@@ -293,7 +320,7 @@ export default async function InicioPage() {
         </div>
 
         {tarjetaProposito}
-        {avisoAcuerdo}
+        {avisoAcuerdo}{avisoObjetivos}
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard label="Tamaño del equipo" value={equipo?.tamano_equipo ?? 0} icon={Users} />
@@ -355,7 +382,7 @@ export default async function InicioPage() {
       </div>
 
       {tarjetaProposito}
-      {avisoAcuerdo}
+      {avisoAcuerdo}{avisoObjetivos}
 
       <div className="grid md:grid-cols-3 gap-4">
         <Link href="/mi-perfil" className="card p-5 hover:border-flow-300 transition">

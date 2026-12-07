@@ -1,6 +1,6 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createAdminClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -47,6 +47,29 @@ export async function crearObjetivo(input: z.infer<typeof ObjetivoSchema>) {
     creado_por_nombre: ctx.perfil.nombre_completo,
   });
   if (error) return { ok: false as const, error: error.message };
+
+  // Aviso a la persona: el objetivo no vale hasta que lo acepte (si el aviso falla, el objetivo queda igual).
+  try {
+    const admin = createAdminClient();
+    const { data: persona } = await admin
+      .from('colaboradores')
+      .select('usuario_id')
+      .eq('id', ctx.colaboradorId)
+      .eq('empresa_id', ctx.perfil.empresa_id)
+      .maybeSingle();
+    if (persona?.usuario_id && persona.usuario_id !== ctx.perfil.usuario_id) {
+      await admin.from('notificaciones').insert({
+        destinatario_usuario_id: persona.usuario_id,
+        canal: 'in_app',
+        asunto: 'Tienes un objetivo por aceptar',
+        cuerpo: `${ctx.perfil.nombre_completo} te propuso: «${p.data.titulo}». Ábrelo desde el aviso de la pantalla de Inicio.`,
+        enviado: true,
+        enviado_en: new Date().toISOString(),
+      });
+    }
+  } catch {
+    /* sin aviso, pero con objetivo */
+  }
   revalidatePath(`/espiral-crecimiento/evaluaciones/${p.data.evaluacionId}/objetivos`);
   return { ok: true as const };
 }
