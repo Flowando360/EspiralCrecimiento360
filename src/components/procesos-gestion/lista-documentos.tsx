@@ -318,7 +318,7 @@ export function ListaDocumentos({
               <div key={s.id} className="flex items-center justify-between text-sm border-b border-marmol-50 pb-1.5">
                 <span>
                   <span className="text-marmol-400">{ETIQUETA_TIPO_SOLICITUD[s.tipo_solicitud]}</span>{' '}
-                  {s.documento_codigo ?? s.nombre_documento} <span className="text-marmol-400">· {s.proceso_nombre}</span>
+                  {s.documento_codigo ?? (s.nombre_documento || '(sin nombre)')} <span className="text-marmol-400">· {s.proceso_nombre}</span>
                 </span>
                 <span className={cn('text-[13px] rounded-full px-2 py-0.5 font-medium', ETIQUETA_ESTADO[s.estado].clase)}>{ETIQUETA_ESTADO[s.estado].texto}</span>
               </div>
@@ -346,7 +346,7 @@ function SolicitudBorrador({
       <div className="flex items-start justify-between gap-2 flex-wrap">
         <div>
           <p className="text-sm font-medium text-marmol-800">
-            {ETIQUETA_TIPO_SOLICITUD[solicitud.tipo_solicitud]}: {solicitud.documento_codigo ?? solicitud.nombre_documento}
+            {ETIQUETA_TIPO_SOLICITUD[solicitud.tipo_solicitud]}: {solicitud.documento_codigo ?? (solicitud.nombre_documento || '(sin nombre)')}
           </p>
           <p className="text-xs text-marmol-500">
             {solicitud.proceso_nombre} · {formatearFecha(solicitud.fecha_solicitud)}
@@ -398,7 +398,7 @@ function SolicitudEnCurso({
       <div className="flex items-start justify-between gap-2 flex-wrap">
         <div>
           <p className="text-sm font-medium text-marmol-800">
-            {ETIQUETA_TIPO_SOLICITUD[solicitud.tipo_solicitud]}: {solicitud.documento_codigo ?? solicitud.nombre_documento}
+            {ETIQUETA_TIPO_SOLICITUD[solicitud.tipo_solicitud]}: {solicitud.documento_codigo ?? (solicitud.nombre_documento || '(sin nombre)')}
           </p>
           <p className="text-xs text-marmol-500">
             {solicitud.proceso_nombre} · {formatearFecha(solicitud.fecha_solicitud)}

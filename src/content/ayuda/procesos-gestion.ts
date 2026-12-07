@@ -128,7 +128,7 @@ export const moduloProcesosGestion: ModuloAyuda = {
         {
           nombre: 'Confirmar lectura',
           explicacion:
-            'Dentro de la ficha de un documento que la requiere (procedimientos y políticas, por defecto), cualquier persona con acceso al módulo puede confirmar que lo leyó, con un comentario opcional. La barra de progreso compara contra el umbral de "difusión completa" configurable (Administración → Configuración).',
+            'Dentro de la ficha de un documento que la requiere (procedimientos y políticas, por defecto), cualquier persona de la empresa puede confirmar que lo leyó, con un comentario opcional (los colaboradores lo hacen desde el anuncio que aparece en el Feed). La barra de progreso compara contra el umbral de "difusión completa" configurable (Administración → Configuración).',
         },
         {
           nombre: 'Difusión automática al Feed',

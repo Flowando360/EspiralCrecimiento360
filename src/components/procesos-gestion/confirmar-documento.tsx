@@ -38,7 +38,7 @@ export function ConfirmarDocumento({
       <div className="rounded-lg bg-flow-50 border border-flow-200 p-4 text-center">
         <Check className="mx-auto text-alto mb-1" size={22} />
         <p className="text-sm font-medium text-marmol-800">Ya confirmaste la lectura de este documento.</p>
-        <p className="text-xs text-marmol-400 mt-1">{total} persona{total !== 1 ? 's' : ''} han confirmado en total.</p>
+        <p className="text-xs text-marmol-400 mt-1">{total} {total === 1 ? 'persona ha' : 'personas han'} confirmado en total.</p>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export function ConfirmarDocumento({
         )}
       </div>
       {error && <p className="text-sm text-bajo">{error}</p>}
-      <p className="text-xs text-marmol-400">{total} persona{total !== 1 ? 's' : ''} han confirmado hasta ahora.</p>
+      <p className="text-xs text-marmol-400">{total} {total === 1 ? 'persona ha' : 'personas han'} confirmado hasta ahora.</p>
     </div>
   );
 }
