@@ -21,8 +21,8 @@ Recomendación: hacerlo cuando Leany termine su revisión, porque su guía usa e
 - Usuarios PRU Admin TH, PRU Auditor Externo, PRU Colaborador, PRU Gerencia, PRU Líder y el proveedor de prueba (este ve todas las empresas).
 
 ## Revisar a ojo
-- Archivo de ejemplo con nombre de hoja de vida adjunto en el curso «Atención al cliente: cotizar bien y a tiempo» y en el documento PM-1-PO-002: reemplazar por un PDF acorde.
-- Nota del cuaderno de Andrés con «Nueva nota» pegado al título.
+- Corregido el 2026-12-06: archivos de ejemplo del curso y del documento PM-1-PO-002, y título de la nota de Andrés.
+- El Ser de Andrés Cifuentes usa adjetivos en femenino («Libre y apasionada»): se ve en su Brief y en su ficha.
 - El historial de cambios (auditoría) conserva el rastro de lo anterior; es normal y no se toca.
 
 ## Mármoles
