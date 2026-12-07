@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import type { RolUsuario } from '@/types/colaborador';
 
@@ -96,7 +97,7 @@ async function armarPerfil(
  * primer usuario admin_th que exista en perfiles_usuario para la empresa
  * piloto — así el dashboard es navegable mientras se resuelve el login.
  */
-export async function getPerfilActual(): Promise<PerfilActual | null> {
+export const getPerfilActual = cache(async (): Promise<PerfilActual | null> => {
   const perfil = await leerPerfil();
   if (!perfil) return null;
   // Una empresa desactivada por el proveedor deja sin acceso a todos sus usuarios.
@@ -104,7 +105,7 @@ export async function getPerfilActual(): Promise<PerfilActual | null> {
   const { data: empresa } = await supabase.from('empresas').select('activo').eq('id', perfil.empresa_id).maybeSingle();
   if (!empresa || empresa.activo === false) return null;
   return perfil;
-}
+});
 
 async function leerPerfil(): Promise<PerfilActual | null> {
   const supabase = createClient();

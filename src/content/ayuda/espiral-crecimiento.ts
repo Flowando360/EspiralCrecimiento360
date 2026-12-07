@@ -543,6 +543,7 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
       titulo: 'Acuerdo de crecimiento',
       resumen: 'Los compromisos que quedan de la sesión de retroalimentación, tanto de la persona como de la empresa, con su firma.',
       camposYBotones: [
+        { nombre: 'Cómo llega cada quien', explicacion: 'La persona evaluada: por el aviso «Tienes un Acuerdo de crecimiento por firmar» de su Inicio, o desde Mi Perfil → tarjeta Hacer → botón «Mi Acuerdo de crecimiento». El líder y Talento Humano: Espiral 360° → Ciclos de Crecimiento → el ciclo → enlace Acuerdo en la fila de la persona.' },
         { nombre: 'Compromisos del colaborador / de la empresa', explicacion: 'Editables por admin_th y el líder directo. Pulsa «Guardar compromisos»; al quedar guardados aparece «Compromisos guardados».' },
         { nombre: 'Firma', explicacion: 'Cada parte (colaborador y líder) entra con su usuario y pulsa «Firmar» en su recuadro; queda la fecha. No es una firma dibujada. Talento Humano puede registrar cualquiera de las dos.' },
       ],
