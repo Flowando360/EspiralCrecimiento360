@@ -112,6 +112,27 @@ export async function actualizarAuditoria(input: z.infer<typeof EditarAuditoriaS
   return { ok: true as const };
 }
 
+export async function cambiarEstadoAuditoria(id: string, estado: 'en_curso' | 'cerrada') {
+  const perfil = await requerirAdminTh();
+  if (!perfil) return { ok: false as const, error: 'No autorizado' };
+
+  const parsed = z.object({ id: z.string().uuid(), estado: z.enum(['en_curso', 'cerrada']) }).safeParse({ id, estado });
+  if (!parsed.success) return { ok: false as const, error: 'Datos inválidos' };
+
+  const supabase = createClient();
+  const { error } = await supabase
+    .from('auditorias_internas')
+    // La fecha de ejecución es la del cierre; al reabrir se limpia.
+    .update({ estado, fecha_ejecutada: estado === 'cerrada' ? hoyISO() : null })
+    .eq('id', id)
+    .eq('empresa_id', perfil.empresa_id);
+  if (error) return { ok: false as const, error: error.message };
+
+  revalidatePath(RUTA);
+  revalidatePath(`${RUTA}/${id}`);
+  return { ok: true as const };
+}
+
 export async function eliminarAuditoria(id: string) {
   const perfil = await requerirAdminTh();
   if (!perfil) return { ok: false as const, error: 'No autorizado' };

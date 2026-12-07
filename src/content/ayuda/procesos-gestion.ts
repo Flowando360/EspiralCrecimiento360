@@ -338,6 +338,7 @@ export const moduloProcesosGestion: ModuloAyuda = {
       resumen:
         'Una auditoría con su código (AI-001…), estado, marco normativo, procesos cubiertos, auditor, fecha planeada y alcance, más el tablero de sus hallazgos.',
       camposYBotones: [
+        { nombre: 'Iniciar, cerrar y reabrir (admin_th)', explicacion: 'Debajo de los datos: «Iniciar auditoría» la pasa a En curso; «Cerrar auditoría» la deja Cerrada con la fecha de ejecución (avisa si quedan hallazgos sin cerrar); «Reabrir auditoría» la devuelve a En curso.' },
         { nombre: 'Tablero de hallazgos', explicacion: 'Cinco columnas: Abierto → Análisis de causa → Plan de acción → Seguimiento → Cerrado. Arrastra una tarjeta para cambiar su estado (admin_th).' },
         { nombre: 'Nuevo hallazgo (admin_th)', explicacion: 'Proceso (opcional), tipo (NC Mayor, NC Menor, Observación u Oportunidad de mejora), descripción y requisito o numeral incumplido (opcional).' },
         { nombre: 'Crear ACPM desde un hallazgo', explicacion: 'Cada hallazgo puede originar una acción en Procesos → ACPM ya vinculada a él.' },

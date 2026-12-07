@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { HallazgosKanban } from '@/components/procesos-gestion/hallazgos-kanban';
 import { formatearFecha } from '@/lib/utils';
+import { EstadoAuditoria } from '@/components/procesos-gestion/estado-auditoria';
 
 const ROLES_VISTA = ['admin_th', 'lider', 'gerencia', 'auditor_externo'];
 
@@ -61,8 +62,16 @@ export default async function DetalleAuditoriaPage({ params }: { params: { id: s
           {procesos.map((p: any) => p.codigo ?? p.nombre).join(', ') || 'Sin procesos asociados'}
           {(auditor?.nombre_completo || auditoria.auditor_externo_nombre) && ` · Auditor: ${auditor?.nombre_completo ?? auditoria.auditor_externo_nombre}`}
           {auditoria.fecha_planeada && ` · Planeada ${formatearFecha(auditoria.fecha_planeada)}`}
+          {auditoria.fecha_ejecutada && ` · Ejecutada ${formatearFecha(auditoria.fecha_ejecutada)}`}
         </p>
         {auditoria.alcance && <p className="text-sm text-marmol-600 mt-2 max-w-2xl">{auditoria.alcance}</p>}
+        {perfil.rol === 'admin_th' && (
+          <EstadoAuditoria
+            auditoriaId={auditoria.id}
+            estado={auditoria.estado as 'planeada' | 'en_curso' | 'cerrada'}
+            hallazgosAbiertos={(hallazgos ?? []).filter((h: any) => h.estado !== 'cerrado').length}
+          />
+        )}
       </div>
 
       <div className="card p-5">
