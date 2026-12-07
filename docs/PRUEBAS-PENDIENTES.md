@@ -251,3 +251,8 @@ Recorrido como Talento Humano, líder, colaborador, gerencia, auditor y en celul
 - Hallazgo grave: a Talento Humano la lectura de `respuestas_evaluacion` se cortaba a los 8 s (el resultado tardaba 20 s y salía sin detalle). **0146** lo corrige; **Aplicada y verificada:** resultado de 21 s a 2 s, detalle completo, cada rol ve lo mismo que antes, guardar y editar una valoración funciona.
 - Decisiones de Diana: los requisitos del Saber sin revisar ya no cuentan como cero (0146); a Gino se le pasan solo las fechas del ciclo abierto, ningún dato personal (decisión delegada).
 - Lista de limpieza antes de mostrar CONVERGIA: `docs/LIMPIEZA-CONVERGIA.md` (nada borrado todavía).
+
+## Actualización (2026-12-06/07, Género y arreglos del Ser y del Brief)
+- **0147 aplicada y probada:** campo opcional «Género» (femenino, masculino, no binario, prefiere no decir) en Nuevo colaborador, Editar y ficha; tabla aparte `colaboradores_genero`, solo Talento Humano y la propia persona. No entra en valoraciones ni va a la IA.
+- Textos del Ser y del Brief ya no suponen género; la IA del Brief no llama «en curso» a lo que solo está sin verificar. La IA del Brief falló una vez (límite de 45 s).
+- Pendiente de decidir con Diana: revisión de permisos de lectura de la ficha del colaborador (detalle fuera del repositorio); desglose por género en el informe de Equidad y columna en la exportación a Excel.
