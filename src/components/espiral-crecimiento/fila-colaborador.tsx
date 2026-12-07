@@ -29,7 +29,8 @@ export function FilaColaborador({ colaborador, puedeEliminar }: { colaborador: C
       'líder, fechas y su historial de movimientos), para saber quién pasó por la empresa.\n\n' +
       'Si la persona solo dejó la empresa, es mejor dejarla inactiva con "Salida" desde su Historial.';
     if (!confirm(mensaje)) return;
-    const motivo = window.prompt('Motivo de la eliminación (opcional, queda en el histórico):', '') ?? '';
+    const motivo = window.prompt('Motivo de la eliminación (opcional, queda en el histórico):', '');
+    if (motivo === null) return; // pulsó Cancelar: no se elimina
     setError(null);
     startTransition(async () => {
       const res = await eliminarColaborador(colaborador.id, motivo);

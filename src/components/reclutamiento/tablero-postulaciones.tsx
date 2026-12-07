@@ -43,6 +43,7 @@ type Postulacion = {
   descartado_motivo: string | null;
   candidato: { id: string; nombre_completo: string; correo: string | null; telefono: string | null; hoja_vida_url: string | null; numero_documento?: string | null };
   entrevistas: Entrevista[];
+  evaluacion_lider?: string | null;
   historico?: { titulo: string; etapa: string; motivo: string | null; fecha: string }[];
 };
 
@@ -353,8 +354,9 @@ function TarjetaPostulacion({
   const [mostrarEntrevista, setMostrarEntrevista] = useState(false);
 
   function descartar() {
-    const motivo = window.prompt('Motivo del descarte (opcional):') ?? undefined;
-    onMarcarFinal(postulacion.id, 'descartado', motivo);
+    const motivo = window.prompt(`Vas a descartar a ${candidato.nombre_completo}. Motivo (opcional):`);
+    if (motivo === null) return; // pulsó Cancelar
+    onMarcarFinal(postulacion.id, 'descartado', motivo.trim() || undefined);
   }
 
   return (
@@ -387,6 +389,13 @@ function TarjetaPostulacion({
         onCambiar={(v) => onCambiarCalificacion(postulacion.id, v)}
         soloLectura={!puedeAdministrar}
       />
+
+      {puedeAdministrar && postulacion.evaluacion_lider && (
+        <details className="rounded-lg bg-flow-50 px-2 py-1.5 text-[13px] text-marmol-700" onPointerDown={(e) => e.stopPropagation()}>
+          <summary className="cursor-pointer font-medium text-secundario">Apreciación del líder</summary>
+          <p className="mt-1 whitespace-pre-line">{postulacion.evaluacion_lider}</p>
+        </details>
+      )}
 
       {puedeAdministrar && postulacion.etapa !== 'contratado' && postulacion.etapa !== 'descartado' && (
         <select
@@ -428,7 +437,9 @@ function TarjetaPostulacion({
         <div className="flex items-center gap-2 pt-2 border-t border-marmol-100" onPointerDown={(e) => e.stopPropagation()}>
           <button
             type="button"
-            onClick={() => onMarcarFinal(postulacion.id, 'contratado')}
+            onClick={() => {
+              if (window.confirm(`¿Marcar a ${candidato.nombre_completo} como contratado? Sale del tablero y pasa a «Contratados y descartados».`)) onMarcarFinal(postulacion.id, 'contratado');
+            }}
             className="inline-flex items-center gap-1 text-[13px] text-alto hover:underline font-medium"
           >
             <UserCheck size={12} /> Contratar

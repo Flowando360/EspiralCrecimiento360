@@ -22,7 +22,8 @@ export function AccionesExterno({ colaboradorId, nombre }: { colaboradorId: stri
 
   function eliminar() {
     if (!confirm(`¿Eliminar a ${nombre}? Se borra su registro con documentos y seguimientos; antes queda constancia en el Histórico de eliminados. Si solo terminó el servicio, mejor márcalo como inactivo en Editar.`)) return;
-    const motivo = window.prompt('Motivo (opcional, queda en el histórico):', '') ?? '';
+    const motivo = window.prompt('Motivo (opcional, queda en el histórico):', '');
+    if (motivo === null) return; // pulsó Cancelar: no se elimina
     setError(null);
     startTransition(async () => {
       const res = await eliminarColaborador(colaboradorId, motivo);

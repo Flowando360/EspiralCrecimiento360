@@ -73,8 +73,8 @@ export const moduloReclutamiento: ModuloAyuda = {
         { nombre: 'Evaluación por el líder (admin_th)', explicacion: 'Debajo del tablero: elige un líder evaluador, por cuántos días podrá ver al candidato y pulsa "Enviar al líder". Solo aparecen líderes que tienen usuario con rol Líder vinculado a su ficha.' },
         { nombre: 'Apreciaciones del líder', explicacion: 'Cuando el líder devuelve al candidato, el texto que escribió aparece en su tarjeta, que pasa a "Devueltos por el líder". Desde ahí puedes volver a enviarlo.' },
         { nombre: 'Agendar entrevista', explicacion: 'Disponible cuando el candidato está en "En entrevista": entrevistador, fecha y hora y modalidad (presencial, virtual o telefónica). Se marca Programada, Realizada o Cancelada.' },
-        { nombre: 'Contratar', explicacion: 'Marca al candidato como Contratado y muestra el enlace "Contratado — crear colaborador". Ese enlace abre el alta con nombre, correo, teléfono, documento y cargo ya llenos, y pasa su hoja de vida a los documentos del colaborador.' },
-        { nombre: 'Descartar', explicacion: 'Marca al candidato como Descartado, con un motivo opcional de texto libre. El motivo queda guardado en su histórico.' },
+        { nombre: 'Contratar', explicacion: 'Pide confirmación, marca al candidato como Contratado y muestra el enlace "Contratado — crear colaborador". Ese enlace abre el alta con nombre, correo, teléfono, documento y cargo ya llenos, y pasa su hoja de vida a los documentos del colaborador.' },
+        { nombre: 'Descartar', explicacion: 'Marca al candidato como Descartado, con un motivo opcional de texto libre. El motivo queda guardado en su histórico. Si pulsas Cancelar en la ventana, no pasa nada. La apreciación del líder se puede leer en la misma tarjeta.' },
       ],
       proceso: [
         'Comparte el enlace público y espera las postulaciones, que llegan a "Postulados".',
