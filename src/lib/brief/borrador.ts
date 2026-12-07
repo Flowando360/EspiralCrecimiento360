@@ -123,10 +123,10 @@ export function redactarBorrador(ctx: ContextoBrief): CamposBrief {
   const bajoDeber = desempeno.semaforoDeber === 'bajo';
   if (bajoHacer || bajoDeber) s.push(`Prioriza ${bajoHacer && bajoDeber ? 'Hacer y Deber' : bajoHacer ? 'Hacer' : 'Deber'}, donde el semáforo está en bajo, y acuerden una acción concreta en el plan de desarrollo.`);
   const ciegos = [desempeno.brechaHacer, desempeno.brechaDeber].some((b) => b != null && b <= -0.3);
-  if (ciegos) s.push('Pregúntale cómo se ve a sí misma antes de mostrarle cómo la ven los demás: hay diferencia entre su autoevaluación y la de su entorno.');
+  if (ciegos) s.push('Pregúntale cómo percibe su propio desempeño antes de mostrarle la mirada de los demás: hay diferencia entre su autoevaluación y la de su entorno.');
   if (saber.certificaciones.length || saber.pendiente > 0) s.push('Revisa en Saber lo pendiente o por vencer y acuerden fechas para cerrarlo (un curso o una certificación).');
   if (ser.aAcompanar.length) s.push('Conecta el acompañamiento con su Ser: apóyate en sus fortalezas para trabajar los aspectos que más necesita.');
-  if (ctx.planesAbiertos > 0) s.push(`Retoma primero los ${ctx.planesAbiertos} planes de desarrollo que siguen abiertos.`);
+  if (ctx.planesAbiertos > 0) s.push(ctx.planesAbiertos === 1 ? 'Retoma primero el plan de desarrollo que sigue abierto.' : `Retoma primero los ${ctx.planesAbiertos} planes de desarrollo que siguen abiertos.`);
   s.push('Cierra con el Acuerdo de crecimiento: un compromiso de la persona y uno de la empresa que puedan cumplirse.');
 
   return { talento_central, resumen_ser, resumen_saber, resumen_hacer, resumen_deber, sugerencias_enfoque: s.join(' ') };
