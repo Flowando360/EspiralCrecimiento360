@@ -13,7 +13,7 @@ export interface NotaItem {
 }
 
 function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: string) => void }) {
-  const [titulo, setTitulo] = useState(nota.titulo);
+  const [titulo, setTitulo] = useState(['Nueva nota', 'Sin título'].includes(nota.titulo) ? '' : nota.titulo);
   const [contenido, setContenido] = useState(nota.contenido ?? '');
   const [cambiado, setCambiado] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -44,7 +44,7 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
             setCambiado(true);
           }}
           aria-label="Título de la nota"
-          onFocus={(e) => titulo === 'Nueva nota' && e.target.select()}
+          placeholder="Título de la nota"
           className="flex-1 font-display font-semibold text-secundario bg-transparent border-none p-0 focus:outline-none"
         />
         <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => onEliminar(nota.id)} className="text-marmol-300 hover:text-bajo shrink-0">
@@ -64,7 +64,7 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
       <div className="flex items-center justify-between pt-1 border-t border-marmol-100">
         <p className="text-xs text-marmol-400">Actualizado {formatearFecha(nota.updated_at)}</p>
         {error && <p className="text-xs text-bajo">No se pudo guardar. Intenta de nuevo.</p>}
-        {!cambiado && !error && !pending && titulo + contenido !== nota.titulo + (nota.contenido ?? '') && <p className="text-xs text-alto">Guardado</p>}
+        {!cambiado && !error && !pending && contenido !== (nota.contenido ?? '') && <p className="text-xs text-alto">Guardado</p>}
         {cambiado && (
           <button
             type="button"
