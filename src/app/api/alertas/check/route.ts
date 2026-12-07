@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
 
     if (colaborador?.usuario_id) {
       const asunto = `Recordatorio: ${alerta.titulo}`;
-      const cuerpo = `Tienes una fecha próxima (${formatearFecha(alerta.fecha_objetivo)}): ${alerta.titulo}.`;
+      const cuerpo = `Tienes una fecha próxima (${alerta.fecha_objetivo ? formatearFecha(alerta.fecha_objetivo) : 'sin fecha'}): ${alerta.titulo}.`;
       const emailDestino = (colaborador.usuario as any)?.email as string | undefined;
 
       const envio = emailDestino
