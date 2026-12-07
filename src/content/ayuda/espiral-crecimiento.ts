@@ -435,7 +435,7 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
         'Pantalla de Talento Humano para ver quién ya envió su valoración de una persona y, si hubo un error, reabrirla con un motivo para que su evaluador la corrija. Todo envío y toda reapertura quedan en la auditoría.',
       camposYBotones: [
         { nombre: 'Lista de valoraciones', explicacion: 'Cada evaluador (autoevaluación, líder, pares, colaboradores a cargo) con su estado: enviada (con fecha) o pendiente/en borrador.' },
-        { nombre: 'Reabrir', explicacion: 'Solo en valoraciones enviadas. Pide un motivo de al menos 10 caracteres. La valoración vuelve a borrador: deja de contar en los resultados (índices, semáforo, brecha) y reaparece como pendiente en el Inicio de su evaluador.' },
+        { nombre: 'Reabrir', explicacion: 'Solo en valoraciones enviadas. Pide un motivo de al menos 10 caracteres. La valoración vuelve a borrador: deja de contar en los resultados (índices, semáforo, brecha) y reaparece como pendiente en el Inicio de su evaluador, quien además recibe un aviso con el motivo en Notificaciones.' },
         { nombre: 'Registro de envíos y reaperturas', explicacion: 'Historial de quién envió o reabrió, cuándo y con qué motivo. También se consulta en Administración → Auditoría, módulo «Valoraciones».' },
       ],
       proceso: [

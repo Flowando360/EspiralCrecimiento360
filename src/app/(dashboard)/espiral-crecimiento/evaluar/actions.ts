@@ -1,6 +1,6 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createAdminClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -153,7 +153,7 @@ export async function reabrirValoracion(input: { evaluacionTareaId: string; moti
   const { data: tarea } = await supabase
     .from('evaluacion_tareas')
     .select(
-      `id, evaluacion_id, completada, fecha_completada, tipo_evaluador,
+      `id, evaluacion_id, completada, fecha_completada, tipo_evaluador, evaluador_colaborador_id,
        evaluador:evaluador_colaborador_id(nombre_completo, empresa_id),
        evaluacion:evaluaciones(colaborador:colaborador_evaluado_id(nombre_completo))`
     )
@@ -180,6 +180,29 @@ export async function reabrirValoracion(input: { evaluacionTareaId: string; moti
     objetoId: tarea.id,
     detalle: { motivo, evaluacion_id: tarea.evaluacion_id, enviada_el: tarea.fecha_completada },
   });
+
+  // Aviso a quien debe corregirla, con el motivo (si falla, la reapertura queda igual).
+  try {
+    const admin = createAdminClient();
+    const { data: persona } = await admin
+      .from('colaboradores')
+      .select('usuario_id')
+      .eq('id', tarea.evaluador_colaborador_id)
+      .eq('empresa_id', perfil.empresa_id)
+      .maybeSingle();
+    if (persona?.usuario_id) {
+      await admin.from('notificaciones').insert({
+        destinatario_usuario_id: persona.usuario_id,
+        canal: 'in_app',
+        asunto: 'Te reabrieron una valoración',
+        cuerpo: `Tu valoración sobre ${evaluado?.nombre_completo ?? 'una persona'} quedó abierta. Motivo: ${motivo} — Corrígela y vuelve a enviarla desde Inicio.`,
+        enviado: true,
+        enviado_en: new Date().toISOString(),
+      });
+    }
+  } catch {
+    /* sin aviso, pero reabierta */
+  }
 
   revalidatePath('/espiral-crecimiento/ciclos');
   revalidatePath('/inicio');
