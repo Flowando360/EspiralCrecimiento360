@@ -174,7 +174,8 @@ export async function proponerFormacionDesdeHojaVida(colaboradorId: string) {
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: process.env.ANTHROPIC_MODEL_HOJA_VIDA || 'claude-sonnet-5-5',
-        max_tokens: 4000,
+        max_tokens: 8000,
+        output_config: { effort: 'low' },
         tools: [
           {
             name: 'formacion_y_experiencia',
@@ -201,7 +202,8 @@ export async function proponerFormacionDesdeHojaVida(colaboradorId: string) {
             },
           },
         ],
-        tool_choice: { type: 'tool', name: 'formacion_y_experiencia' },
+        // El modelo no admite obligar el uso de la herramienta: se le pide en el mensaje.
+        tool_choice: { type: 'auto' },
         messages: [
           {
             role: 'user',
@@ -212,7 +214,8 @@ export async function proponerFormacionDesdeHojaVida(colaboradorId: string) {
                 text:
                   'Lista los estudios (academica), certificaciones, cursos y experiencia laboral de la dueña o dueño de esta hoja de vida. ' +
                   'Solo lo que aparece escrito: no inventes nada, no completes fechas que no se vean y no incluyas referencias personales. ' +
-                  'Un registro por estudio, certificación, curso o cargo.',
+                  'Un registro por estudio, certificación, curso o cargo. ' +
+                  'Entrega el resultado llamando a la herramienta formacion_y_experiencia, sin escribir texto aparte.',
               },
             ],
           },

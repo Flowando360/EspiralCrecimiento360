@@ -38,10 +38,12 @@ async function llamar(system: string, user: string, herramienta: { name: string;
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODELO_FODA,
-        max_tokens: 3000,
-        system,
+        max_tokens: 8000,
+        output_config: { effort: 'low' },
+        // El modelo no admite obligar el uso de la herramienta: se le indica en las instrucciones.
+        system: `${system} Entrega el resultado llamando SIEMPRE a la herramienta ${herramienta.name}, sin escribir texto aparte.`,
         tools: [herramienta],
-        tool_choice: { type: 'tool', name: herramienta.name },
+        tool_choice: { type: 'auto' },
         messages: [{ role: 'user', content: user }],
       }),
     });
