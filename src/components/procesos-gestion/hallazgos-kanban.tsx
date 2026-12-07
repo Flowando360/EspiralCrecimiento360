@@ -111,6 +111,7 @@ export function HallazgosKanban({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setHallazgos((prev) => prev.filter((h) => h.id !== id));
     startTransition(async () => {
       await eliminarHallazgo(auditoriaId, id);
@@ -265,7 +266,7 @@ function TarjetaHallazgo({
           )}
         </div>
         {puedeEditar && (
-          <button onClick={() => onEliminar(hallazgo.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100 shrink-0">
+          <button aria-label="Eliminar" title="Eliminar" onClick={() => onEliminar(hallazgo.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100 shrink-0">
             <Trash2 size={13} />
           </button>
         )}

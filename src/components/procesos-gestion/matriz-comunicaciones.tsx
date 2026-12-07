@@ -59,6 +59,7 @@ export function MatrizComunicaciones({
   }
 
   function quitar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarComunicacion(id);
       if (res.ok) setFilas((prev) => prev.filter((f) => f.id !== id));

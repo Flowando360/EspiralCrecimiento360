@@ -250,7 +250,7 @@ export function FormularioPublicarFeed({ esAdminTh, empresaId }: { esAdminTh: bo
                 <span className="truncate">
                   {archivoNombre} · {formatearTamanoArchivo(archivoTamanoBytes)}
                 </span>
-                <button type="button" onClick={resetAdjuntos} className="text-marmol-400 hover:text-bajo shrink-0 ml-2">
+                <button aria-label="Cerrar" title="Cerrar" type="button" onClick={resetAdjuntos} className="text-marmol-400 hover:text-bajo shrink-0 ml-2">
                   <X size={14} />
                 </button>
               </div>

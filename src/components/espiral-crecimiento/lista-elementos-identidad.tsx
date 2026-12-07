@@ -37,6 +37,7 @@ export function ListaElementosIdentidad({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setElementos((prev) => prev.filter((e) => e.id !== id));
     startTransition(async () => {
       await eliminarElementoIdentidad(id);
@@ -90,10 +91,10 @@ export function ListaElementosIdentidad({
                 {e.descripcion && <p className="text-xs text-marmol-500">{e.descripcion}</p>}
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button onClick={() => iniciarEdicion(e)} className="text-marmol-300 hover:text-flow-600">
+                <button aria-label="Editar" title="Editar" onClick={() => iniciarEdicion(e)} className="text-marmol-300 hover:text-flow-600">
                   <Pencil size={13} />
                 </button>
-                <button onClick={() => eliminar(e.id)} className="text-marmol-300 hover:text-bajo">
+                <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(e.id)} className="text-marmol-300 hover:text-bajo">
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -116,7 +117,7 @@ export function ListaElementosIdentidad({
           placeholder="Descripción (opcional)"
           className="flex-1 rounded-lg border border-marmol-200 px-2.5 py-1.5 text-sm"
         />
-        <button onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5">
+        <button aria-label="Agregar" title="Agregar" onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5">
           <Plus size={16} />
         </button>
       </div>

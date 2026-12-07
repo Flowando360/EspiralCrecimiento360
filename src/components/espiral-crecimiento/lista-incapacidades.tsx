@@ -89,7 +89,7 @@ export function ListaIncapacidades({
                   </a>
                 )}
                 {puedeEditar && (
-                  <button type="button" onClick={() => eliminar(i.id)} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
+                  <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => eliminar(i.id)} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
                     <Trash2 size={14} />
                   </button>
                 )}

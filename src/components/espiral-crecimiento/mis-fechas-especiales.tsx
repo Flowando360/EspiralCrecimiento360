@@ -69,7 +69,7 @@ export function MisFechasEspeciales({ itemsIniciales }: { itemsIniciales: FechaE
                 <p className="text-sm font-medium text-marmol-800">{item.descripcion}</p>
                 <p className="text-xs text-marmol-400">{formatearFecha(item.fecha)}</p>
               </div>
-              <button
+              <button aria-label="Eliminar" title="Eliminar"
                 type="button"
                 onClick={() => eliminar(item.id)}
                 disabled={pending}

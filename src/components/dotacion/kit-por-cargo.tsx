@@ -51,6 +51,7 @@ export function KitPorCargo({ cargos, articulos, kitsIniciales }: { cargos: Carg
   }
 
   function quitar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarKitCargo(id);
       if (res.ok) setKits((prev) => prev.filter((k) => k.id !== id));

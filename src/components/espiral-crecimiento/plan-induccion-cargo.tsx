@@ -47,6 +47,7 @@ export function PlanInduccionCargo({ cargoId, itemsIniciales, encabezado = 'Plan
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setItems((prev) => prev.filter((i) => i.id !== id));
     startTransition(async () => {
       await eliminarItemInduccion(id, cargoId);
@@ -78,7 +79,7 @@ export function PlanInduccionCargo({ cargoId, itemsIniciales, encabezado = 'Plan
                       <EditorQuizInduccion itemId={it.id} cargoId={cargoId} preguntaInicial={it.pregunta ?? null} opcionesIniciales={it.opciones ?? null} cursos={cursos} cursoInicial={it.curso_id ?? null} />
                     )}
                   </div>
-                  {!soloQuiz && <button onClick={() => eliminar(it.id)} className="text-marmol-300 hover:text-bajo shrink-0">
+                  {!soloQuiz && <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(it.id)} className="text-marmol-300 hover:text-bajo shrink-0">
                     <Trash2 size={14} />
                   </button>}
                 </div>
@@ -116,7 +117,7 @@ export function PlanInduccionCargo({ cargoId, itemsIniciales, encabezado = 'Plan
             placeholder="Descripción (opcional)"
             className="flex-1 rounded-lg border border-marmol-200 px-2.5 py-1.5 text-sm"
           />
-          <button onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5 shrink-0">
+          <button aria-label="Agregar" title="Agregar" onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5 shrink-0">
             <Plus size={16} />
           </button>
         </div>

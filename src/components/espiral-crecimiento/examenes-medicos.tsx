@@ -63,6 +63,7 @@ export function ExamenesMedicos({ colaboradorId, items, puedeEditar }: { colabor
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     start(async () => {
       const res = await eliminarExamenMedico(colaboradorId, id);
       if (res.ok) router.refresh();

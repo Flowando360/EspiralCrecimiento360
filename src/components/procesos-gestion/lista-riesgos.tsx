@@ -182,6 +182,7 @@ export function ListaRiesgos({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setRiesgos((prev) => prev.filter((r) => r.id !== id));
     startTransition(async () => {
       await eliminarRiesgo(id);
@@ -414,10 +415,10 @@ export function ListaRiesgos({
                       <RefreshCw size={13} />
                     </button>
                   )}
-                  <button onClick={() => iniciarEdicion(r)} className="text-marmol-300 hover:text-flow-600">
+                  <button aria-label="Editar" title="Editar" onClick={() => iniciarEdicion(r)} className="text-marmol-300 hover:text-flow-600">
                     <Pencil size={13} />
                   </button>
-                  <button onClick={() => eliminar(r.id)} className="text-marmol-300 hover:text-bajo">
+                  <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(r.id)} className="text-marmol-300 hover:text-bajo">
                     <Trash2 size={14} />
                   </button>
                 </div>

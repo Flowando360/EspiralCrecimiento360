@@ -396,7 +396,7 @@ function FilaActividad({ a, puedeEditar, responsables, aliados, anio, hoy }: { a
               <button type="button" onClick={() => setModo('editar')} className="inline-flex items-center gap-1 text-marmol-500 hover:text-flow-600">
                 <Pencil size={13} /> Editar
               </button>
-              <button type="button" onClick={eliminar} disabled={pending} className="inline-flex items-center gap-1 text-marmol-400 hover:text-bajo disabled:opacity-40">
+              <button aria-label="Eliminar" title="Eliminar" type="button" onClick={eliminar} disabled={pending} className="inline-flex items-center gap-1 text-marmol-400 hover:text-bajo disabled:opacity-40">
                 <Trash2 size={13} />
               </button>
             </>

@@ -46,6 +46,7 @@ export function EditorDependenciasFuncionales({
   }
 
   function quitar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     start(async () => {
       const res = await quitarDependenciaFuncional(id);
       if (res.ok) router.refresh();

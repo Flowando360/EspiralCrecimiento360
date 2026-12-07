@@ -80,6 +80,7 @@ export function ChecklistSaber({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setItems((prev) => prev.filter((i) => i.id !== id));
     startTransition(() => {
       eliminarVerificacionSaber({ id, colaboradorId });

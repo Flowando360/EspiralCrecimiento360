@@ -82,6 +82,7 @@ export function QuizEditor({
   }
 
   function borrarPregunta(preguntaId: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setPreguntas((prev) => prev.filter((p) => p.id !== preguntaId));
     startTransition(async () => {
       await eliminarPregunta(preguntaId, cursoId);
@@ -210,10 +211,10 @@ export function QuizEditor({
                       {i + 1}. {p.enunciado}
                     </p>
                     <div className="flex items-center gap-2 shrink-0">
-                      <button onClick={() => iniciarEdicion(p)} className="text-marmol-300 hover:text-flow-600">
+                      <button aria-label="Editar" title="Editar" onClick={() => iniciarEdicion(p)} className="text-marmol-300 hover:text-flow-600">
                         <Pencil size={13} />
                       </button>
-                      <button onClick={() => borrarPregunta(p.id)} className="text-marmol-300 hover:text-bajo">
+                      <button aria-label="Eliminar" title="Eliminar" onClick={() => borrarPregunta(p.id)} className="text-marmol-300 hover:text-bajo">
                         <Trash2 size={14} />
                       </button>
                     </div>

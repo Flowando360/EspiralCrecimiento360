@@ -140,6 +140,7 @@ export function ChecklistKanban({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setItems((prev) => prev.filter((i) => i.id !== id));
     startTransition(async () => {
       await eliminarChecklistItem(id);
@@ -391,10 +392,10 @@ function TarjetaChecklist({
         </div>
         {puedeEditar && (
           <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button onClick={() => onIniciarEdicion(item.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-flow-600">
+            <button aria-label="Editar" title="Editar" onClick={() => onIniciarEdicion(item.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-flow-600">
               <Pencil size={12} />
             </button>
-            <button onClick={() => onEliminar(item.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-bajo">
+            <button aria-label="Eliminar" title="Eliminar" onClick={() => onEliminar(item.id)} onPointerDown={(e) => e.stopPropagation()} className="text-marmol-300 hover:text-bajo">
               <Trash2 size={13} />
             </button>
           </div>

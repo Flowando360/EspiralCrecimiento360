@@ -54,6 +54,7 @@ export function IndicadoresProceso({
   const [, startTransition] = useTransition();
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setIndicadores((prev) => prev.filter((i) => i.id !== id));
     startTransition(async () => {
       await eliminarIndicador(procesoId, id);
@@ -65,6 +66,7 @@ export function IndicadoresProceso({
   }
 
   function eliminarMedicionLocal(indicadorId: string, medicionId: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setIndicadores((prev) => prev.map((i) => (i.id === indicadorId ? { ...i, mediciones: i.mediciones.filter((m) => m.id !== medicionId) } : i)));
     startTransition(async () => {
       await eliminarMedicion(procesoId, medicionId);
@@ -140,7 +142,7 @@ function TarjetaIndicador({
           {indicador.formula && <p className="text-xs text-marmol-400">{indicador.formula}</p>}
         </div>
         {puedeEditar && (
-          <button onClick={onEliminar} className="text-marmol-300 hover:text-bajo shrink-0">
+          <button aria-label="Eliminar" title="Eliminar" onClick={onEliminar} className="text-marmol-300 hover:text-bajo shrink-0">
             <Trash2 size={13} />
           </button>
         )}
@@ -171,7 +173,7 @@ function TarjetaIndicador({
               <span className="flex items-center gap-1">
                 {formatearFecha(m.fecha_medicion)}
                 {puedeEditar && (
-                  <button onClick={() => onEliminarMedicion(m.id)} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100">
+                  <button aria-label="Eliminar" title="Eliminar" onClick={() => onEliminarMedicion(m.id)} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100">
                     <Trash2 size={11} />
                   </button>
                 )}

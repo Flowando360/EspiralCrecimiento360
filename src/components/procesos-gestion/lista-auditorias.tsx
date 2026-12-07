@@ -102,7 +102,7 @@ export function ListaAuditorias({
               </p>
             </Link>
             {puedeEditar && (
-              <button onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo shrink-0">
+              <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo shrink-0">
                 <Trash2 size={14} />
               </button>
             )}
@@ -195,7 +195,7 @@ function ModalNuevaAuditoria({
       <div className="relative w-full max-w-lg bg-white rounded-xl shadow-xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-marmol-100">
           <h2 className="font-display font-semibold text-secundario">Nueva auditoría interna</h2>
-          <button onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
+          <button aria-label="Cerrar" title="Cerrar" onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
             <X size={18} />
           </button>
         </div>

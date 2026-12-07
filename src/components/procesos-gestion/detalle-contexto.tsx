@@ -178,10 +178,10 @@ export function DetalleContexto({
                       {editandoId === item.id ? (
                         <div className="flex items-center gap-1.5">
                           <input value={edTexto} onChange={(e) => setEdTexto(e.target.value)} className="flex-1 rounded-lg border border-marmol-200 px-2 py-1 text-sm" autoFocus />
-                          <button onClick={() => guardarEdicion(item.id)} disabled={pending} className="text-alto">
+                          <button aria-label="Guardar" title="Guardar" onClick={() => guardarEdicion(item.id)} disabled={pending} className="text-alto">
                             <Check size={15} />
                           </button>
-                          <button onClick={() => setEditandoId(null)} className="text-marmol-400">
+                          <button aria-label="Cerrar" title="Cerrar" onClick={() => setEditandoId(null)} className="text-marmol-400">
                             <X size={15} />
                           </button>
                         </div>
@@ -262,7 +262,7 @@ export function DetalleContexto({
                         </div>
                         {puedeEditar && editandoId !== item.id && (
                           <div className="flex items-center gap-2">
-                            <button
+                            <button aria-label="Editar" title="Editar"
                               onClick={() => {
                                 setEditandoId(item.id);
                                 setEdTexto(item.descripcion);
@@ -271,7 +271,7 @@ export function DetalleContexto({
                             >
                               <Pencil size={12} />
                             </button>
-                            <button onClick={() => eliminar(item.id)} className="text-marmol-300 hover:text-bajo">
+                            <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(item.id)} className="text-marmol-300 hover:text-bajo">
                               <Trash2 size={13} />
                             </button>
                           </div>
@@ -293,7 +293,7 @@ export function DetalleContexto({
                     placeholder={`Nueva ${titulo.toLowerCase().slice(0, -1)}...`}
                     className="flex-1 rounded-lg border border-marmol-200 px-2.5 py-1.5 text-sm"
                   />
-                  <button onClick={() => agregar(tipo)} disabled={pending} className="text-flow-600 hover:text-flow-800">
+                  <button aria-label="Agregar" title="Agregar" onClick={() => agregar(tipo)} disabled={pending} className="text-flow-600 hover:text-flow-800">
                     <Plus size={16} />
                   </button>
                 </div>

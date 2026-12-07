@@ -433,10 +433,10 @@ function TarjetaProceso({
         </div>
         {puedeEditar && (
           <div className="flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-            <button onClick={onEditar} className="text-marmol-300 hover:text-flow-600">
+            <button aria-label="Editar" title="Editar" onClick={onEditar} className="text-marmol-300 hover:text-flow-600">
               <Pencil size={13} />
             </button>
-            <button onClick={onEliminar} className="text-marmol-300 hover:text-bajo">
+            <button aria-label="Eliminar" title="Eliminar" onClick={onEliminar} className="text-marmol-300 hover:text-bajo">
               <Trash2 size={13} />
             </button>
           </div>

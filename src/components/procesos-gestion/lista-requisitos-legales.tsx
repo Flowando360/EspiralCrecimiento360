@@ -111,6 +111,7 @@ export function ListaRequisitosLegales({ requisitosIniciales, procesos, puedeEdi
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setRequisitos((prev) => prev.filter((r) => r.id !== id));
     startTransition(async () => {
       await eliminarRequisitoLegal(id);
@@ -331,10 +332,10 @@ export function ListaRequisitosLegales({ requisitosIniciales, procesos, puedeEdi
                     <button onClick={() => revisar(r.id)} title="Marcar revisado hoy" className="text-marmol-300 hover:text-alto">
                       <RefreshCw size={13} />
                     </button>
-                    <button onClick={() => iniciarEdicion(r)} className="text-marmol-300 hover:text-flow-600">
+                    <button aria-label="Editar" title="Editar" onClick={() => iniciarEdicion(r)} className="text-marmol-300 hover:text-flow-600">
                       <Pencil size={13} />
                     </button>
-                    <button onClick={() => eliminar(r.id)} className="text-marmol-300 hover:text-bajo">
+                    <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(r.id)} className="text-marmol-300 hover:text-bajo">
                       <Trash2 size={14} />
                     </button>
                   </div>

@@ -69,6 +69,7 @@ export function EditorContenidoCurso({
   }
 
   function quitarArchivo() {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setError(null);
     start(async () => {
       const res = await guardarContenidoCurso({ cursoId, archivoPath: null });

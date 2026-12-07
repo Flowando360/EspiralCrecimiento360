@@ -116,7 +116,7 @@ export function ListaAnalisisContexto({
               </Link>
               <div className="flex items-center gap-3 shrink-0">
                 {puedeEditar && (
-                  <button onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo">
+                  <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo">
                     <Trash2 size={14} />
                   </button>
                 )}

@@ -22,7 +22,7 @@ const filaBorde = 'flex items-center justify-between gap-3 border-b border-marmo
 
 function BotonEliminar({ onClick, pending }: { onClick: () => void; pending: boolean }) {
   return (
-    <button type="button" onClick={onClick} disabled={pending} className="text-marmol-400 hover:text-bajo shrink-0 disabled:opacity-40">
+    <button aria-label="Eliminar" title="Eliminar" type="button" onClick={onClick} disabled={pending} className="text-marmol-400 hover:text-bajo shrink-0 disabled:opacity-40">
       <Trash2 size={13} />
     </button>
   );
@@ -57,6 +57,7 @@ export function ListaHabilidadesCargo({ cargoId, inicial }: { cargoId: string; i
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarHabilidadCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -131,6 +132,7 @@ export function ListaFuncionesCargo({ cargoId, inicial }: { cargoId: string; ini
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarFuncionCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -196,6 +198,7 @@ export function ListaDecisionesCargo({ cargoId, inicial }: { cargoId: string; in
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarDecisionCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -259,6 +262,7 @@ export function ListaRiesgosCargo({ cargoId, inicial }: { cargoId: string; inici
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarRiesgoCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -328,6 +332,7 @@ export function ListaExamenesCargo({ cargoId, inicial }: { cargoId: string; inic
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarExamenCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -397,6 +402,7 @@ export function ListaEppCargo({ cargoId, inicial }: { cargoId: string; inicial: 
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarEppCargo(id, cargoId);
       if (res.ok) setItems((prev) => prev.filter((i) => i.id !== id));
@@ -411,7 +417,7 @@ export function ListaEppCargo({ cargoId, inicial }: { cargoId: string; inicial: 
         {items.map((e) => (
           <span key={e.id} className="inline-flex items-center gap-1.5 text-xs rounded-full bg-marmol-100 text-marmol-600 px-2.5 py-1">
             {e.item}
-            <button type="button" onClick={() => eliminar(e.id)} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
+            <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => eliminar(e.id)} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
               <Trash2 size={11} />
             </button>
           </span>

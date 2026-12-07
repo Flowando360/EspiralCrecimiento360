@@ -100,7 +100,7 @@ export function QuizTomar({
           <div className="relative w-full max-w-lg bg-white rounded-xl shadow-xl max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between px-5 py-4 border-b border-marmol-100">
               <h2 className="font-display font-semibold text-secundario">Quiz de verificación</h2>
-              <button onClick={() => setAbierto(false)} className="text-marmol-400 hover:text-marmol-700">
+              <button aria-label="Cerrar" title="Cerrar" onClick={() => setAbierto(false)} className="text-marmol-400 hover:text-marmol-700">
                 <X size={18} />
               </button>
             </div>

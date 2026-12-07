@@ -249,6 +249,7 @@ export function TableroKanban({
   }
 
   function borrarCaso(casoId: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setCasos((prev) => prev.filter((c) => c.id !== casoId));
     startTransition(async () => {
       await eliminarCaso(procesoId, casoId);
@@ -479,10 +480,10 @@ function TarjetaCaso({
 
         {puedeEditar && (
           <div className="flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button onClick={onEditar} className="text-marmol-300 hover:text-flow-600">
+            <button aria-label="Editar" title="Editar" onClick={onEditar} className="text-marmol-300 hover:text-flow-600">
               <Pencil size={13} />
             </button>
-            <button onClick={onEliminar} className="text-marmol-300 hover:text-bajo">
+            <button aria-label="Eliminar" title="Eliminar" onClick={onEliminar} className="text-marmol-300 hover:text-bajo">
               <Trash2 size={13} />
             </button>
           </div>
@@ -536,7 +537,7 @@ function ModalCaso({
       <div className="relative w-full max-w-md bg-white rounded-xl shadow-xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-marmol-100">
           <h2 className="font-display font-semibold text-secundario">{caso ? 'Editar tarjeta' : 'Nueva tarjeta'}</h2>
-          <button onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
+          <button aria-label="Cerrar" title="Cerrar" onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
             <X size={18} />
           </button>
         </div>
@@ -674,6 +675,7 @@ function PanelEtapas({
   }
 
   function borrar(etapa: Etapa) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setError(null);
     startTransition(async () => {
       const res = await eliminarEtapa(procesoId, etapa.id);
@@ -691,7 +693,7 @@ function PanelEtapas({
       <div className="relative w-full max-w-lg bg-white rounded-xl shadow-xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-marmol-100">
           <h2 className="font-display font-semibold text-secundario">Configurar etapas del tablero</h2>
-          <button onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
+          <button aria-label="Cerrar" title="Cerrar" onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
             <X size={18} />
           </button>
         </div>
@@ -731,7 +733,7 @@ function PanelEtapas({
                   </option>
                 ))}
               </select>
-              <button onClick={() => borrar(etapa)} className="text-marmol-300 hover:text-bajo">
+              <button aria-label="Eliminar" title="Eliminar" onClick={() => borrar(etapa)} className="text-marmol-300 hover:text-bajo">
                 <Trash2 size={14} />
               </button>
             </div>
@@ -755,7 +757,7 @@ function PanelEtapas({
                 </option>
               ))}
             </select>
-            <button
+            <button aria-label="Agregar" title="Agregar"
               onClick={agregar}
               disabled={!nombreNuevo.trim()}
               className="inline-flex items-center gap-1 rounded-lg bg-flow-500 hover:bg-flow-600 disabled:opacity-40 text-white text-sm font-medium px-3 py-1.5"

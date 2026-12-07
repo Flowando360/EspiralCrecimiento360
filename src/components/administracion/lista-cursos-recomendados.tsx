@@ -39,6 +39,7 @@ export function ListaCursosRecomendados({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setAsignaciones((prev) => prev.filter((a) => a.id !== id));
     startTransition(async () => {
       await eliminarCursoRecomendado(id);
@@ -60,7 +61,7 @@ export function ListaCursosRecomendados({
         {asignaciones.map((a) => (
           <div key={a.id} className="flex items-center justify-between gap-2 border-b border-marmol-100 pb-2">
             <p className="text-sm font-medium text-marmol-800">{a.curso_titulo}</p>
-            <button onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo shrink-0">
+            <button aria-label="Eliminar" title="Eliminar" onClick={() => eliminar(a.id)} className="text-marmol-300 hover:text-bajo shrink-0">
               <Trash2 size={14} />
             </button>
           </div>
@@ -81,7 +82,7 @@ export function ListaCursosRecomendados({
             </option>
           ))}
         </select>
-        <button onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5">
+        <button aria-label="Agregar" title="Agregar" onClick={agregar} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white px-3 py-1.5">
           <Plus size={16} />
         </button>
       </div>

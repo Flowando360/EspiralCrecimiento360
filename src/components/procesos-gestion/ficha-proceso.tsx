@@ -52,6 +52,7 @@ export function FichaProceso({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setElementos((prev) => prev.filter((e) => e.id !== id));
     startTransition(async () => {
       await eliminarElementoProceso(procesoId, id);
@@ -126,7 +127,7 @@ function ColumnaElementos({
                 )}
               </div>
               {puedeEditar && (
-                <button onClick={() => onEliminar(e.id)} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100 shrink-0">
+                <button aria-label="Eliminar" title="Eliminar" onClick={() => onEliminar(e.id)} className="text-marmol-300 hover:text-bajo opacity-0 group-hover:opacity-100 shrink-0">
                   <Trash2 size={12} />
                 </button>
               )}

@@ -36,7 +36,7 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
           }}
           className="flex-1 font-display font-semibold text-secundario bg-transparent border-none p-0 focus:outline-none"
         />
-        <button type="button" onClick={() => onEliminar(nota.id)} className="text-marmol-300 hover:text-bajo shrink-0">
+        <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => onEliminar(nota.id)} className="text-marmol-300 hover:text-bajo shrink-0">
           <Trash2 size={14} />
         </button>
       </div>
@@ -81,6 +81,7 @@ export function NotebookLista({ notasIniciales }: { notasIniciales: NotaItem[] }
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setNotas((prev) => prev.filter((n) => n.id !== id));
     startTransition(async () => {
       await eliminarNota(id);

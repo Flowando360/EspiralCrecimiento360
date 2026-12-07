@@ -61,6 +61,7 @@ export function CatalogoDotacion({ articulosIniciales }: { articulosIniciales: A
   }
 
   function eliminarArticulo(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     startTransition(async () => {
       const res = await eliminarArticuloCatalogo(id);
       if (res.ok) setArticulos((prev) => prev.filter((a) => a.id !== id));
@@ -168,6 +169,7 @@ function FilaArticulo({
   }
 
   function eliminarTalla(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setTallas((prev) => prev.filter((t) => t.id !== id));
     startTransition(() => { eliminarTallaCatalogo(id); });
   }
@@ -210,7 +212,7 @@ function FilaArticulo({
           <button type="button" onClick={() => onAlternarActivo(articulo.id, !articulo.activo)} title={articulo.activo ? 'Desactivar' : 'Reactivar'} className="text-marmol-300 hover:text-flow-600">
             {articulo.activo ? <Eye size={14} /> : <EyeOff size={14} />}
           </button>
-          <button type="button" onClick={() => onEliminar(articulo.id)} className="text-marmol-300 hover:text-bajo">
+          <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => onEliminar(articulo.id)} className="text-marmol-300 hover:text-bajo">
             <Trash2 size={14} />
           </button>
         </div>
@@ -235,7 +237,7 @@ function FilaArticulo({
               <button type="button" onClick={() => recibir(t.id)} title="Registrar entrada de bodega" className="text-flow-600 hover:text-flow-700">
                 <PackagePlus size={13} />
               </button>
-              <button type="button" onClick={() => eliminarTalla(t.id)} className="text-marmol-300 hover:text-bajo">
+              <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => eliminarTalla(t.id)} className="text-marmol-300 hover:text-bajo">
                 <Trash2 size={11} />
               </button>
             </div>

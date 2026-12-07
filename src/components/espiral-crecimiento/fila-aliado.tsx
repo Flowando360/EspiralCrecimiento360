@@ -100,10 +100,10 @@ export function FilaAliado({ aliado, esAdminTh }: { aliado: AliadoFila; esAdminT
       {esAdminTh && (
         <td className="px-4 py-3">
           <div className="flex items-center gap-2">
-            <button onClick={() => setEditando(true)} className="text-marmol-400 hover:text-flow-600">
+            <button aria-label="Editar" title="Editar" onClick={() => setEditando(true)} className="text-marmol-400 hover:text-flow-600">
               <Pencil size={13} />
             </button>
-            <button onClick={eliminar} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
+            <button aria-label="Eliminar" title="Eliminar" onClick={eliminar} disabled={pending} className="text-marmol-400 hover:text-bajo disabled:opacity-40">
               <Trash2 size={14} />
             </button>
           </div>

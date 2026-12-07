@@ -34,6 +34,7 @@ export function ListaDocumentosPolitica({ documentosIniciales }: { documentosIni
   }
 
   function borrar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setDocumentos((prev) => prev.filter((d) => d.id !== id));
     startTransition(async () => {
       await eliminarDocumentoPolitica(id);
@@ -59,7 +60,7 @@ export function ListaDocumentosPolitica({ documentosIniciales }: { documentosIni
               <input type="checkbox" checked={d.activo} onChange={(e) => alternarActivo(d.id, e.target.checked)} />
               {d.activo ? 'Activo' : 'Inactivo'}
             </label>
-            <button onClick={() => borrar(d.id)} className={cn('text-marmol-300 hover:text-bajo')}>
+            <button aria-label="Eliminar" title="Eliminar" onClick={() => borrar(d.id)} className={cn('text-marmol-300 hover:text-bajo')}>
               <Trash2 size={14} />
             </button>
           </div>

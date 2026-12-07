@@ -191,7 +191,7 @@ export function FormularioProceso({
               ))}
             </div>
           </div>
-          <button onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
+          <button aria-label="Cerrar" title="Cerrar" onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
             <X size={18} />
           </button>
         </div>
@@ -361,7 +361,7 @@ function FilaInteraccionEditable({
         <option value="entrada">Valor</option>
         <option value="apoyo">Apoyo</option>
       </select>
-      <button onClick={onQuitar} className="text-marmol-300 hover:text-bajo shrink-0">
+      <button aria-label="Eliminar" title="Eliminar" onClick={onQuitar} className="text-marmol-300 hover:text-bajo shrink-0">
         <Trash2 size={13} />
       </button>
     </div>

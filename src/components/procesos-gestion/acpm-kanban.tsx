@@ -149,6 +149,7 @@ export function AcpmKanban({
   }
 
   function eliminar(id: string) {
+    if (!window.confirm('¿Eliminar? Esta acción no se puede deshacer.')) return;
     setItems((prev) => prev.filter((i) => i.id !== id));
     setDetalleId(null);
     startTransition(async () => {
@@ -500,7 +501,7 @@ function ModalDetalleAcpm({
               {proceso && ` · ${proceso}`}
             </p>
           </div>
-          <button onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
+          <button aria-label="Cerrar" title="Cerrar" onClick={onCerrar} className="text-marmol-400 hover:text-marmol-700">
             <X size={18} />
           </button>
         </div>
@@ -523,7 +524,7 @@ function ModalDetalleAcpm({
             {puedeEditar && (
               <div className="flex gap-2 mt-2">
                 <input value={nuevaTarea} onChange={(e) => setNuevaTarea(e.target.value)} placeholder="Nueva tarea" className="flex-1 rounded-lg border border-marmol-200 px-2 py-1 text-xs" />
-                <button onClick={agregarTareaLocal} disabled={pending} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white text-xs font-medium px-2.5 py-1">
+                <button aria-label="Agregar" title="Agregar" onClick={agregarTareaLocal} disabled={pending} className="rounded-lg bg-flow-500 hover:bg-flow-600 text-white text-xs font-medium px-2.5 py-1">
                   <Plus size={12} />
                 </button>
               </div>
