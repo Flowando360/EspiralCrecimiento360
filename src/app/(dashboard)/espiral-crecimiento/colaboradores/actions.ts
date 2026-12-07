@@ -1,6 +1,7 @@
 'use server';
 
 import { VALORES_TIPO_CONTRATO } from '@/lib/contratos';
+import { VALORES_GENERO } from '@/lib/colaboradores/genero';
 
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
@@ -26,6 +27,7 @@ const EditarColaboradorSchema = z.object({
   arl: z.string().trim().optional(),
   afp: z.string().trim().optional(),
   cajaCompensacion: z.string().trim().optional(),
+  genero: z.enum(VALORES_GENERO).optional().or(z.literal('')),
 });
 
 /**
@@ -92,6 +94,11 @@ export async function actualizarColaborador(input: z.infer<typeof EditarColabora
     .eq('id', d.colaboradorId);
 
   if (error) return { ok: false as const, error: error.message };
+
+  const { error: errGenero } = d.genero
+    ? await supabase.from('colaboradores_genero').upsert({ colaborador_id: d.colaboradorId, genero: d.genero, updated_at: new Date().toISOString() })
+    : await supabase.from('colaboradores_genero').delete().eq('colaborador_id', d.colaboradorId);
+  if (errGenero) return { ok: false as const, error: `Se guardó la ficha, pero no el género: ${errGenero.message}` };
 
   revalidatePath(`/espiral-crecimiento/colaboradores/${d.colaboradorId}`);
   revalidatePath('/espiral-crecimiento/colaboradores');

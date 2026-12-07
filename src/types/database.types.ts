@@ -3659,6 +3659,32 @@ export type Database = {
           },
         ]
       }
+      colaboradores_genero: {
+        Row: {
+          colaborador_id: string
+          genero: string
+          updated_at: string
+        }
+        Insert: {
+          colaborador_id: string
+          genero: string
+          updated_at?: string
+        }
+        Update: {
+          colaborador_id?: string
+          genero?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_genero_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: true
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dependencias_funcionales: {
         Row: {
           colaborador_id: string

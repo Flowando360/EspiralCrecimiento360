@@ -1,6 +1,7 @@
 'use server';
 
 import { VALORES_TIPO_CONTRATO } from '@/lib/contratos';
+import { VALORES_GENERO } from '@/lib/colaboradores/genero';
 
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
@@ -27,6 +28,7 @@ const CrearColaboradorSchema = z.object({
   arl: z.string().trim().optional(),
   afp: z.string().trim().optional(),
   cajaCompensacion: z.string().trim().optional(),
+  genero: z.enum(VALORES_GENERO).optional().or(z.literal('')),
 });
 
 /**
@@ -103,6 +105,9 @@ export async function crearColaborador(input: z.infer<typeof CrearColaboradorSch
     .single();
 
   if (error) return { ok: false as const, error: error.message };
+
+  // Dato opcional: si falla no se bloquea el alta; se puede completar en «Editar».
+  if (d.genero) await supabase.from('colaboradores_genero').insert({ colaborador_id: data.id, genero: d.genero });
 
   // Equipo a cargo (opcional): quienes se marcaron pasan a reportarle a la persona recién creada.
   // Se descartan los que serían jefes del nuevo líder para no crear un ciclo en el organigrama.

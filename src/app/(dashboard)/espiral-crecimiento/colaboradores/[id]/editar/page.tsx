@@ -12,7 +12,7 @@ export default async function EditarColaboradorPage({ params }: { params: { id: 
 
   const supabase = createClient();
 
-  const [{ data: colaborador }, { data: cargos }, { data: colaboradores }, { data: sedes }] = await Promise.all([
+  const [{ data: colaborador }, { data: cargos }, { data: colaboradores }, { data: sedes }, { data: filaGenero }] = await Promise.all([
     supabase
       .from('colaboradores')
       .select(
@@ -33,6 +33,7 @@ export default async function EditarColaboradorPage({ params }: { params: { id: 
       .order('nombre_completo'),
     // Sedes activas: sin esto el formulario no ofrece el campo «Sede» y no se puede asignar a quien ya existe.
     supabase.from('sedes').select('id, nombre').eq('empresa_id', perfil.empresa_id).eq('activa', true).order('nombre'),
+    supabase.from('colaboradores_genero').select('genero').eq('colaborador_id', params.id).maybeSingle(),
   ]);
 
   if (!colaborador || colaborador.empresa_id !== perfil.empresa_id) notFound();
@@ -75,6 +76,7 @@ export default async function EditarColaboradorPage({ params }: { params: { id: 
           arl: colaborador.arl ?? '',
           afp: colaborador.afp ?? '',
           cajaCompensacion: colaborador.caja_compensacion ?? '',
+          genero: filaGenero?.genero ?? '',
         }}
       />
     </div>

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { CampoGenero } from './campo-genero';
+import type { Genero } from '@/lib/colaboradores/genero';
 import { crearColaborador } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/nuevo/actions';
 import { CargaHojaVidaIA } from '@/components/espiral-crecimiento/carga-hoja-vida-ia';
 import type { EstadoColaborador, TipoContrato } from '@/types/colaborador';
@@ -47,6 +49,7 @@ export function FormularioNuevoColaborador({
   const [arl, setArl] = useState('');
   const [afp, setAfp] = useState('');
   const [cajaCompensacion, setCajaCompensacion] = useState('');
+  const [genero, setGenero] = useState('');
 
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -93,6 +96,7 @@ export function FormularioNuevoColaborador({
         arl,
         afp,
         cajaCompensacion,
+        genero: genero as Genero | '',
       });
       // Si la creación fue exitosa, la acción redirige a la ficha del
       // colaborador y este componente se desmonta antes de llegar aquí.
@@ -152,6 +156,7 @@ export function FormularioNuevoColaborador({
             <label className={label}>Teléfono</label>
             <input type="text" value={telefono} onChange={(e) => setTelefono(e.target.value)} className={campo} />
           </div>
+          <CampoGenero valor={genero} onCambio={setGenero} />
           <div className="sm:col-span-2">
             <label className={label}>Correo</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@empresa.com" className={campo} />

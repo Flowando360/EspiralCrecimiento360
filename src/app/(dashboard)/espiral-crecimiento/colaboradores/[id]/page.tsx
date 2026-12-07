@@ -5,6 +5,7 @@ import { SemaforoBadge } from '@/components/espiral-crecimiento/semaforo-badge';
 import { formatearFecha } from '@/lib/utils';
 import { notFound, redirect } from 'next/navigation';
 import { GraduationCap, Briefcase, Sparkles, ShieldCheck, Target, Clock, History, FolderLock, CalendarHeart, HeartPulse, Shirt, Pencil, Stethoscope } from 'lucide-react';
+import { ETIQUETA_GENERO, type Genero } from '@/lib/colaboradores/genero';
 
 const ACCION_TARJETA = 'inline-flex items-center gap-1 rounded-md border border-flow-200 bg-flow-50 px-2 py-0.5 text-xs font-medium text-flow-700';
 
@@ -17,6 +18,9 @@ export default async function FichaColaboradorPage({ params }: { params: { id: s
   const { data: filaSede } = await supabase.from('colaboradores').select('sede_id').eq('id', params.id).maybeSingle();
   const { data: filaNombreSede } = filaSede?.sede_id ? await supabase.from('sedes').select('nombre').eq('id', filaSede.sede_id).maybeSingle() : { data: null };
   const nombreSede = filaNombreSede?.nombre as string | undefined;
+  // La base solo devuelve el género a Talento Humano y a la propia persona.
+  const { data: filaGenero } = await supabase.from('colaboradores_genero').select('genero').eq('colaborador_id', params.id).maybeSingle();
+  const genero = filaGenero ? ETIQUETA_GENERO[filaGenero.genero as Genero] : undefined;
 
   const { data: colaborador } = await supabase
     .from('colaboradores')
@@ -156,7 +160,7 @@ export default async function FichaColaboradorPage({ params }: { params: { id: s
               {cargo?.nombre} · {cargo?.proceso_area}
             </p>
             <p className="text-xs text-marmol-400 mt-1">
-              Ingreso: {formatearFecha(colaborador.fecha_ingreso)} · Líder: {lider?.nombre_completo ?? '—'}{lideresFuncionales.length > 0 ? ` · También reporta a: ${lideresFuncionales.join(', ')}` : ''}{nombreSede ? ` · Sede: ${nombreSede}` : ''}
+              Ingreso: {formatearFecha(colaborador.fecha_ingreso)} · Líder: {lider?.nombre_completo ?? '—'}{lideresFuncionales.length > 0 ? ` · También reporta a: ${lideresFuncionales.join(', ')}` : ''}{nombreSede ? ` · Sede: ${nombreSede}` : ''}{genero ? ` · Género: ${genero}` : ''}
             </p>
           </div>
         </div>

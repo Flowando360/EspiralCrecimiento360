@@ -6,6 +6,8 @@ import { CargaHojaVidaIA } from '@/components/espiral-crecimiento/carga-hoja-vid
 import type { EstadoColaborador, TipoContrato } from '@/types/colaborador';
 import { TIPOS_CONTRATO, calcularFinPrueba } from '@/lib/contratos';
 import { formatearFecha } from '@/lib/utils';
+import { CampoGenero } from './campo-genero';
+import type { Genero } from '@/lib/colaboradores/genero';
 
 const ESTADOS: { value: EstadoColaborador; label: string }[] = [
   { value: 'periodo_prueba', label: 'Período de prueba' },
@@ -31,6 +33,7 @@ export interface DatosIniciales {
   arl: string;
   afp: string;
   cajaCompensacion: string;
+  genero: string;
 }
 
 export function FormularioEditarColaborador({
@@ -59,6 +62,7 @@ export function FormularioEditarColaborador({
   const [arl, setArl] = useState(d.arl);
   const [afp, setAfp] = useState(d.afp);
   const [cajaCompensacion, setCajaCompensacion] = useState(d.cajaCompensacion);
+  const [genero, setGenero] = useState(d.genero);
 
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -83,6 +87,7 @@ export function FormularioEditarColaborador({
         arl,
         afp,
         cajaCompensacion,
+        genero: genero as Genero | '',
       });
       // Si la actualización fue exitosa, la acción redirige a la ficha y
       // este componente se desmonta antes de llegar aquí.
@@ -118,6 +123,7 @@ export function FormularioEditarColaborador({
             <label className={label}>Teléfono</label>
             <input type="text" value={telefono} onChange={(e) => setTelefono(e.target.value)} className={campo} />
           </div>
+          <CampoGenero valor={genero} onCambio={setGenero} />
           <div className="sm:col-span-2">
             <label className={label}>Correo</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@empresa.com" className={campo} />
