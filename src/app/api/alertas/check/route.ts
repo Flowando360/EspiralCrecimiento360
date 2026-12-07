@@ -3,7 +3,7 @@ import { createAdminClient } from '@/lib/supabase/server';
 import { asignarFormacionPorAlerta } from '@/lib/nexa/asignar-formacion-por-alerta';
 import { enviarEmail } from '@/lib/email/resend';
 import { proximoCorte, etiquetaPeriodo, periodoDeFecha } from '@/lib/dotacion/normativa';
-import { hoyISO } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 const DIAS_AVISO_CORTE_DOTACION = 15;
 
@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
 
     if (colaborador?.usuario_id) {
       const asunto = `Recordatorio: ${alerta.titulo}`;
-      const cuerpo = `Tienes una fecha próxima (${alerta.fecha_objetivo}): ${alerta.titulo}.`;
+      const cuerpo = `Tienes una fecha próxima (${formatearFecha(alerta.fecha_objetivo)}): ${alerta.titulo}.`;
       const emailDestino = (colaborador.usuario as any)?.email as string | undefined;
 
       const envio = emailDestino
@@ -119,7 +119,7 @@ export async function GET(req: NextRequest) {
         tipo: 'dotacion_corte',
         severidad: 'atencion',
         titulo: `Corte de dotación ${etiqueta}`,
-        descripcion: `Faltan ${diasHastaCorte} días para el corte obligatorio de dotación (${corte}). Revisa el seguimiento por persona y el catálogo antes de la fecha.`,
+        descripcion: `Faltan ${diasHastaCorte} días para el corte obligatorio de dotación (${formatearFecha(corte)}). Revisa el seguimiento por persona y el catálogo antes de la fecha.`,
         fecha_objetivo: corte,
         dias_anticipacion: DIAS_AVISO_CORTE_DOTACION,
         estado: 'notificada',
@@ -138,7 +138,7 @@ export async function GET(req: NextRequest) {
 
     for (const th of talentoHumano ?? []) {
       const asunto = `Corte de dotación ${etiqueta}`;
-      const cuerpo = `Faltan ${diasHastaCorte} días para el corte obligatorio de dotación (${corte}).`;
+      const cuerpo = `Faltan ${diasHastaCorte} días para el corte obligatorio de dotación (${formatearFecha(corte)}).`;
       const envio = th.email
         ? await enviarEmail({
             to: th.email,
