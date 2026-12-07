@@ -106,7 +106,7 @@ export function ObjetivosCiclo({
             </p>
             {o.comentario_colaborador && <p className="text-xs text-marmol-600 bg-marmol-50 rounded-lg px-3 py-2"><span className="font-medium">Comentario de la persona:</span> {o.comentario_colaborador}</p>}
 
-            {esLaPersona && !res && (
+            {esLaPersona && !res && !o.aceptado_en && (
               <div className="space-y-1.5">
                 <textarea
                   rows={2}
