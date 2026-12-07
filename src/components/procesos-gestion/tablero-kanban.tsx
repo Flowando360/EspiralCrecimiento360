@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   DndContext,
@@ -105,7 +105,11 @@ export function TableroKanban({
   puedeEditar: boolean;
 }) {
   const [etapas, setEtapas] = useState(etapasIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setEtapas(etapasIniciales), [etapasIniciales]);
   const [casos, setCasos] = useState(casosIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setCasos(casosIniciales), [casosIniciales]);
   const [activeCasoId, setActiveCasoId] = useState<string | null>(null);
   const [modalCaso, setModalCaso] = useState<{ etapaId: string; caso: Caso | null } | null>(null);
   const [panelEtapas, setPanelEtapas] = useState(false);

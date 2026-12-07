@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { asignarInduccionDelCargo, confirmarItemInduccion, marcarItemInduccion } from '@/app/(dashboard)/espiral-crecimiento/colaboradores/[id]/induccion/actions';
 import { formatearFecha } from '@/lib/utils';
 import { Check } from 'lucide-react';
@@ -53,6 +53,8 @@ export function ChecklistInduccion({
   const [asignando, setAsignando] = useState(false);
   const [avisoAsignar, setAvisoAsignar] = useState<string | null>(null);
   const [items, setItems] = useState(itemsIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setItems(itemsIniciales), [itemsIniciales]);
   const [, startTransition] = useTransition();
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [elegidas, setElegidas] = useState<Record<string, number>>({});

@@ -111,8 +111,10 @@ export function AsignarCurso({
               </option>
             ))}
           </select>
+          <label className="block text-xs text-marmol-500">Fecha límite (opcional)</label>
           <input
             type="date"
+            aria-label="Fecha límite"
             value={fechaLimite}
             onChange={(e) => setFechaLimite(e.target.value)}
             className="w-full rounded-lg border border-marmol-200 px-2 py-1.5 text-xs"

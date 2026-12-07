@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import {
   solicitarDocumento,
@@ -114,8 +114,12 @@ export function ListaDocumentos({
   puedeAprobar: boolean;
   puedeSolicitar: boolean;
 }) {
-  const [documentos] = useState(documentosIniciales);
+  const [documentos, setDocumentos] = useState(documentosIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setDocumentos(documentosIniciales), [documentosIniciales]);
   const [solicitudes, setSolicitudes] = useState(solicitudesIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setSolicitudes(solicitudesIniciales), [solicitudesIniciales]);
   const [mostrarForm, setMostrarForm] = useState(false);
   const [, startTransition] = useTransition();
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Trash2, CheckCircle2, Pencil, Check, X } from 'lucide-react';
 import {
@@ -37,6 +37,8 @@ export function QuizEditor({
 }) {
   const router = useRouter();
   const [preguntas, setPreguntas] = useState(preguntasIniciales);
+  // Al recargar los datos del servidor, la lista en pantalla se pone al día.
+  useEffect(() => setPreguntas(preguntasIniciales), [preguntasIniciales]);
   const [umbral, setUmbral] = useState(umbralInicial);
   const [enunciado, setEnunciado] = useState('');
   const [opciones, setOpciones] = useState<string[]>(Array(MIN_OPCIONES).fill(''));
