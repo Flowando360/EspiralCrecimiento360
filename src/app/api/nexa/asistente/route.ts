@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 import { glosario } from '@/content/ayuda/glosario';
 import { MODULOS } from '@/content/ayuda';
 import { recuperarParaIA } from '@/content/ayuda/buscador';
@@ -88,7 +89,7 @@ export async function POST(req: NextRequest) {
   } else {
     try {
       const supabaseContexto = createClient();
-      const [{ data: empresa }, { data: identidad }, { data: elementos }, documentosRelevantes] = await Promise.all([
+      const [{ data: empresa }, { data: identidad }, { data: elementos }, documentosRelevantes, { data: ciclos }] = await Promise.all([
         supabaseContexto.from('empresas').select('nombre').eq('id', perfil.empresa_id).maybeSingle(),
         supabaseContexto
           .from('empresa_identidad')
@@ -101,7 +102,24 @@ export async function POST(req: NextRequest) {
           .eq('empresa_id', perfil.empresa_id)
           .order('orden'),
         buscarDocumentosRelevantes(supabaseContexto, perfil.empresa_id, pregunta),
+        // Solo fechas del ciclo (dato de la empresa). A la IA no se le envían datos personales: ni líder, ni notas.
+        supabaseContexto
+          .from('ciclos_evaluacion')
+          .select('nombre, fecha_cierre_respuestas')
+          .eq('empresa_id', perfil.empresa_id)
+          .eq('estado', 'abierto')
+          .gte('fecha_cierre_respuestas', hoyISO())
+          .order('fecha_cierre_respuestas'),
       ]);
+
+      const contextoCiclos =
+        `
+
+Hoy es ${formatearFecha(hoyISO())}. ` +
+        (ciclos && ciclos.length > 0
+          ? `Encuentros de Crecimiento abiertos: ${ciclos.map((c) => `«${c.nombre}», se responde hasta el ${formatearFecha(c.fecha_cierre_respuestas)}`).join('; ')}.`
+          : 'No hay ningún Encuentro de Crecimiento abierto.') +
+        ' No tienes datos personales de quien pregunta (quién es su líder, sus notas, sus fechas): si los pide, dile que los vea en Mi Perfil o los consulte con Talento Humano.';
 
       const nombreEmpresa = empresa?.nombre ?? 'la empresa';
       const principios = (elementos ?? []).filter((e) => e.tipo === 'principio');
@@ -147,6 +165,7 @@ export async function POST(req: NextRequest) {
             `\n\n${CONOCIMIENTO_PLATAFORMA}` +
             `\n\nMAPA DEL APLICATIVO (todas las pantallas y su ruta):\n${MAPA_APLICATIVO}` +
             (fragmentosManual ? `\n\nFRAGMENTOS DEL MANUAL relacionados con esta pregunta:\n${fragmentosManual}` : '') +
+            contextoCiclos +
             contextoIdentidad +
             contextoDocumentos,
           messages: [{ role: 'user', content: pregunta }],

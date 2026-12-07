@@ -15,7 +15,7 @@ export interface DesempenoIntegral {
   pesos: PesosDimensiones;
   pesosPersonalizados: boolean;
   saberPct: number | null;
-  /** Requisitos del Saber que nadie ha revisado todavía (cuentan como no cumplidos). */
+  /** Requisitos del Saber que nadie ha revisado todavía (no entran en el porcentaje). */
   saberSinRevisar: number;
   hacer: number | null;
   deber: number | null;
