@@ -359,7 +359,7 @@ function Enlace({ href, children, ...props }: { href: string } & Omit<React.Anch
     );
   }
   return (
-    <Link href={href} {...props}>
+    <Link href={href} prefetch={false} {...props}>
       {children}
     </Link>
   );
@@ -377,7 +377,7 @@ function IconoConBadge({
   titulo: string;
 }) {
   return (
-    <Link href={href} className="relative rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title={titulo}>
+    <Link href={href} prefetch={false} className="relative rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title={titulo}>
       <Icon size={18} />
       {contador > 0 && (
         <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 rounded-full bg-acento text-barra text-[12px] font-bold flex items-center justify-center px-1">
