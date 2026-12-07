@@ -152,9 +152,9 @@ export function BarraSuperior({
               <span className="hidden sm:block h-7 w-px bg-white/25 shrink-0" aria-hidden="true" />
               <div className="flex items-center gap-2 min-w-0">
                 {marca.logoUrl && (
-                  <div className="h-9 rounded-lg bg-white flex items-center justify-center overflow-hidden shrink-0 px-2">
+                  <div className="h-9 rounded-lg bg-white flex items-center justify-center overflow-hidden shrink-0 px-1.5 sm:px-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={marca.logoUrl} alt={marca.nombre ?? ''} className="h-7 w-auto max-w-[9rem] object-contain" />
+                    <img src={marca.logoUrl} alt={marca.nombre ?? ''} className="h-7 w-auto max-w-[5.5rem] sm:max-w-[9rem] object-contain" />
                   </div>
                 )}
                 {!marca.logoUrl && <p className="hidden sm:block font-display text-sm font-semibold text-acento truncate">{marca.nombre}</p>}
@@ -171,10 +171,10 @@ export function BarraSuperior({
             <p className="text-sm font-medium text-white truncate">{nombre}</p>
             <p className="text-xs text-white/60 truncate">{etiquetaRol[rol] ?? rol}</p>
           </div>
-          <Link href="/cambiar-contrasena" className="rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title="Cambiar mi contraseña" aria-label="Cambiar mi contraseña">
+          <Link href="/cambiar-contrasena" className="rounded-lg p-1.5 sm:p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title="Cambiar mi contraseña" aria-label="Cambiar mi contraseña">
             <KeyRound size={18} />
           </Link>
-          <button onClick={cerrarSesion} className="rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title="Cerrar sesión">
+          <button onClick={cerrarSesion} className="rounded-lg p-1.5 sm:p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title="Cerrar sesión">
             <LogOut size={18} />
           </button>
         </div>
@@ -377,7 +377,7 @@ function IconoConBadge({
   titulo: string;
 }) {
   return (
-    <Link href={href} prefetch={false} className="relative rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title={titulo}>
+    <Link href={href} prefetch={false} className="relative rounded-lg p-1.5 sm:p-2 text-white/85 hover:bg-white/10 hover:text-white transition" title={titulo}>
       <Icon size={18} />
       {contador > 0 && (
         <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 rounded-full bg-acento text-barra text-[12px] font-bold flex items-center justify-center px-1">
