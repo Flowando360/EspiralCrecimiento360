@@ -9,6 +9,9 @@ Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefij
 - **Corregido y publicado en GuiaDelFlow:** cuando la IA entregaba la lista de aspectos como texto se perdía un tercio del esquema sin aviso.
 - El `.env.local` de GuiaDelFlow en el computador de Diana todavía apunta a la base de Círculo.
 - Reemplaza el punto 5 de «Pendiente: lo siguiente» de abajo.
+- **Inventario de Guías de Mármoles (sin contar retirados):** 20 en la aplicación (19 colaboradores y 1 externo), 11 hechas a mano solo en el disco (10 con carta), 2 en cuentas sin ligar a su ficha, 1 con cuestionario sin Guía, 6 sin responder. Índice con nombres, fuera del repositorio: `C:\Mis_Apps\_privado\guias\indice_marmoles.csv`.
+- **Fallas del proceso:** el envío del esquema a Espiral depende de la pestaña de la persona (solo tras `/api/generar-guia`) y «Reintentar» del panel no sincroniza; por eso hay Guías sin esquema en Espiral.
+- **Por decidir con Diana:** metodología de consulta (panel de la Guía como única fuente y cargar allí las hechas a mano) y retirar de GuiaDelFlow (repositorio público) un script con nombres y correos reales.
 
 ## DÓNDE QUEDAMOS (2026-12-06)
 Esta sección manda: las secciones de abajo son el historial y varios «pendientes» que mencionan ya están resueltos.
