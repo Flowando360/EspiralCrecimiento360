@@ -1,6 +1,6 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createAdminClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -41,6 +41,29 @@ export async function otorgarReconocimiento(input: z.infer<typeof Reconocimiento
   });
 
   if (error) return { ok: false as const, error: error.message };
+
+  // Aviso a la persona reconocida (la asignación ya pasó las reglas de acceso de la base).
+  try {
+    const admin = createAdminClient();
+    const { data: persona } = await admin
+      .from('colaboradores')
+      .select('usuario_id')
+      .eq('id', parsed.data.colaboradorId)
+      .eq('empresa_id', perfil.empresa_id)
+      .maybeSingle();
+    if (persona?.usuario_id) {
+      await admin.from('notificaciones').insert({
+        destinatario_usuario_id: persona.usuario_id,
+        canal: 'in_app',
+        asunto: '¡Te reconocieron!',
+        cuerpo: `${categoria.nombre} (+${categoria.puntos} puntos)${parsed.data.detalle ? `: ${parsed.data.detalle}` : ''}. Míralo en Reconocimientos.`,
+        enviado: true,
+        enviado_en: new Date().toISOString(),
+      });
+    }
+  } catch {
+    /* sin aviso, pero con reconocimiento */
+  }
   revalidatePath('/nexa/reconocimientos');
   return { ok: true as const };
 }

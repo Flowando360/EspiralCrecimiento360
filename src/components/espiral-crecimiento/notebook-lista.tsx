@@ -18,15 +18,24 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
   const [cambiado, setCambiado] = useState(false);
   const [pending, startTransition] = useTransition();
 
+  const [error, setError] = useState(false);
+
+  // Se guarda solo al salir de la nota: nadie pierde lo escrito por no ver el botón.
   function guardar() {
     startTransition(async () => {
-      await actualizarNota({ id: nota.id, titulo, contenido });
-      setCambiado(false);
+      const res = await actualizarNota({ id: nota.id, titulo: titulo.trim() || 'Sin título', contenido });
+      setError(!res.ok);
+      if (res.ok) setCambiado(false);
     });
   }
 
   return (
-    <div className="card p-4 space-y-2">
+    <div
+      className="card p-4 space-y-2"
+      onBlur={(e) => {
+        if (cambiado && !e.currentTarget.contains(e.relatedTarget as Node | null)) guardar();
+      }}
+    >
       <div className="flex items-start justify-between gap-2">
         <input
           value={titulo}
@@ -34,6 +43,8 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
             setTitulo(e.target.value);
             setCambiado(true);
           }}
+          aria-label="Título de la nota"
+          onFocus={(e) => titulo === 'Nueva nota' && e.target.select()}
           className="flex-1 font-display font-semibold text-secundario bg-transparent border-none p-0 focus:outline-none"
         />
         <button aria-label="Eliminar" title="Eliminar" type="button" onClick={() => onEliminar(nota.id)} className="text-marmol-300 hover:text-bajo shrink-0">
@@ -52,6 +63,8 @@ function TarjetaNota({ nota, onEliminar }: { nota: NotaItem; onEliminar: (id: st
       />
       <div className="flex items-center justify-between pt-1 border-t border-marmol-100">
         <p className="text-xs text-marmol-400">Actualizado {formatearFecha(nota.updated_at)}</p>
+        {error && <p className="text-xs text-bajo">No se pudo guardar. Intenta de nuevo.</p>}
+        {!cambiado && !error && !pending && titulo + contenido !== nota.titulo + (nota.contenido ?? '') && <p className="text-xs text-alto">Guardado</p>}
         {cambiado && (
           <button
             type="button"

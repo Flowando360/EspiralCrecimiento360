@@ -159,7 +159,7 @@ export const moduloNexa: ModuloAyuda = {
       resumen: 'Espacio de apuntes personales de tu propio proceso de aprendizaje — estrictamente privado, nadie más los puede ver, ni siquiera Talento Humano.',
       camposYBotones: [
         { nombre: 'Nueva nota', explicacion: 'Crea una nota con título y contenido libre.' },
-        { nombre: 'Guardar', explicacion: 'Aparece cuando editas una nota existente; guarda los cambios.' },
+        { nombre: 'Guardar', explicacion: 'La nota se guarda sola al salir de ella; el botón sirve para guardarla de inmediato.' },
         { nombre: 'Ícono de basura', explicacion: 'Elimina la nota.' },
       ],
     },
