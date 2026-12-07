@@ -1,6 +1,7 @@
 import { primero } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual, type PerfilActual } from '@/lib/supabase/get-perfil-actual';
+import { sinPuntajes } from '@/lib/guia-flow/sin-puntajes';
 
 export interface DetalleEvaluador {
   dimension: 'hacer' | 'deber';
@@ -144,7 +145,7 @@ export async function obtenerInforme360(colaboradorId: string) {
       ? {
           promedio_ser: serPromedio?.promedio_ser ?? null,
           total_aspectos_calificados: serPromedio?.total_aspectos_calificados ?? 0,
-          narrativa: (perfil.rol === 'colaborador' ? ser.informe_colaborador : ser.informe_lider) ?? null,
+          narrativa: sinPuntajes((perfil.rol === 'colaborador' ? ser.informe_colaborador : ser.informe_lider) ?? null),
           fecha_aplicacion: ser.fecha_aplicacion,
         }
       : null,

@@ -12,6 +12,7 @@ import { FechasPersonalesForm } from '@/components/espiral-crecimiento/fechas-pe
 import { NombrePreferidoForm } from '@/components/espiral-crecimiento/nombre-preferido-form';
 import { MisFechasEspeciales } from '@/components/espiral-crecimiento/mis-fechas-especiales';
 import { ConfirmarRecibido } from '@/components/dotacion/confirmar-recibido';
+import { sinPuntajes } from '@/lib/guia-flow/sin-puntajes';
 
 const ETIQUETA_TIPO_INCAPACIDAD: Record<string, string> = {
   enfermedad_general: 'Enfermedad general',
@@ -190,7 +191,7 @@ export default async function MiPerfilPage() {
         <div className="card p-5">
           <h3 className="font-display font-semibold text-secundario mb-2">Mi Guía del Flow</h3>
           {ser.informe_colaborador ? (
-            <TextoInforme texto={ser.informe_colaborador} className="text-sm text-marmol-700" />
+            <TextoInforme texto={sinPuntajes(ser.informe_colaborador)} className="text-sm text-marmol-700" />
           ) : (
             <p className="text-sm text-marmol-400">
               Ya completaste tu Guía del Flow — tu informe de desarrollo se está generando, revisa de nuevo en un

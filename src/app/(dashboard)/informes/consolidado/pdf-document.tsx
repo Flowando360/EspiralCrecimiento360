@@ -68,10 +68,15 @@ export function InformeConsolidadoDocument({ informe }: { informe: InformeConsol
                 <View key={a.area} style={styles.fila} wrap={false}>
                   <Text style={styles.celdaArea}>{a.area}</Text>
                   <Text style={styles.celdaNumero}>{a.tamano}</Text>
-                  <Text style={styles.celdaNumero}>{a.promedioHacer ?? '—'}</Text>
-                  <Text style={styles.celdaNumero}>{a.promedioDeber ?? '—'}</Text>
+                  <Text style={styles.celdaNumero}>{a.promedioHacer ?? (a.protegido ? '*' : '—')}</Text>
+                  <Text style={styles.celdaNumero}>{a.promedioDeber ?? (a.protegido ? '*' : '—')}</Text>
                 </View>
               ))}
+          {informe.porArea.some((a) => a.protegido) && (
+            <Text style={{ fontSize: 8, marginTop: 4, color: '#6b7280' }}>
+              * Menos de {informe.umbralAnonimato} personas con valoración en el área: no se muestra el promedio para proteger el anonimato.
+            </Text>
+          )}
             </>
           )}
         </View>

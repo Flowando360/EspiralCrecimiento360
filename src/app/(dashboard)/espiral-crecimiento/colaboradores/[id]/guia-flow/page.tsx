@@ -14,6 +14,7 @@ import { ArrowLeft, Sparkles, Lock } from 'lucide-react';
 import { formatearFecha } from '@/lib/utils';
 import { TextoInforme } from '@/components/ui/texto-informe';
 import { SeguimientoSer } from '@/components/espiral-crecimiento/seguimiento-ser';
+import { sinPuntajes } from '@/lib/guia-flow/sin-puntajes';
 
 export default async function GuiaDelFlowPage({ params }: { params: { id: string } }) {
   const perfil = await getPerfilActual();
@@ -181,7 +182,7 @@ export default async function GuiaDelFlowPage({ params }: { params: { id: string
               </div>
               {(esElPropioColaborador ? guia.informe_colaborador : guia.informe_lider) ? (
                 <TextoInforme
-                  texto={(esElPropioColaborador ? guia.informe_colaborador : guia.informe_lider) ?? ''}
+                  texto={sinPuntajes((esElPropioColaborador ? guia.informe_colaborador : guia.informe_lider) ?? '')}
                   className="rounded-lg border border-marmol-200 p-3 text-sm text-marmol-700"
                 />
               ) : (

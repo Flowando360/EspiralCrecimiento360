@@ -95,7 +95,16 @@ export function Informe360Document({ informe }: { informe: Informe360 }) {
         {informe.ser?.narrativa && (
           <View style={styles.seccion}>
             <Text style={styles.seccionTitulo}>Ser — Guía del Flow</Text>
-            <Text style={styles.parrafo}>{informe.ser.narrativa}</Text>
+            {informe.ser.narrativa
+              .split('\n')
+              .map((l) => l.trim())
+              .filter((l) => l && !/^-{3,}$/.test(l))
+              .map((l, i) => (
+                // Los títulos del resumen vienen con «#»: en el PDF van en negrita, sin los símbolos.
+                <Text key={i} style={/^#/.test(l) ? [styles.parrafo, { fontFamily: 'Helvetica-Bold' }] : styles.parrafo}>
+                  {l.replace(/^#+\s*/, '').replace(/\*\*/g, '').replace(/^[-*]\s+/, '• ')}
+                </Text>
+              ))}
           </View>
         )}
       </Page>

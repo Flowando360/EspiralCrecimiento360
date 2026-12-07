@@ -7,6 +7,7 @@ import { Sparkles, GraduationCap, Briefcase, ShieldCheck, FileDown, FileSpreadsh
 import { formatearFecha } from '@/lib/utils';
 import { obtenerInforme360 } from './data';
 import { IdentidadReferencia } from '@/components/espiral-crecimiento/identidad-referencia';
+import { TextoInforme } from '@/components/ui/texto-informe';
 
 const ETIQUETA_EVALUADOR: Record<string, string> = {
   autoevaluacion: 'Autoevaluación',
@@ -224,7 +225,7 @@ export default async function Informe360Page({
             <div className="card p-5">
               <h3 className="font-display font-semibold text-secundario mb-3">Ser — Guía del Flow</h3>
               {informe.ser.narrativa ? (
-                <p className="text-sm text-marmol-700 whitespace-pre-wrap">{informe.ser.narrativa}</p>
+                <TextoInforme texto={informe.ser.narrativa} className="text-sm text-marmol-700" />
               ) : (
                 <p className="text-sm text-marmol-400">
                   Aún no se ha generado el informe de Ser de esta persona — se genera solo o desde su ficha, en

@@ -1,5 +1,6 @@
 import { primero } from '@/lib/utils';
 import { ASPECTOS_DEL_ESQUEMA } from '@/lib/guia-flow/esquema';
+import { sinPuntajes } from '@/lib/guia-flow/sin-puntajes';
 
 type Cliente = any;
 
@@ -178,7 +179,7 @@ export async function recopilarContextoBrief(supabase: Cliente, evaluacionId: st
     ser: {
       disponible: Boolean(guia),
       fecha: guia?.fecha_aplicacion ?? null,
-      informeLider: guia?.informe_lider ?? null,
+      informeLider: sinPuntajes(guia?.informe_lider ?? null),
       fortalezas,
       aAcompanar,
     },
