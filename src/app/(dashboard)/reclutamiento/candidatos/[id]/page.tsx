@@ -12,6 +12,8 @@ import { ArrowLeft, User, FileText, Briefcase } from 'lucide-react';
 const ETAPA_LABEL: Record<string, string> = {
   recibido: 'Recibido',
   preseleccionado: 'Preseleccionado',
+  evaluacion_lider: 'En evaluación del líder',
+  devuelto_th: 'Devuelto por el líder',
   entrevista: 'Entrevista',
   prueba: 'Prueba',
   oferta: 'Oferta',
@@ -44,14 +46,14 @@ export default async function FichaCandidatoPage({ params }: { params: { id: str
       .select('id, nombre_referencia, telefono_referencia, relacion, verificada, notas, verificado_en')
       .eq('candidato_id', params.id)
       .order('created_at', { ascending: false }),
-    obtenerUrlFirmadaHojaVidaCandidato(candidato.hoja_vida_url),
+    obtenerUrlFirmadaHojaVidaCandidato(candidato.hoja_vida_url, perfil.empresa_id),
   ]);
 
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <Link href="/reclutamiento/candidatos" className="inline-flex items-center gap-1 text-xs text-marmol-400 hover:text-marmol-600 mb-2">
-          <ArrowLeft size={12} /> Volver al banco de candidatos
+        <Link href={perfil.rol === 'admin_th' ? '/reclutamiento/candidatos' : '/reclutamiento'} className="inline-flex items-center gap-1 text-xs text-marmol-400 hover:text-marmol-600 mb-2">
+          <ArrowLeft size={12} /> {perfil.rol === 'admin_th' ? 'Volver al banco de candidatos' : 'Volver a Reclutamiento'}
         </Link>
         <h1 className="font-display text-2xl font-semibold text-secundario flex items-center gap-2">
           <User size={22} className="text-flow-600" /> {candidato.nombre_completo}

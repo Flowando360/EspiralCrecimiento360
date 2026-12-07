@@ -34,10 +34,10 @@ export default async function ReclutamientoPage() {
     perfil.rol === 'lider'
       ? await supabase
           .from('postulaciones')
-          .select('id, candidato:candidatos(nombre_completo), vacante:vacantes(titulo)')
+          .select('id, candidato:candidatos(id, nombre_completo), vacante:vacantes(titulo)')
           .eq('etapa', 'evaluacion_lider')
       : { data: [] };
-  const evaluaciones = (evaluacionesRaw ?? []).map((e: any) => ({ id: e.id, candidato: e.candidato?.nombre_completo ?? '', vacante: e.vacante?.titulo ?? '' }));
+  const evaluaciones = (evaluacionesRaw ?? []).map((e: any) => ({ id: e.id, candidatoId: e.candidato?.id ?? null, candidato: e.candidato?.nombre_completo ?? '', vacante: e.vacante?.titulo ?? '' }));
 
   return (
     <div className="space-y-6">
@@ -68,6 +68,16 @@ export default async function ReclutamientoPage() {
           )}
         </div>
       </div>
+
+      {perfil.rol === 'lider' && evaluaciones.length > 0 && (
+        <section className="space-y-3">
+          <div>
+            <h2 className="font-display font-semibold text-secundario">Candidatos para evaluar</h2>
+            <p className="text-sm text-marmol-500">Deja tus apreciaciones sobre cada candidato asignado y devuélvelo a Talento Humano.</p>
+          </div>
+          <EvaluacionesLider items={evaluaciones} />
+        </section>
+      )}
 
       {!vacantes || vacantes.length === 0 ? (
         <div className="card p-6 text-sm text-marmol-500">
@@ -104,15 +114,6 @@ export default async function ReclutamientoPage() {
             </Link>
           ))}
         </div>
-      )}
-      {perfil.rol === 'lider' && (
-        <section className="space-y-3">
-          <div>
-            <h2 className="font-display font-semibold text-secundario">Candidatos para evaluar</h2>
-            <p className="text-sm text-marmol-500">Paso 2: deja tus apreciaciones sobre cada candidato asignado y devuélvelo a Talento Humano.</p>
-          </div>
-          <EvaluacionesLider items={evaluaciones} />
-        </section>
       )}
     </div>
   );

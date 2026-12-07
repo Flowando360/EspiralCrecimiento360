@@ -11,6 +11,7 @@ import { EnviarALider } from '@/components/reclutamiento/enviar-a-lider';
 import { ArrowLeft, Briefcase, Wallet, UserCog } from 'lucide-react';
 import { IA_OFERTA_DISPONIBLE } from '@/lib/reclutamiento/oferta';
 import { formatearFecha } from '@/lib/utils';
+import { EvaluacionesLider } from '@/components/reclutamiento/evaluaciones-lider';
 
 const ESTADO_LABEL: Record<string, string> = { abierta: 'Abierta', pausada: 'En pausa', cancelada: 'Cancelada', cubierta: 'Cubierto', cerrada: 'Cerrada' };
 const ESTADO_CLASE: Record<string, string> = {
@@ -159,6 +160,17 @@ export default async function DetalleVacantePage({ params }: { params: { id: str
 
       {perfil.rol === 'admin_th' && <EnlacePostulacion vacanteId={vacante.id} />}
       {perfil.rol === 'admin_th' && vacante.estado === 'abierta' && <DifusionVacante vacanteId={vacante.id} />}
+
+      {perfil.rol === 'lider' && (postulaciones ?? []).some((p: any) => p.etapa === 'evaluacion_lider') && (
+        <section className="space-y-3 max-w-2xl">
+          <h2 className="font-display font-semibold text-secundario">Candidatos para evaluar</h2>
+          <EvaluacionesLider
+            items={(postulaciones ?? [])
+              .filter((p: any) => p.etapa === 'evaluacion_lider')
+              .map((p: any) => ({ id: p.id, candidatoId: p.candidato?.id ?? null, candidato: p.candidato?.nombre_completo ?? '', vacante: vacante.titulo }))}
+          />
+        </section>
+      )}
 
       <TableroPostulaciones
         vacanteId={vacante.id}

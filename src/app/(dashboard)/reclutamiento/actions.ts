@@ -1,12 +1,12 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createAdminClient, createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { buscarCandidatoExistente } from '@/lib/reclutamiento/duplicados';
 import { borradorOferta, limpiarPerfilParaOferta, mejorarOfertaConIA, type PerfilCargoOferta } from '@/lib/reclutamiento/oferta';
-import { hoyISO } from '@/lib/utils';
+import { hoyISO, formatearFecha } from '@/lib/utils';
 
 const RUTA = '/reclutamiento';
 
@@ -495,7 +495,7 @@ export async function enviarAEvaluacionLider(postulacionId: string, liderId: str
         destinatario_usuario_id: lider.usuario_id,
         canal: 'in_app',
         asunto: 'Candidato por evaluar',
-        cuerpo: `Talento Humano te envió a ${(detalle?.candidato as any)?.nombre_completo ?? 'un candidato'} para la vacante "${(detalle?.vacante as any)?.titulo ?? ''}". Entra a Reclutamiento y selección para dejar tus apreciaciones (disponible hasta ${vence.toISOString().slice(0, 10)}).`,
+        cuerpo: `Talento Humano te envió a ${(detalle?.candidato as any)?.nombre_completo ?? 'un candidato'} para la vacante "${(detalle?.vacante as any)?.titulo ?? ''}". Entra a Reclutamiento y selección para dejar tus apreciaciones (disponible hasta el ${formatearFecha(vence.toISOString().slice(0, 10))}).`,
         enviado: true,
         enviado_en: new Date().toISOString(),
       });
@@ -524,6 +524,29 @@ export async function devolverEvaluacionLider(postulacionId: string, evaluacion:
     .select('id');
   if (error) return { ok: false as const, error: error.message };
   if (!data || data.length === 0) return { ok: false as const, error: 'Esta evaluación ya no está disponible para ti.' };
+
+  // Aviso a Talento Humano de la misma empresa. Si falla, la evaluación ya quedó guardada.
+  try {
+    const admin = createAdminClient();
+    const { data: cuentasTh } = await admin
+      .from('perfiles_usuario')
+      .select('id')
+      .eq('empresa_id', perfil.empresa_id)
+      .eq('rol', 'admin_th')
+      .eq('activo', true);
+    if (cuentasTh && cuentasTh.length > 0) {
+      await admin.from('notificaciones').insert(
+        cuentasTh.map((c) => ({
+          destinatario_usuario_id: c.id,
+          canal: 'in_app' as const,
+          asunto: 'El líder ya evaluó a un candidato',
+          cuerpo: 'Hay apreciaciones nuevas en Reclutamiento y selección, en la columna «Devueltos por el líder».',
+        }))
+      );
+    }
+  } catch {
+    // sin aviso: Talento Humano lo ve igual en el tablero
+  }
 
   revalidatePath(RUTA);
   return { ok: true as const };

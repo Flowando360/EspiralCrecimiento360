@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { createAdminClient, createClient } from '@/lib/supabase/server';
 
 const UNA_HORA_EN_SEGUNDOS = 60 * 60;
 
@@ -38,15 +38,15 @@ export async function obtenerUrlFirmadaDocumentoColaborador(path: string | null)
 }
 
 /**
- * Hoja de vida de un candidato de Reclutamiento y Selección (bucket privado
- * "hojas-vida-candidatos"). Solo admin_th tiene policy de lectura — ver
- * 0066_reclutamiento.sql.
+ * Hoja de vida de un candidato de Reclutamiento y Selección (bucket privado "hojas-vida-candidatos").
+ * Se firma con la clave de servicio para que también la abra el líder evaluador (el almacenamiento solo
+ * da lectura a admin_th). SOLO llamar con la ruta de un candidato que la persona ya leyó con las reglas
+ * de la base (eso garantiza que se lo asignaron), y se exige que el archivo sea de su misma empresa.
  */
-export async function obtenerUrlFirmadaHojaVidaCandidato(path: string | null): Promise<string | null> {
-  if (!path) return null;
+export async function obtenerUrlFirmadaHojaVidaCandidato(path: string | null, empresaId: string): Promise<string | null> {
+  if (!path || !path.startsWith(`${empresaId}/`)) return null;
 
-  const supabase = createClient();
-  const { data, error } = await supabase.storage
+  const { data, error } = await createAdminClient().storage
     .from('hojas-vida-candidatos')
     .createSignedUrl(path, UNA_HORA_EN_SEGUNDOS);
 

@@ -16,7 +16,7 @@ export const moduloReclutamiento: ModuloAyuda = {
         { nombre: 'Tarjeta de vacante', explicacion: 'Título, cargo vinculado, líder solicitante, fecha de apertura (y de cierre si ya cerró), número de candidatos y estado (Abierta, En pausa, Cancelada o Cubierto).' },
         { nombre: 'Banco de candidatos', explicacion: 'Lleva al listado de todas las personas que se han postulado alguna vez, sin importar a qué vacante.' },
         { nombre: 'Nueva vacante (admin_th)', explicacion: 'Abre el formulario para crear una vacante nueva, vinculada a un cargo ya existente.' },
-        { nombre: 'Candidatos para evaluar (líder)', explicacion: 'Solo aparece para líderes con candidatos asignados. Cada tarjeta trae un cuadro para escribir tus apreciaciones (experiencia, competencias, recomendación) y el botón "Devolver a Talento Humano".' },
+        { nombre: 'Candidatos para evaluar (líder)', explicacion: 'Solo aparece para líderes con candidatos asignados: arriba de la página de Reclutamiento y también dentro de la vacante, con el enlace «Ver hoja de vida y datos». Al devolverlas, Talento Humano recibe un aviso. Cada tarjeta trae un cuadro para escribir tus apreciaciones (experiencia, competencias, recomendación) y el botón "Devolver a Talento Humano".' },
       ],
       proceso: [
         'Si eres líder y Talento Humano te envió un candidato, te llega un aviso en Notificaciones (la campana).',
