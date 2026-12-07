@@ -2,7 +2,15 @@
 
 Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefijo **PRU**; Mármoles recibirá datos reales después de comprobar que todo está OK.
 
-## ▶ DÓNDE QUEDAMOS (2026-12-06) — LEER PRIMERO
+## ▶ Actualización (2026-12-07): esquema del Ser de Mármoles — LEER PRIMERO
+- **⚠️ URGENTE: la API de Anthropic respondió «saldo insuficiente»** (con la clave local de la Guía). Si es la misma cuenta de Vercel, están sin IA Gino, el Brief, la lectura de hoja de vida, las síntesis y la redacción del esquema para registros nuevos de la Guía. Diana debe recargar en la consola de Anthropic.
+- **Hecho:** relleno del esquema del Ser de las 14 Guías de Mármoles que tenían cuestionario (autorizado por Diana). Quedan 13 sin cuestionario enlazado. Respaldo de lo anterior fuera del repositorio, en `C:\Mis_Apps\_privado\respaldo_espiral_ser\`.
+- **Falta:** las 14 síntesis (líder y persona) quedaron vacías hasta que haya saldo; las genera la tarea diaria de Espiral o el botón «Generar informes con IA» de cada ficha.
+- **Corregido y publicado en GuiaDelFlow:** cuando la IA entregaba la lista de aspectos como texto se perdía un tercio del esquema sin aviso.
+- El `.env.local` de GuiaDelFlow en el computador de Diana todavía apunta a la base de Círculo.
+- Reemplaza el punto 5 de «Pendiente: lo siguiente» de abajo.
+
+## DÓNDE QUEDAMOS (2026-12-06)
 Esta sección manda: las secciones de abajo son el historial y varios «pendientes» que mencionan ya están resueltos.
 
 ### Estado
