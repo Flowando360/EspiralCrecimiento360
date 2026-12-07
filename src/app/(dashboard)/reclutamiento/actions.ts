@@ -310,7 +310,8 @@ export async function crearEntrevista(input: z.infer<typeof EntrevistaSchema>, v
   const { error } = await supabase.from('entrevistas').insert({
     postulacion_id: parsed.data.postulacionId,
     entrevistador_id: parsed.data.entrevistadorId || null,
-    fecha_hora: new Date(parsed.data.fechaHora).toISOString(),
+    // El campo llega sin zona («2026-12-10T09:30»): es hora de Colombia, no del servidor.
+    fecha_hora: new Date(/(Z|[+-]\d\d:\d\d)$/.test(parsed.data.fechaHora) ? parsed.data.fechaHora : `${parsed.data.fechaHora}-05:00`).toISOString(),
     modalidad: parsed.data.modalidad,
   });
 

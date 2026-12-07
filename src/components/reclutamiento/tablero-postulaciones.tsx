@@ -540,7 +540,7 @@ function FilaEntrevista({ entrevista, vacanteId, puedeRegistrar }: { entrevista:
     <li className="text-[13px] bg-marmol-50 rounded-lg px-2 py-1.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-marmol-600">
-          {new Date(entrevista.fecha_hora).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })}
+          {new Date(entrevista.fecha_hora).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Bogota' })}
           {entrevista.entrevistador ? ` · ${entrevista.entrevistador.nombre_completo}` : ''}
         </span>
         {puedeRegistrar ? (
