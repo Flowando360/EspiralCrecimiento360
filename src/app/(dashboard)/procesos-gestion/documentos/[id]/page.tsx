@@ -4,6 +4,8 @@ import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { DetalleDocumento } from '@/components/procesos-gestion/detalle-documento';
+import { VerDocumentoLink } from '@/components/procesos-gestion/confirmar-documento';
+import { obtenerUrlFirmadaDocumentoProceso } from '@/lib/supabase/storage';
 
 const ETIQUETA_TIPO_DOC: Record<string, string> = {
   procedimiento: 'Procedimiento',
@@ -21,7 +23,7 @@ export default async function DetalleDocumentoPage({ params }: { params: { id: s
 
   const { data: documento } = await supabase
     .from('documentos_proceso')
-    .select('id, proceso_id, codigo, nombre, tipo_documento, version_vigente, estado, requiere_confirmacion, proceso:proceso_id(id, nombre, codigo, empresa_id)')
+    .select('id, proceso_id, codigo, nombre, tipo_documento, version_vigente, estado, requiere_confirmacion, archivo_url, proceso:proceso_id(id, nombre, codigo, empresa_id)')
     .eq('id', params.id)
     .maybeSingle();
 
@@ -29,14 +31,19 @@ export default async function DetalleDocumentoPage({ params }: { params: { id: s
 
   const [{ data: empresa }, { data: historial }, { data: confirmacionesRaw }, { data: perfilesConAcceso }] = await Promise.all([
     supabase.from('empresas').select('documental_umbral_difusion_pct').eq('id', perfil.empresa_id).maybeSingle(),
-    supabase.from('documentos_historial_version').select('id, version, resumen_cambio, fecha').eq('documento_id', params.id).order('fecha', { ascending: false }),
+    supabase.from('documentos_historial_version').select('id, version, resumen_cambio, fecha, archivo_url').eq('documento_id', params.id).order('fecha', { ascending: false }),
     supabase
       .from('confirmaciones_lectura')
       .select('id, colaborador_id, comentario, confirmado_at, colaborador:colaborador_id(nombre_completo)')
       .eq('documento_id', params.id)
       .order('confirmado_at', { ascending: false }),
-    supabase.from('perfiles_usuario').select('id').eq('empresa_id', perfil.empresa_id).eq('activo', true).in('rol', ['admin_th', 'lider', 'gerencia']),
+    supabase.from('perfiles_usuario').select('id').eq('empresa_id', perfil.empresa_id).eq('activo', true).in('rol', ['admin_th', 'lider', 'gerencia', 'colaborador']),
   ]);
+
+  const urlDocumento = await obtenerUrlFirmadaDocumentoProceso(documento.archivo_url);
+  const historialConArchivo = await Promise.all(
+    ((historial ?? []) as any[]).map(async (h) => ({ ...h, url: h.archivo_url ? await obtenerUrlFirmadaDocumentoProceso(h.archivo_url) : null }))
+  );
 
   const idsUsuariosConAcceso = (perfilesConAcceso ?? []).map((p: any) => p.id);
   const { count: totalConAcceso } = idsUsuariosConAcceso.length
@@ -72,6 +79,8 @@ export default async function DetalleDocumentoPage({ params }: { params: { id: s
         </p>
       </div>
 
+      <VerDocumentoLink url={urlDocumento} />
+
       <DetalleDocumento
         documentoId={documento.id}
         requiereConfirmacion={documento.requiere_confirmacion}
@@ -80,7 +89,7 @@ export default async function DetalleDocumentoPage({ params }: { params: { id: s
         confirmacionesIniciales={confirmaciones}
         yaConfirme={yaConfirme}
         puedeConfirmar={!!perfil.colaborador_id}
-        historial={(historial ?? []) as any}
+        historial={historialConArchivo}
       />
     </div>
   );

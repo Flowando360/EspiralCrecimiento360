@@ -123,7 +123,7 @@ export const moduloProcesosGestion: ModuloAyuda = {
         },
         {
           nombre: 'Listado Maestro',
-          explicacion: 'Todos los documentos vigentes, con su código, proceso, tipo, versión vigente y estado de difusión (cuántos confirmaron lectura).',
+          explicacion: 'Todos los documentos vigentes, con su código, proceso, tipo, versión vigente y estado de difusión (cuántos confirmaron lectura). Al abrir un documento encuentras «Ver documento» para consultar el archivo vigente y, en el historial, las versiones anteriores.',
         },
         {
           nombre: 'Confirmar lectura',

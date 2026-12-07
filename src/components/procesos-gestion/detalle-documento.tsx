@@ -18,6 +18,7 @@ export interface VersionHistorial {
   version: string;
   resumen_cambio: string | null;
   fecha: string;
+  url?: string | null;
 }
 
 export function DetalleDocumento({
@@ -130,6 +131,11 @@ export function DetalleDocumento({
             <div key={h.id} className="text-sm border-b border-marmol-50 pb-1.5 flex items-center justify-between">
               <span className="text-marmol-700">
                 {h.version} {h.resumen_cambio && <span className="text-marmol-400">— {h.resumen_cambio}</span>}
+                {h.url && (
+                  <a href={h.url} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-flow-600 hover:underline">
+                    Ver archivo
+                  </a>
+                )}
               </span>
               <span className="text-xs text-marmol-400">{formatearFecha(h.fecha)}</span>
             </div>

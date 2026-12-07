@@ -39,7 +39,7 @@ export async function obtenerActaDifusion(documentoId: string): Promise<{
       .select('confirmado_at, comentario, colaborador:colaborador_id(nombre_completo)')
       .eq('documento_id', documentoId)
       .order('confirmado_at', { ascending: false }),
-    supabase.from('perfiles_usuario').select('id').eq('empresa_id', perfil.empresa_id).eq('activo', true).in('rol', ROLES_PERMITIDOS),
+    supabase.from('perfiles_usuario').select('id').eq('empresa_id', perfil.empresa_id).eq('activo', true).in('rol', ['admin_th', 'lider', 'gerencia', 'colaborador']), // todos pueden confirmar lectura
   ]);
 
   const idsUsuarios = (perfilesConAcceso ?? []).map((p: any) => p.id);
