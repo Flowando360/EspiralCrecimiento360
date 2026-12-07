@@ -245,3 +245,9 @@ Recorrido como Talento Humano, líder, colaborador, gerencia, auditor y en celul
 - **Lección:** un componente que copia props a `useState` necesita sincronizar con `useEffect` si la pantalla se recarga tras guardar.
 - **⚠️ Pendiente de Diana:** `supabase db push` (0144 hora de Colombia en la base; 0145 reglas más rápidas). Sin la 0144, lo creado de noche queda con la fecha del día siguiente. Después, medir otra vez resultado, brechas y dimensiones.
 - **Decisiones abiertas:** ¿los requisitos del Saber sin revisar deben contar como 0? (hoy sí: índice «Bajo»); ¿Gino puede saber quién es el líder de la persona y sus fechas? (enviaría esos datos a la IA); textos de inducción con «piedra natural»; registros «PRU …», vacante «sg» y cargos en mayúsculas visibles para quien revise; revisar la oferta redactada con IA antes de publicar (puede copiar detalles internos del manual de funciones).
+
+## Actualización (2026-12-06, noche: 0144 y 0145 aplicadas; 0146)
+- 0144 y 0145 aplicadas por Diana (base en hora de Colombia). Brechas, Dimensiones e Inicio quedaron en ~4 s.
+- Hallazgo grave: a Talento Humano la lectura de `respuestas_evaluacion` se cortaba a los 8 s (el resultado tardaba 20 s y salía sin detalle). **0146** lo corrige; **pendiente `supabase db push`** y volver a medir.
+- Decisiones de Diana: los requisitos del Saber sin revisar ya no cuentan como cero (0146); a Gino se le pasan solo las fechas del ciclo abierto, ningún dato personal (decisión delegada).
+- Lista de limpieza antes de mostrar CONVERGIA: `docs/LIMPIEZA-CONVERGIA.md` (nada borrado todavía).
