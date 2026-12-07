@@ -228,6 +228,12 @@ export function FormularioEntrega({
               </select>
             </div>
           )}
+          {articuloSeleccionado && articuloSeleccionado.tallas.length === 0 && (
+            <p className="col-span-full text-xs text-bajo">
+              Este artículo todavía no tiene tallas ni existencias. Agrégalas en{' '}
+              <a href="/dotacion/catalogo" className="underline">Catálogo e inventario</a> (si no maneja tallas, crea una llamada «Única»).
+            </p>
+          )}
           {cantidadExcedeStock && <p className="col-span-full text-xs text-bajo">No hay suficiente stock disponible ({tallaSeleccionada?.stock_disponible} en bodega).</p>}
         </div>
       ) : (

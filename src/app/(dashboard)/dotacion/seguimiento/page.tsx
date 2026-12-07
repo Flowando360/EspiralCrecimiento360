@@ -4,7 +4,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { redirect } from 'next/navigation';
 import { ArrowLeft, Users } from 'lucide-react';
 import { etiquetaPeriodo, periodoDeFecha, proximoCorte, fechaCorte } from '@/lib/dotacion/normativa';
-import { hoyISO } from '@/lib/utils';
+import { formatearFecha, hoyISO } from '@/lib/utils';
 
 export default async function SeguimientoDotacionPage() {
   const perfil = await getPerfilActual();
@@ -88,11 +88,11 @@ export default async function SeguimientoDotacionPage() {
         </div>
         <div>
           <p className="text-xs text-marmol-500">Fecha límite</p>
-          <p className="font-medium text-marmol-800">{fechaCorte(periodo.anio, periodo.corte)}</p>
+          <p className="font-medium text-marmol-800">{formatearFecha(fechaCorte(periodo.anio, periodo.corte))}</p>
         </div>
         <div>
           <p className="text-xs text-marmol-500">Vence la dotación del corte</p>
-          <p className="font-medium text-marmol-800">{proximoCorte(hoy)}</p>
+          <p className="font-medium text-marmol-800">{formatearFecha(proximoCorte(hoy))}</p>
         </div>
       </div>
 
