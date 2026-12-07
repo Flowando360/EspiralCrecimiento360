@@ -4,13 +4,14 @@ import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { analizarExcelIncapacidades, type FilaIncapacidad } from '@/lib/incapacidades/importacion';
+import { fuentePrivada } from '@/lib/colaboradores/privados';
 
 const MAX_BYTES = 1024 * 1024; // límite de las acciones del servidor
 
 async function leerContexto(empresaId: string) {
   const supabase = createClient();
   const [{ data: colaboradores }, { data: existentes }] = await Promise.all([
-    supabase.from('colaboradores').select('id, nombre_completo, numero_documento').eq('empresa_id', empresaId).eq('es_externo', false),
+    supabase.from(await fuentePrivada(supabase)).select('id, nombre_completo, numero_documento').eq('empresa_id', empresaId).eq('es_externo', false),
     supabase.from('incapacidades_colaborador').select('colaborador_id, tipo, fecha_inicio, fecha_fin, colaborador:colaborador_id!inner(empresa_id)').eq('colaborador.empresa_id', empresaId),
   ]);
   return {

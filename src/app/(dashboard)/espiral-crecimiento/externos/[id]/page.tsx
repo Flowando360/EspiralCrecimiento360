@@ -7,6 +7,7 @@ import { SeguimientoExterno } from '@/components/espiral-crecimiento/seguimiento
 import { AccionesExterno } from '@/components/espiral-crecimiento/acciones-externo';
 import { ETIQUETA_TIPO_EXTERNO, diasParaFecha } from '@/lib/colaboradores/externos';
 import { formatearFecha, primero } from '@/lib/utils';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +18,7 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
   const supabase = createClient();
   const { data: e } = await supabase
     .from('colaboradores')
-    .select('id, empresa_id, nombre_completo, numero_documento, email, telefono, estado, es_externo, lider_id, fecha_ingreso, tipo_externo, entidad_externa, servicio, fecha_fin_vinculo, notas_externo, lider:lider_id(nombre_completo)')
+    .select('id, empresa_id, nombre_completo, email, telefono, estado, es_externo, lider_id, fecha_ingreso, tipo_externo, entidad_externa, servicio, fecha_fin_vinculo, notas_externo, lider:lider_id(nombre_completo)')
     .eq('id', params.id)
     .maybeSingle();
   if (!e || e.empresa_id !== perfil.empresa_id) notFound();
@@ -28,6 +29,7 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
   }
 
   const esAdmin = perfil.rol === 'admin_th';
+  const documento = (await datosPrivados(supabase, { id: params.id })).get(params.id)?.numero_documento;
   const esResponsable = perfil.rol === 'lider' && e.lider_id === perfil.colaborador_id;
   if (!esAdmin && !esResponsable && perfil.rol !== 'gerencia') notFound();
 
@@ -71,7 +73,7 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
 
       <section className="card p-5 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
         <Dato t="Responsable interno" v={responsable ?? 'Sin responsable'} />
-        <Dato t="Documento" v={e.numero_documento ?? '—'} />
+        <Dato t="Documento" v={documento ?? '—'} />
         <Dato t="Correo" v={e.email ?? '—'} />
         <Dato t="Teléfono" v={e.telefono ?? '—'} />
         <Dato t="Inicio del vínculo" v={formatearFecha(e.fecha_ingreso)} />

@@ -4,6 +4,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
 import { crearNormalizadorAreas } from '@/lib/areas';
 import { TIPOS_CONTRATO } from '@/lib/contratos';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,7 +26,7 @@ export async function GET() {
   const supabase = createClient();
   let query = supabase
     .from('colaboradores')
-    .select('numero_documento, nombre_completo, email, telefono, estado, tipo_contrato, fecha_ingreso, lider:lider_id(nombre_completo), cargo:cargos(nombre, proceso_area)')
+    .select('id, nombre_completo, email, telefono, estado, tipo_contrato, fecha_ingreso, lider:lider_id(nombre_completo), cargo:cargos(nombre, proceso_area)')
     .eq('empresa_id', perfil.empresa_id)
     .eq('es_externo', false)
     .order('nombre_completo');
@@ -33,7 +34,9 @@ export async function GET() {
     query = query.or(`lider_id.eq.${perfil.colaborador_id},id.eq.${perfil.colaborador_id}`);
   }
   const { data } = await query;
-  const filas = (data ?? []) as any[];
+  // La columna Documento solo la lleva el archivo de Talento Humano (a un líder le sale su propio documento).
+  const privados = await datosPrivados(supabase, { empresaId: perfil.empresa_id });
+  const filas = ((data ?? []) as any[]).map((f) => ({ ...f, numero_documento: privados.get(f.id)?.numero_documento ?? null }));
   const normalizarArea = crearNormalizadorAreas(filas.map((f) => f.cargo?.proceso_area));
   const etiquetaContrato = new Map<string, string>(TIPOS_CONTRATO.map((t) => [t.value, t.label]));
 

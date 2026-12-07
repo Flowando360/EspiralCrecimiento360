@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { notFound, redirect } from 'next/navigation';
 import { FormularioEditarColaborador } from '@/components/espiral-crecimiento/formulario-editar-colaborador';
 import { ArrowLeft, Pencil } from 'lucide-react';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export default async function EditarColaboradorPage({ params }: { params: { id: string } }) {
   const perfil = await getPerfilActual();
@@ -12,11 +13,11 @@ export default async function EditarColaboradorPage({ params }: { params: { id: 
 
   const supabase = createClient();
 
-  const [{ data: colaborador }, { data: cargos }, { data: colaboradores }, { data: sedes }, { data: filaGenero }] = await Promise.all([
+  const [{ data: fila }, { data: cargos }, { data: colaboradores }, { data: sedes }, { data: filaGenero }] = await Promise.all([
     supabase
       .from('colaboradores')
       .select(
-        'id, empresa_id, nombre_completo, numero_documento, email, telefono, cargo_id, lider_id, sede_id, fecha_ingreso, tipo_contrato, estado, salario, eps, arl, afp, caja_compensacion'
+        'id, empresa_id, nombre_completo, email, telefono, cargo_id, lider_id, sede_id, fecha_ingreso, tipo_contrato, estado'
       )
       .eq('id', params.id)
       .maybeSingle(),
@@ -36,7 +37,17 @@ export default async function EditarColaboradorPage({ params }: { params: { id: 
     supabase.from('colaboradores_genero').select('genero').eq('colaborador_id', params.id).maybeSingle(),
   ]);
 
-  if (!colaborador || colaborador.empresa_id !== perfil.empresa_id) notFound();
+  if (!fila || fila.empresa_id !== perfil.empresa_id) notFound();
+  const privado = (await datosPrivados(supabase, { id: params.id })).get(params.id);
+  const colaborador = {
+    ...fila,
+    numero_documento: privado?.numero_documento ?? null,
+    salario: privado?.salario ?? null,
+    eps: privado?.eps ?? null,
+    arl: privado?.arl ?? null,
+    afp: privado?.afp ?? null,
+    caja_compensacion: privado?.caja_compensacion ?? null,
+  };
 
   return (
     <div className="space-y-6">

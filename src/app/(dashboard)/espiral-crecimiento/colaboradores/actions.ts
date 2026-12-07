@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { primero } from '@/lib/utils';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 const EditarColaboradorSchema = z.object({
   colaboradorId: z.string().uuid(),
@@ -129,7 +130,7 @@ export async function eliminarColaborador(colaboradorId: string, motivo?: string
   const { data: colaborador } = await supabase
     .from('colaboradores')
     .select(
-      'id, empresa_id, nombre_completo, numero_documento, email, estado, fecha_ingreso, fecha_salida, motivo_salida, cargo:cargos(nombre), lider:lider_id(nombre_completo)'
+      'id, empresa_id, nombre_completo, email, estado, fecha_ingreso, fecha_salida, motivo_salida, cargo:cargos(nombre), lider:lider_id(nombre_completo)'
     )
     .eq('id', colaboradorId)
     .maybeSingle();
@@ -163,7 +164,7 @@ export async function eliminarColaborador(colaboradorId: string, motivo?: string
     empresa_id: perfil.empresa_id,
     colaborador_id_original: colaboradorId,
     nombre_completo: colaborador.nombre_completo,
-    numero_documento: colaborador.numero_documento,
+    numero_documento: (await datosPrivados(supabase, { id: colaboradorId })).get(colaboradorId)?.numero_documento ?? null,
     email: colaborador.email,
     cargo_nombre: cargo?.nombre ?? null,
     lider_nombre: lider?.nombre_completo ?? null,

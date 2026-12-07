@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { CertificadoLaboralDocument } from '../pdf-document';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,7 +26,7 @@ export async function GET(req: NextRequest) {
     supabase
       .from('colaboradores')
       .select(
-        'nombre_completo, numero_documento, tipo_contrato, fecha_ingreso, salario, empresa_id, cargo:cargos(nombre)'
+        'nombre_completo, tipo_contrato, fecha_ingreso, empresa_id, cargo:cargos(nombre)'
       )
       .eq('id', colaboradorId)
       .maybeSingle(),
@@ -49,6 +50,7 @@ export async function GET(req: NextRequest) {
     .catch(() => undefined);
 
   const cargo = colaborador.cargo as any;
+  const privado = (await datosPrivados(supabase, { id: colaboradorId })).get(colaboradorId);
 
   const buffer = await renderToBuffer(
     <CertificadoLaboralDocument
@@ -62,11 +64,11 @@ export async function GET(req: NextRequest) {
       firmanteNombre={empresa.firmante_nombre}
       firmanteCargo={empresa.firmante_cargo}
       colaboradorNombre={colaborador.nombre_completo}
-      colaboradorDocumento={colaborador.numero_documento}
+      colaboradorDocumento={privado?.numero_documento ?? null}
       cargoNombre={cargo?.nombre ?? '—'}
       tipoContrato={colaborador.tipo_contrato}
       fechaIngreso={colaborador.fecha_ingreso}
-      salario={colaborador.salario}
+      salario={privado?.salario ?? null}
       incluirSalario={incluirSalario}
     />
   );

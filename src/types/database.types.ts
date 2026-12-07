@@ -12072,6 +12072,23 @@ export type Database = {
       }
     }
     Views: {
+      v_colaboradores_datos_privados: {
+        Row: {
+          afp: string | null
+          arl: string | null
+          caja_compensacion: string | null
+          contrato_url: string | null
+          empresa_id: string
+          eps: string | null
+          es_externo: boolean
+          estado: Database["public"]["Enums"]["estado_colaborador"]
+          id: string
+          nombre_completo: string
+          numero_documento: string | null
+          salario: number | null
+        }
+        Relationships: []
+      }
       v_360_detalle_evaluador: {
         Row: {
           dimension: Database["public"]["Enums"]["dimension_competencia"] | null

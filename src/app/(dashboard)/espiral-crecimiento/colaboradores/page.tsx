@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Users, Plus, FileSpreadsheet } from 'lucide-react';
 import { crearNormalizadorAreas } from '@/lib/areas';
 import { ListaColaboradores } from '@/components/espiral-crecimiento/lista-colaboradores';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export default async function ColaboradoresPage() {
   const perfil = await getPerfilActual();
@@ -17,7 +18,7 @@ export default async function ColaboradoresPage() {
 
   let query = supabase
     .from('colaboradores')
-    .select('id, nombre_completo, numero_documento, estado, fecha_ingreso, foto_url, lider_id, cargo:cargos(nombre, proceso_area, tiene_personal_a_cargo)')
+    .select('id, nombre_completo, estado, fecha_ingreso, foto_url, lider_id, cargo:cargos(nombre, proceso_area, tiene_personal_a_cargo)')
     .eq('empresa_id', perfil.empresa_id)
     .eq('es_externo', false)
     .order('nombre_completo');
@@ -28,7 +29,10 @@ export default async function ColaboradoresPage() {
     query = query.or(`lider_id.eq.${perfil.colaborador_id},id.eq.${perfil.colaborador_id}`);
   }
 
-  const { data: colaboradores } = await query;
+  const { data: filas } = await query;
+  // El documento solo llega a Talento Humano (y a cada quien el suyo).
+  const privados = await datosPrivados(supabase, { empresaId: perfil.empresa_id });
+  const colaboradores = (filas ?? []).map((c) => ({ ...c, numero_documento: privados.get(c.id)?.numero_documento ?? null }));
   const puedeEliminar = perfil.rol === 'admin_th';
   const normalizarArea = crearNormalizadorAreas((colaboradores ?? []).map((c: any) => c.cargo?.proceso_area));
   const idsLideres = new Set((colaboradores ?? []).map((c: any) => c.lider_id).filter(Boolean));
@@ -92,7 +96,7 @@ export default async function ColaboradoresPage() {
         <EmptyState
           icon={Users}
           titulo="Aún no hay colaboradores cargados"
-          descripcion="Carga el organigrama desde Administración o corre el seed inicial de Mármoles y Servicios."
+          descripcion="Crea la primera persona con «Nuevo colaborador» o impórtalas desde Excel."
         />
       ) : (
         <ListaColaboradores

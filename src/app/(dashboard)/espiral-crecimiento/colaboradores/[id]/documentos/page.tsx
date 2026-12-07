@@ -5,6 +5,7 @@ import { obtenerUrlFirmadaDocumentoColaborador } from '@/lib/supabase/storage';
 import { DocumentosColaborador } from '@/components/espiral-crecimiento/documentos-colaborador';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, FolderLock } from 'lucide-react';
+import { datosPrivados } from '@/lib/colaboradores/privados';
 
 export default async function DocumentosColaboradorPage({ params }: { params: { id: string } }) {
   const perfil = await getPerfilActual();
@@ -12,11 +13,21 @@ export default async function DocumentosColaboradorPage({ params }: { params: { 
 
   const supabase = createClient();
 
-  const { data: colaborador } = await supabase
+  const { data: fila } = await supabase
     .from('colaboradores')
-    .select('id, nombre_completo, empresa_id, hoja_vida_url, contrato_url, salario, eps, arl, afp, caja_compensacion')
+    .select('id, nombre_completo, empresa_id, hoja_vida_url')
     .eq('id', params.id)
     .maybeSingle();
+  const privado = (await datosPrivados(supabase, { id: params.id })).get(params.id);
+  const colaborador = fila && {
+    ...fila,
+    contrato_url: privado?.contrato_url ?? null,
+    salario: privado?.salario ?? null,
+    eps: privado?.eps ?? null,
+    arl: privado?.arl ?? null,
+    afp: privado?.afp ?? null,
+    caja_compensacion: privado?.caja_compensacion ?? null,
+  };
 
   if (!colaborador || colaborador.empresa_id !== perfil.empresa_id) notFound();
 

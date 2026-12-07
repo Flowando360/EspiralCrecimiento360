@@ -5,6 +5,7 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { hoyISO } from '@/lib/utils';
+import { fuentePrivada } from '@/lib/colaboradores/privados';
 
 const TIPOS = ['contratista', 'transportador', 'asesor', 'freelance', 'proveedor', 'otro'] as const;
 
@@ -96,7 +97,7 @@ export async function crearExterno(input: z.infer<typeof ExternoSchema>) {
 
   if (d.numeroDocumento) {
     const { data: repetido } = await supabase
-      .from('colaboradores')
+      .from(await fuentePrivada(supabase))
       .select('id')
       .eq('empresa_id', perfil.empresa_id)
       .eq('numero_documento', d.numeroDocumento)
@@ -166,7 +167,7 @@ export async function crearExternosMasivo(input: z.infer<typeof MasivoSchema>) {
   if (!cargoId) return { ok: false as const, error: 'No se pudo preparar el cargo del servicio' };
 
   const { data: existentes } = await supabase
-    .from('colaboradores')
+    .from(await fuentePrivada(supabase))
     .select('numero_documento')
     .eq('empresa_id', perfil.empresa_id)
     .not('numero_documento', 'is', null);
