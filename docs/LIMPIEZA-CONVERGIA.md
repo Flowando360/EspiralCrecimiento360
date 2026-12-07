@@ -22,7 +22,9 @@ Recomendación: hacerlo cuando Leany termine su revisión, porque su guía usa e
 
 ## Revisar a ojo
 - Corregido el 2026-12-06: archivos de ejemplo del curso y del documento PM-1-PO-002, y título de la nota de Andrés.
-- El Ser de Andrés Cifuentes usa adjetivos en femenino («Libre y apasionada»): se ve en su Brief y en su ficha.
+- Corregido el 2026-12-06: textos en femenino del Ser de Andrés Cifuentes.
+- Huellas de las pruebas del 2026-12-06: externo «Mauricio Álvarez Rendón» en «Histórico de eliminados»; borrador sin enviar (una nota) en la valoración de Andrés como par de Salomé; género «Masculino» en la ficha de Andrés.
+- Lo que Leany cree o borre puede cambiar esta lista: revisarla contra la base antes de ejecutar.
 - El historial de cambios (auditoría) conserva el rastro de lo anterior; es normal y no se toca.
 
 ## Mármoles

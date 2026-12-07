@@ -1,12 +1,12 @@
 # Contexto del aplicativo (para Claude)
 
-Sin claves ni datos personales: este repositorio es público. Última revisión: 2026-11-01.
+Sin claves ni datos personales: este repositorio es público. Última revisión: 2026-12-06. El estado y los pendientes están al inicio de `docs/PRUEBAS-PENDIENTES.md`.
 
 ## Piezas y dónde viven
 | Pieza | Dónde | Notas |
 |---|---|---|
 | Aplicativo Espiral (Next.js 14, React, Tailwind, Supabase) | GitHub `Flowando360/EspiralCrecimiento360` · Vercel `espiral-crecimiento-360` (equipo `flow-ando360`) · `https://espiral-crecimiento-360.vercel.app` | Despliega desde `main`. |
-| Base de datos y accesos de Espiral | Supabase, proyecto `dsunoydgabtfdypmnana` | Plan gratuito: sin respaldos, se pausa tras 7 días sin uso. 106 migraciones en `supabase/migrations/`. |
+| Base de datos y accesos de Espiral | Supabase, proyecto `dsunoydgabtfdypmnana` | Plan gratuito: sin respaldos, se pausa tras 7 días sin uso. Migraciones en `supabase/migrations/` (aplicadas hasta la 0148). |
 | Guía del Flow (aplicativo aparte, el Ser) | GitHub `Flowando360/GuiaDelFlow` · Vercel `guia-del-flow` · `https://guia-del-flow.vercel.app` | **Una sola aplicación para todas las empresas.** Escribe directo en la base de Espiral. |
 | Círculo de Crecimiento (versión inicial) | GitHub `Flowando360/CirculoCrecimiento` · Vercel `circulo-crecimiento` (**pausado desde 2026-11-04**, responde 503) · Supabase `zmpggzrmsuudxyjtobzy` | **Va a borrarse** cuando Diana lo confirme. Ya se migró de allí todo lo de Mármoles y la Guía del Flow. |
 | Correos | Resend (remitente `notificaciones@flowando.com`) | La app envía por Resend; Supabase Auth también usa Resend por SMTP. |

@@ -2,6 +2,47 @@
 
 Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefijo **PRU**; Mármoles recibirá datos reales después de comprobar que todo está OK.
 
+## ▶ DÓNDE QUEDAMOS (2026-12-06) — LEER PRIMERO
+Esta sección manda: las secciones de abajo son el historial y varios «pendientes» que mencionan ya están resueltos.
+
+### Estado
+- Todo publicado en `main`. Migraciones aplicadas hasta la **0148**. La Guía del Flow (esquema del Ser) también está publicada en su `main`.
+- **Leany está revisando CONVERGIA** (rol Talento Humano) para dar concepto de funcionalidad y de qué tan amigable e intuitivo es. Se le entregó una guía de recorrido (documento de Claude, fuera del repositorio). Puede crear, editar y borrar lo que quiera.
+- El ciclo «PRU 2026 - Semestre 2» cierra respuestas el **23-dic-2026**. La autoevaluación de Lucía y la valoración de Daniela a Lucía se dejaron sin tocar para ella.
+
+### Hecho el 2026-12-06
+- Recorrido de todo el aplicativo con cada rol y en celular, con arreglos; manual y guía actualizados.
+- Velocidad: resultado de evaluación de 21 s a 2 s (0145, 0146); base en hora de Colombia (0144).
+- Saber: los requisitos sin revisar ya no cuentan como cero (0146).
+- Gino recibe la fecha de hoy y las fechas del ciclo abierto, sin datos personales.
+- Campo opcional **Género** (0147), visible solo para Talento Humano y la propia persona. Se usa «Género», nunca «Sexo».
+- **Datos delicados de la ficha** (0148): salario, documento, afiliaciones y contrato solo para Talento Humano y la propia persona. Verificado por rol. Vale para todas las empresas.
+- Textos del Ser y del Brief sin suponer género; la IA del Brief no inventa «en curso».
+
+### Pendiente: lo siguiente
+1. **Recibir el concepto de Leany** y convertirlo en ajustes.
+2. **Limpieza de CONVERGIA** cuando ella termine (`docs/LIMPIEZA-CONVERGIA.md`); se ofreció un guion único que ejecuta Diana.
+3. **Guía pública `/guia-lider-th`**: faltan pantallas de noviembre en los capítulos 9 y 10 (Movilidad interna, Objetivos concertados, Perfil integral, Equidad, Sedes, Reabrir valoración, Clientes internos, Brecha cultural, Exámenes médicos, organigrama matricial, recorrido de bienvenida). «Leer con IA» tampoco está en el manual en línea. Después, probar preguntas a Gino.
+4. **Sin probar:** importar colaboradores e incapacidades desde Excel (leen el documento: probar antes de la próxima carga real), crear usuarios y roles, crear un ciclo, aplicar un alza salarial (solo se vio la vista previa), respaldo, panel del proveedor, tareas programadas, registro real en la Guía del Flow.
+5. **Esquema del Ser de las Guías migradas:** en Mármoles ninguna persona tiene todavía las descripciones del esquema (CONVERGIA, 1 de 26). Falta el relleno `scripts/rellenar-esquema-ser.ts` (repo GuiaDelFlow); en Mármoles solo con permiso expreso.
+
+### Antes de que entre gente real
+- Desactivar cuentas PRU (la de proveedor ve todas las empresas).
+- Plan de pago o plan de respaldos: Supabase gratuito no tiene copias.
+- Probar el límite de 60 s al generar Guía + Carta. La IA del Brief tiene tope de 45 s y falló una vez (al reintentar funcionó).
+- Apagar del todo Círculo solo cuando Diana lo confirme y tras un último respaldo.
+
+### Decisiones abiertas de Diana
+- Desglose por género en el informe de Equidad y columna de género en el Excel (se sugirió; confirmar con asesoría laboral el registro de la Ley 1496 de 2011).
+- Que «Editar» colaborador deje registro en el Historial.
+- Roles de Luisa (¿conserva Informes y Administración?); revisión de las afirmaciones de clima; el Ser en movilidad interna; clientes internos externos con enlace; «Talento único» como aspecto visible; borrar `_t.ts` de la raíz.
+- Mármoles (anotado el 2026-11-04): dudas del organigrama 2026, registro de los terceros y revisión de equipos por Talento Humano antes de abrir el ciclo.
+
+### Menores y desarrollo no hecho
+- Anotados el 2026-11-14, sin confirmar si siguen: tipo de examen por defecto «Periódico», mensaje de error en inglés con nivel de habilidad vacío, área del cargo como texto libre, «Invitando…» sin aviso, «Estrategia» exigida en cargos operativos.
+- Certificados de selección en la ficha (4.2); limitar procesos y simulacros según rol SG-SST (opcional).
+- Aplazado a propósito: WhatsApp, ADRES/FOSYGA, ASEC, ERP de nómina, matriz legal con IA, gamificación y canje de puntos.
+
 ## Módulos
 | Módulo | Estado |
 |---|---|
