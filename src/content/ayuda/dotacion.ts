@@ -78,6 +78,18 @@ export const moduloDotacion: ModuloAyuda = {
       notas: ['Exclusivo de admin_th. Está en Administración.'],
     },
     {
+      slug: 'dotacion-desde-la-ficha',
+      ruta: '/espiral-crecimiento/colaboradores/*/dotacion',
+      titulo: 'Dotación de una persona (desde su ficha)',
+      resumen: 'Lo que le corresponde a esta persona según su cargo, lo que ya recibió y lo que le falta, sin salir de su ficha.',
+      camposYBotones: [
+        { nombre: 'Corte actual', explicacion: 'El período de entrega obligatorio en el que estamos y su fecha límite.' },
+        { nombre: 'Falta en este corte', explicacion: 'Artículos del kit de su cargo que todavía no se le han entregado.' },
+        { nombre: 'Elegible / No elegible', explicacion: 'Dice si cumple las condiciones legales de salario y antigüedad; si no, muestra el motivo.' },
+      ],
+      notas: ['El catálogo de artículos, los kits por cargo y el reporte general están en Administración → Dotaciones.'],
+    },
+    {
       slug: 'reporte',
       ruta: '/dotacion/reporte',
       titulo: 'Reporte de consumo de dotación',

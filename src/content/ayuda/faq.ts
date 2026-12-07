@@ -461,4 +461,59 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
     respuesta:
       'Sí: el aplicativo funciona igual para cualquier empresa. Los datos (personas, cargos, ciclos, usuarios) son independientes por empresa y nada de una se ve en otra.',
   },
+  {
+    pregunta: 'Soy nueva en el aplicativo: ¿por dónde empiezo?',
+    respuesta:
+      'Mira primero el Inicio: arriba ves los indicadores y, si te toca valorar a alguien, la lista «Encuentros de Crecimiento pendientes». Luego abre el menú y recorre un módulo a la vez. En cada pantalla pulsa a Gino (botón redondo abajo a la derecha): te explica lo que estás viendo. El orden natural de Talento Humano es: cargos, personas (con su líder), usuarios, ciclo de evaluación e informes.',
+  },
+  {
+    pregunta: '¿Cómo hago mi autoevaluación?',
+    respuesta:
+      'Entra a Inicio → «Encuentros de Crecimiento pendientes» y abre tu autoevaluación. Califica cada punto de 1 a 5. «Guardar avance» te deja salir y volver después; «Enviar valoración» la cierra y ya no se puede cambiar. Si no te aparece, Talento Humano aún no ha generado tu Encuentro en un ciclo abierto.',
+  },
+  {
+    pregunta: '¿Cómo evalúo a mi equipo?',
+    respuesta:
+      'Entra con tu usuario de líder a Inicio → «Encuentros de Crecimiento pendientes» y abre la valoración de cada persona. Califica de 1 a 5, usa «Guardar avance» si quieres parar y «Enviar valoración» al terminar. Después, en Espiral 360° → Ciclos de Crecimiento → el ciclo, abre «Ver ficha» de la persona para ver el resultado y preparar el Brief y el Acuerdo.',
+  },
+  {
+    pregunta: '¿Cómo creo un usuario para que alguien pueda entrar?',
+    respuesta:
+      'Administración → Usuarios y roles → «Nuevo usuario». Elige la ficha del colaborador (si ya existe), escribe nombre, usuario y correo, escoge el rol y guarda. Copia la clave inicial y entrégasela: la persona puede cambiarla con el icono de la llave.',
+  },
+  {
+    pregunta: '¿Cómo creo un curso y se lo asigno a alguien?',
+    respuesta:
+      'Espiral 360° → Formación individual → «Nuevo curso» (título, categoría y duración). En el curso puedes poner el contenido (enlace o archivo) y, en «Gestionar», las preguntas del quiz. Luego usa «Asignar» para dárselo a una persona o a todo un cargo.',
+  },
+  {
+    pregunta: '¿Cómo envío un reconocimiento a un compañero?',
+    respuesta:
+      'Espiral 360° → Reconocimientos → «Otorgar reconocimiento»: eliges la persona y la categoría. Pueden otorgarlo Talento Humano y los líderes (el líder, a su equipo). La persona recibe un aviso y suma puntos en el ranking.',
+  },
+  {
+    pregunta: '¿Cómo cargo o publico un documento del sistema de gestión?',
+    respuesta:
+      'Procesos y Cumplimiento → Gestión documental → «Nueva solicitud»: eliges el proceso y el tipo de documento y adjuntas el archivo. Desde Borradores pulsa «Enviar a revisión»; el revisor aprueba y, en validación, «Aprobar y publicar» lo deja vigente con su código. Si requiere confirmación de lectura, se anuncia en el Feed.',
+  },
+  {
+    pregunta: '¿Cómo subo la hoja de vida de una persona?',
+    respuesta:
+      'Abre su ficha (Espiral 360° → Colaboradores → su nombre). El archivo PDF se carga en la tarjeta de Documentos (Talento Humano). Los estudios y la experiencia se registran en la tarjeta de Hoja de vida; si ya está el PDF, «Leer con IA» propone los datos y tú confirmas.',
+  },
+  {
+    pregunta: '¿Cómo retiro a un empleado que se va de la empresa?',
+    respuesta:
+      'No lo elimines. Abre su ficha → Historial → agregar movimiento «Salida», elige el motivo y guarda: queda inactivo y se conserva su historia. Talento Humano puede además diligenciar la entrevista de salida. «Eliminar» es solo para fichas creadas por error.',
+  },
+  {
+    pregunta: '¿Cómo muevo a una persona a otro líder (cambiar su líder)?',
+    respuesta:
+      'Para una sola persona: su ficha → «Editar» → «Líder directo». Para varias: Administración → Organigrama (editar) → «Por líder», marcas quiénes le reportan y guardas. Del líder directo salen los acompañantes de la evaluación.',
+  },
+  {
+    pregunta: '¿Quién puede ver mi salario y mi documento?',
+    respuesta:
+      'Solo Talento Humano de tu empresa y tú. Tu líder, tus compañeros, gerencia y auditoría no los ven. Lo mismo ocurre con tu EPS, ARL, fondo de pensión, caja de compensación y contrato.',
+  },
 ];
