@@ -60,10 +60,11 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
   const colaborador = evaluacion.colaborador as any;
   if (!colaborador || colaborador.empresa_id !== perfil.empresa_id) notFound();
 
+  const esElEvaluado = perfil.colaborador_id === colaborador.id;
   const puedeVer =
     perfil.rol === 'admin_th' ||
     (perfil.rol === 'lider' && colaborador.lider_id === perfil.colaborador_id) ||
-    (perfil.rol === 'colaborador' && perfil.colaborador_id === colaborador.id);
+    esElEvaluado;
   if (!puedeVer) notFound();
 
   const resultado = primero(evaluacion.resultado as any) as any;
@@ -163,14 +164,18 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
   const puedeEditarRetro =
     perfil.rol === 'admin_th' || (perfil.rol === 'lider' && colaborador.lider_id === perfil.colaborador_id);
 
+  // La propia persona no puede leer las notas de quienes la valoran (reglas de la base):
+  // en vez de una columna vacía, se explica que se conversan en el Encuentro.
+  const verNotasLider = !esElEvaluado || perfil.rol === 'admin_th';
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
         <Link
-          href={`/espiral-crecimiento/ciclos/${evaluacion.ciclo_id}`}
+          href={esElEvaluado && perfil.rol !== 'admin_th' ? '/mi-perfil' : `/espiral-crecimiento/ciclos/${evaluacion.ciclo_id}`}
           className="inline-flex items-center gap-1 text-xs text-marmol-400 hover:text-marmol-600 mb-2"
         >
-          <ArrowLeft size={12} /> Volver al ciclo
+          <ArrowLeft size={12} /> {esElEvaluado && perfil.rol !== 'admin_th' ? 'Volver a Mi Perfil' : 'Volver al ciclo'}
         </Link>
 
         <div className="flex items-start justify-between flex-wrap gap-4">
@@ -190,6 +195,14 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
             >
               <Target size={12} /> Objetivos concertados
             </Link>
+          {esElEvaluado && !puedeEditarRetro && (
+            <Link
+              href={`/espiral-crecimiento/evaluaciones/${params.evaluacionId}/acuerdo`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-flow-500 hover:bg-flow-600 text-white text-xs font-medium px-3 py-1.5"
+            >
+              <HandshakeIcon size={13} /> Mi Acuerdo de crecimiento
+            </Link>
+          )}
           {puedeEditarRetro && (
             <div className="flex items-center gap-2">
               <Link
@@ -274,6 +287,13 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
 
       <TarjetaIndiceIntegral datos={integral} />
 
+      {!verNotasLider && itemsPorBloque.length > 0 && (
+        <p className="text-xs text-marmol-500 bg-marmol-50 border border-marmol-100 rounded-lg px-3 py-2">
+          Abajo ves tus respuestas. Las notas de tu líder ya cuentan en el índice final y se conversan en tu Encuentro de Crecimiento;
+          los compromisos quedan en tu Acuerdo.
+        </p>
+      )}
+
       {/* ── Bloques con subtotal y tabla Ítem/Auto/Líder ── */}
       {itemsPorBloque.map(({ bloque, items }) => {
         const subtotalAuto = promedio(items.map((i) => i.auto).filter((n): n is number => typeof n === 'number'));
@@ -286,9 +306,11 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
                 <span>
                   Subtotal Auto: <span className="font-semibold text-marmol-800">{subtotalAuto ?? '—'}</span>
                 </span>
-                <span>
-                  Subtotal Líder: <span className="font-semibold text-marmol-800">{subtotalLider ?? '—'}</span>
-                </span>
+                {verNotasLider && (
+                  <span>
+                    Subtotal Líder: <span className="font-semibold text-marmol-800">{subtotalLider ?? '—'}</span>
+                  </span>
+                )}
               </div>
             </div>
             <table className="w-full text-sm">
@@ -296,7 +318,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
                 <tr className="border-y border-marmol-100 text-left text-xs uppercase tracking-wide text-marmol-400">
                   <th className="px-5 py-2 font-medium">Ítem</th>
                   <th className="px-5 py-2 font-medium w-20 text-center">Auto</th>
-                  <th className="px-5 py-2 font-medium w-20 text-center">Líder</th>
+                  {verNotasLider && <th className="px-5 py-2 font-medium w-20 text-center">Líder</th>}
                 </tr>
               </thead>
               <tbody>
@@ -325,7 +347,7 @@ export default async function ResultadoEvaluacionPage({ params }: { params: { ev
                       )}
                     </td>
                     <td className="px-5 py-3 text-center font-medium text-marmol-700">{item.autoNA ? <span className="text-xs font-normal text-marmol-400" title="No aplica: no cuenta como cero">N/A</span> : (item.auto ?? '—')}</td>
-                    <td className="px-5 py-3 text-center font-medium text-marmol-700">{item.liderNA ? <span className="text-xs font-normal text-marmol-400" title="No aplica: no cuenta como cero">N/A</span> : (item.lider ?? '—')}</td>
+                    {verNotasLider && <td className="px-5 py-3 text-center font-medium text-marmol-700">{item.liderNA ? <span className="text-xs font-normal text-marmol-400" title="No aplica: no cuenta como cero">N/A</span> : (item.lider ?? '—')}</td>}
                   </tr>
                 ))}
               </tbody>

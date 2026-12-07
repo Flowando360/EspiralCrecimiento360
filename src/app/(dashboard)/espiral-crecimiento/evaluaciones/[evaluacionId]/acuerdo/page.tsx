@@ -42,10 +42,10 @@ export default async function AcuerdoCrecimientoPage({ params }: { params: { eva
     <div className="space-y-6 max-w-2xl">
       <div>
         <Link
-          href={`/espiral-crecimiento/ciclos/${evaluacion.ciclo_id}`}
+          href={puedeEditarCompromisos ? `/espiral-crecimiento/ciclos/${evaluacion.ciclo_id}` : `/espiral-crecimiento/evaluaciones/${params.evaluacionId}/resultado`}
           className="inline-flex items-center gap-1 text-xs text-marmol-400 hover:text-marmol-600 mb-2"
         >
-          <ArrowLeft size={12} /> Volver al ciclo
+          <ArrowLeft size={12} /> {puedeEditarCompromisos ? 'Volver al ciclo' : 'Volver a mi resultado'}
         </Link>
         <h1 className="font-display text-2xl font-semibold text-secundario flex items-center gap-2">
           <HandshakeIcon size={22} className="text-flow-600" /> Acuerdo de crecimiento

@@ -102,7 +102,7 @@ export default async function PdiPage({ searchParams }: { searchParams: { colabo
         <EmptyState
           icon={Target}
           titulo="Sin planes de desarrollo registrados"
-          descripcion="Se generan de forma asistida al cerrar cada Ciclo de Crecimiento, cruzando brechas de Hacer/Deber con Saber y Ser."
+          descripcion="Se crean solos cuando un resultado queda en semáforo bajo. El líder o Talento Humano también pueden agregarlos a mano desde el resultado de cada persona."
         />
       ) : (
         <PdiVista planes={planes as any} puedeArrastrar={puedeArrastrar} />
