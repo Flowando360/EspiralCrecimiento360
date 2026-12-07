@@ -165,7 +165,7 @@ export async function proponerFormacionDesdeHojaVida(colaboradorId: string) {
 
   const { data: archivo, error: errDescarga } = await supabase.storage.from('documentos-colaborador').download(ruta);
   if (errDescarga || !archivo) return { ok: false as const, error: 'No se pudo abrir la hoja de vida.' };
-  if (archivo.size > 15 * 1024 * 1024) return { ok: false as const, error: 'La hoja de vida pesa más de 15 MB.' };
+  if (archivo.size > 4 * 1024 * 1024) return { ok: false as const, error: 'La hoja de vida pesa más de 4 MB.' };
   const base64 = Buffer.from(await archivo.arrayBuffer()).toString('base64');
 
   try {

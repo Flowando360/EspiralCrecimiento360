@@ -374,7 +374,7 @@ export async function subirHojaVidaCandidato(formData: FormData) {
   const candidatoId = formData.get('candidatoId') as string;
   const archivo = formData.get('archivo') as File | null;
   if (!archivo || archivo.size === 0) return { ok: false as const, error: 'Selecciona un archivo' };
-  if (archivo.size > 8 * 1024 * 1024) return { ok: false as const, error: 'La hoja de vida no puede pesar más de 8 MB.' };
+  if (archivo.size > 4 * 1024 * 1024) return { ok: false as const, error: 'La hoja de vida no puede pesar más de 4 MB.' };
 
   const supabase = createClient();
   const { data: candidato } = await supabase.from('candidatos').select('empresa_id').eq('id', candidatoId).maybeSingle();

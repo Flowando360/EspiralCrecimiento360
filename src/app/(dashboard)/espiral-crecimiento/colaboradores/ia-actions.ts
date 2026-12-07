@@ -37,8 +37,8 @@ export async function extraerDatosHojaVida(formData: FormData) {
   // Límite generoso para una hoja de vida (la API de Anthropic acepta hasta
   // 32MB por documento) — se acota antes para no gastar la llamada en algo
   // que de todos modos va a fallar.
-  if (archivo.size > 15 * 1024 * 1024) {
-    return { ok: false as const, error: 'El archivo es muy pesado (máx. 15MB). Comprímelo o sube uno más liviano.' };
+  if (archivo.size > 4 * 1024 * 1024) {
+    return { ok: false as const, error: 'El archivo es muy pesado (máx. 4 MB). Comprímelo o sube uno más liviano.' };
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;

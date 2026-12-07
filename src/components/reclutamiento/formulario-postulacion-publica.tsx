@@ -12,9 +12,13 @@ export function FormularioPostulacionPublica({ vacanteId, nombreEmpresa }: { vac
   function enviar(formData: FormData) {
     setError(null);
     startTransition(async () => {
-      const res = await enviarPostulacion(formData);
-      if (res.ok) setEnviado(true);
-      else setError(res.error);
+      try {
+        const res = await enviarPostulacion(formData);
+        if (res.ok) setEnviado(true);
+        else setError(res.error);
+      } catch {
+        setError('No pudimos enviar tu postulación. Revisa tu conexión e inténtalo de nuevo.');
+      }
     });
   }
 
@@ -35,30 +39,31 @@ export function FormularioPostulacionPublica({ vacanteId, nombreEmpresa }: { vac
     <form action={enviar} className="space-y-3">
       <input type="hidden" name="vacanteId" value={vacanteId} />
       <div>
-        <label className={label}>Nombre completo *</label>
-        <input className={campo} name="nombreCompleto" required maxLength={200} />
+        <label className={label} htmlFor="nombreCompleto">Nombre completo *</label>
+        <input id="nombreCompleto" className={campo} name="nombreCompleto" autoComplete="name" required maxLength={200} />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className={label}>Número de documento</label>
-          <input className={campo} name="numeroDocumento" maxLength={50} />
+          <label className={label} htmlFor="numeroDocumento">Número de documento</label>
+          <input id="numeroDocumento" className={campo} name="numeroDocumento" maxLength={50} />
         </div>
         <div>
-          <label className={label}>Teléfono</label>
-          <input className={campo} name="telefono" maxLength={30} />
+          <label className={label} htmlFor="telefono">Teléfono</label>
+          <input id="telefono" className={campo} name="telefono" type="tel" autoComplete="tel" maxLength={30} />
         </div>
       </div>
       <div>
-        <label className={label}>Correo electrónico</label>
-        <input className={campo} type="email" name="correo" maxLength={200} />
+        <label className={label} htmlFor="correo">Correo electrónico</label>
+        <input id="correo" className={campo} type="email" name="correo" maxLength={200} />
+        <p className="text-xs text-marmol-400 mt-1">Déjanos al menos un correo o un teléfono para poder contactarte.</p>
       </div>
       <div>
-        <label className={label}>Perfil de LinkedIn (opcional)</label>
-        <input className={campo} name="linkedinUrl" placeholder="https://linkedin.com/in/…" maxLength={300} />
+        <label className={label} htmlFor="linkedinUrl">Perfil de LinkedIn (opcional)</label>
+        <input id="linkedinUrl" className={campo} name="linkedinUrl" placeholder="https://linkedin.com/in/…" maxLength={300} />
       </div>
       <div>
-        <label className={label}>Hoja de vida (PDF o Word, máx. 8 MB)</label>
-        <input className="w-full text-sm" type="file" name="hojaVida" accept=".pdf,.doc,.docx" />
+        <label className={label} htmlFor="hojaVida">Hoja de vida (PDF o Word, máx. 4 MB)</label>
+        <input id="hojaVida" className="w-full text-sm" type="file" name="hojaVida" accept=".pdf,.doc,.docx" />
       </div>
 
       <div className="rounded-lg border border-marmol-200 bg-marmol-50 p-3 space-y-2.5 text-xs text-marmol-700">

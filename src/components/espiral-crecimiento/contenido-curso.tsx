@@ -109,7 +109,7 @@ export function EditorContenidoCurso({
             </button>
           </p>
         ) : null}
-        <input ref={inputRef} type="file" accept="video/*,application/pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx" onChange={subir} disabled={subiendo} className="mt-1 block text-sm" />
+        <input ref={inputRef} type="file" data-subida-directa accept="video/*,application/pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx" onChange={subir} disabled={subiendo} className="mt-1 block text-sm" />
         {subiendo && <p className="mt-1 text-flow-700">Subiendo… no cierres la página.</p>}
       </div>
       {error && <p className="text-sm text-bajo">{error}</p>}

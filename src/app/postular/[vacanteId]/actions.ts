@@ -36,6 +36,10 @@ export async function enviarPostulacion(formData: FormData) {
     return { ok: false as const, error: parsed.error.issues[0]?.message ?? 'Datos inválidos' };
   }
 
+  if (!parsed.data.correo && !parsed.data.telefono) {
+    return { ok: false as const, error: 'Déjanos un correo o un teléfono para poder contactarte.' };
+  }
+
   // Autorización previa, informada y demostrable (Ley 1581 de 2012): sin ella no se guarda nada.
   const autorizaTratamiento = formData.get('autorizaTratamiento') === 'on';
   const autorizaBanco = formData.get('autorizaBanco') === 'on';
@@ -62,8 +66,8 @@ export async function enviarPostulacion(formData: FormData) {
   let hojaVidaUrl: string | null = null;
   const archivo = formData.get('hojaVida');
   if (archivo instanceof File && archivo.size > 0) {
-    if (archivo.size > 8 * 1024 * 1024) {
-      return { ok: false as const, error: 'La hoja de vida no puede pesar más de 8 MB.' };
+    if (archivo.size > 4 * 1024 * 1024) {
+      return { ok: false as const, error: 'La hoja de vida no puede pesar más de 4 MB.' };
     }
     const extension = archivo.name.split('.').pop() || 'pdf';
     const ruta = `${vacante.empresa_id}/${crypto.randomUUID()}.${extension}`;

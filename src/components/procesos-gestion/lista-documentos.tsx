@@ -616,7 +616,7 @@ function FormularioSolicitud({
 
       {tipoSolicitud !== 'anular' && (
         <div>
-          <input type="file" onChange={subirArchivo} disabled={subiendo} className="text-xs text-marmol-500" />
+          <input type="file" data-subida-directa onChange={subirArchivo} disabled={subiendo} className="text-xs text-marmol-500" />
           {subiendo && <p className="text-xs text-marmol-400 mt-1">Subiendo…</p>}
           {archivoNombre && (
             <p className="text-xs text-marmol-600 mt-1 inline-flex items-center gap-1">

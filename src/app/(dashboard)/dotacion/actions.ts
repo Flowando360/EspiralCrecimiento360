@@ -135,7 +135,7 @@ export async function subirActaFirmada(formData: FormData) {
   const archivo = formData.get('archivo') as File | null;
   if (formData.get('buenasCondiciones') !== 'true') return { ok: false as const, error: 'Confirma que el elemento se recibió en buenas condiciones' };
   if (!archivo || archivo.size === 0) return { ok: false as const, error: 'Selecciona un archivo' };
-  if (archivo.size > 8 * 1024 * 1024) return { ok: false as const, error: 'El archivo no puede pesar más de 8 MB.' };
+  if (archivo.size > 4 * 1024 * 1024) return { ok: false as const, error: 'El archivo no puede pesar más de 4 MB.' };
 
   const supabase = createClient();
   const { data: entrega } = await supabase.from('dotacion_entregas').select('empresa_id, colaborador_id').eq('id', entregaId).maybeSingle();

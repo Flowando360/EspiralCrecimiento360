@@ -98,7 +98,7 @@ export const moduloReclutamiento: ModuloAyuda = {
       camposYBotones: [
         { nombre: 'Nombre completo (obligatorio)', explicacion: 'Único dato personal requerido.' },
         { nombre: 'Documento, teléfono, correo, LinkedIn', explicacion: 'Opcionales. El documento y el correo sirven para reconocer a la persona si se postula otra vez.' },
-        { nombre: 'Hoja de vida', explicacion: 'Adjunta el archivo (PDF o Word, máximo 8 MB). Opcional, pero recomendable.' },
+        { nombre: 'Hoja de vida', explicacion: 'Adjunta el archivo (PDF o Word, máximo 4 MB). Opcional, pero recomendable.' },
         { nombre: 'Autorización de tratamiento de datos (obligatoria)', explicacion: 'La persona debe aceptarla para poder enviar. Queda registrada como evidencia (Ley 1581 de 2012), junto con la versión de la política.' },
         { nombre: 'Autorización del banco de talento (opcional)', explicacion: 'Si la acepta, sus datos se conservan 12 meses para futuras vacantes; si no, 6 meses.' },
         { nombre: 'Enlace para ejercer sus derechos', explicacion: 'Lleva al formulario donde puede pedir conocer, corregir, revocar o suprimir sus datos.' },

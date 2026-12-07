@@ -220,7 +220,7 @@ export function ChecklistKanban({
             />
           </div>
           <div>
-            <input type="file" onChange={subirEvidencia} disabled={subiendo} className="text-xs text-marmol-500" />
+            <input type="file" data-subida-directa onChange={subirEvidencia} disabled={subiendo} className="text-xs text-marmol-500" />
             {subiendo && <p className="text-xs text-marmol-400 mt-1">Subiendo…</p>}
             {evidenciaNombre && <p className="text-xs text-marmol-600 mt-1">Adjunto: {evidenciaNombre}</p>}
           </div>

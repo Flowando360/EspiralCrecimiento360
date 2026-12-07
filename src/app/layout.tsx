@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { PwaRegister } from '@/components/pwa-register';
+import { GuardiaArchivos } from '@/components/guardia-archivos';
 
 export const metadata: Metadata = {
   title: 'Espiral de Crecimiento 360° | Flow, Nexus y Visión',
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <PwaRegister />
+        <GuardiaArchivos />
       </body>
     </html>
   );

@@ -238,7 +238,7 @@ export function FormularioPublicarFeed({ esAdminTh, empresaId }: { esAdminTh: bo
           <div>
             <input
               ref={fileInputRef}
-              type="file"
+              type="file" data-subida-directa
               accept={tipoAdjunto === 'documento' ? '.pdf,.doc,.docx,image/*' : 'video/*,image/*'}
               onChange={subirArchivo}
               disabled={subiendo}
