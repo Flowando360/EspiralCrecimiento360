@@ -4,9 +4,9 @@ Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefij
 
 ## ▶ Actualización (2026-12-14): aislamiento entre empresas — LEER PRIMERO
 - La Gerente de Mármoles veía 2 valoraciones de CONVERGIA (y CONVERGIA 2 de ella): la vista del organigrama cruzaba a los líderes sin jefe de todas las empresas. Ninguna tenía respuestas. El resto del ciclo de Mármoles está correcto.
-- Arreglo en `supabase/migrations/0149_aislamiento_vistas_por_empresa.sql` (filtra las vistas por empresa, cierra lectura sin sesión, quita las 4 valoraciones cruzadas y pone un candado). **Pendiente de aplicar. No subir esta rama al repositorio antes de aplicarla** (es público).
-- Después de aplicar: verificar, fusionar a `main` (también lleva un arreglo al generar ciclos: la lectura del organigrama se cortaba en 1000 filas).
 - Por revisar: dentro de una misma empresa, las vistas de indicadores y 360 siguen legibles por cualquier rol vía API.
+- **Hecho (2026-12-14):** 0149 y 0150 aplicadas y publicadas. 0150 cierra lo hallado al revisar el resto: el rol Talento Humano de una empresa podía leer documentos y avisos de otra, y había funciones y una ruta sin control. Auditoría de lectura por rol: sin cruces.
+- **Por decidir:** evaluar a externos (no existe todavía); ver la propuesta entregada a Diana.
 
 ## Actualización (2026-12-07): esquema del Ser de Mármoles
 - **⚠️ URGENTE: la API de Anthropic respondió «saldo insuficiente»** (con la clave local de la Guía). Si es la misma cuenta de Vercel, están sin IA Gino, el Brief, la lectura de hoja de vida, las síntesis y la redacción del esquema para registros nuevos de la Guía. Diana debe recargar en la consola de Anthropic.

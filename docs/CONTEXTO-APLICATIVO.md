@@ -55,6 +55,7 @@ Existen cuentas `pru.*` en CONVERGIA (admin, líder, colaborador, gerencia, audi
 - Migración Círculo → Espiral: `scripts/migracion-circulo/` (ver su `LEEME.md`). Es idempotente; para una copia final se repite `datos` y `archivos` sin `borrar`, y se borran las alertas duplicadas que generan los disparadores.
 
 ## Lecciones técnicas (errores ya encontrados)
+- **Aislamiento entre empresas (0149 y 0150):** toda vista nueva filtra por `fn_mi_empresa_id()` (o usa `security_invoker`) y no da permiso a `anon`; toda regla que mire solo el rol debe mirar también la empresa; en Storage la primera carpeta es la empresa (un bucket nuevo queda cubierto solo); una función `security definer` que escribe no se deja ejecutable por usuarios; un archivo `'use server'` no exporta funciones sin verificar quién llama. **Después de cada migración: `node scripts/auditar-aislamiento.js`** (todo en `[]`).
 - «Persona vigente» = estado `activo` **o** `periodo_prueba` (`src/lib/colaboradores/estados.ts` y vistas `v_organigrama_*`, migración 0110). Filtrar solo `activo` deja fuera a los recién ingresados.
 - `respuestas_evaluacion` necesita restricción única completa (migración 0107): con índice parcial no se guardaban las notas.
 - `resultados_evaluacion` es relación uno a uno: PostgREST la devuelve como **objeto**; usa `primero()` de `src/lib/utils.ts`.

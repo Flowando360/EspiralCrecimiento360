@@ -5,7 +5,7 @@ import { FormularioAccionPdi, type SugerenciaPdi } from '@/components/espiral-cr
 import { SemaforoBadge } from '@/components/espiral-crecimiento/semaforo-badge';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Compass, FileText, HandshakeIcon, Paperclip, Target } from 'lucide-react';
-import { firmarEvidencias } from '@/app/(dashboard)/espiral-crecimiento/evaluar/evidencias-actions';
+import { firmarEvidencias } from '@/lib/evidencias/firmar';
 import { formatearFecha, cn, primero } from '@/lib/utils';
 import { TarjetaIndiceIntegral } from '@/components/espiral-crecimiento/tarjeta-indice-integral';
 import { cargarDesempenoIntegral } from '@/lib/desempeno/cargar-integral';

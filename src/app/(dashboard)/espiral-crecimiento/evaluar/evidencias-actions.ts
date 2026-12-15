@@ -3,6 +3,7 @@
 import { createClient, createAdminClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { z } from 'zod';
+import { firmarEvidencias } from '@/lib/evidencias/firmar';
 
 const BUCKET = 'evidencias-valoracion';
 const MAX_BYTES = 4 * 1024 * 1024; // límite de las funciones de Vercel (4,5 MB)
@@ -15,26 +16,6 @@ const TIPOS_OK = [
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 ];
-
-export interface EvidenciaVista {
-  nombre: string;
-  ruta: string;
-  tipo: string;
-  tamano: number;
-  url: string | null;
-}
-
-/** Enlaces temporales de lectura. Se firman con el servicio porque ya se verificó en el servidor quién puede verlos. */
-export async function firmarEvidencias(adjuntos: { nombre: string; ruta: string; tipo: string; tamano: number }[]): Promise<EvidenciaVista[]> {
-  if (adjuntos.length === 0) return [];
-  const admin = createAdminClient();
-  return Promise.all(
-    adjuntos.map(async (a) => {
-      const { data } = await admin.storage.from(BUCKET).createSignedUrl(a.ruta, 3600);
-      return { ...a, url: data?.signedUrl ?? null };
-    })
-  );
-}
 
 /** Verifica que la persona sea quien valora, que la valoración siga en borrador y que el ítem sea de esa evaluación. */
 async function validarEvaluador(tareaId: string, itemId: string) {

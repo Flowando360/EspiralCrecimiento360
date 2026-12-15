@@ -2,7 +2,8 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { Paperclip, Trash2 } from 'lucide-react';
-import { subirEvidenciaItem, eliminarEvidenciaItem, type EvidenciaVista } from '@/app/(dashboard)/espiral-crecimiento/evaluar/evidencias-actions';
+import { subirEvidenciaItem, eliminarEvidenciaItem } from '@/app/(dashboard)/espiral-crecimiento/evaluar/evidencias-actions';
+import type { EvidenciaVista } from '@/lib/evidencias/firmar';
 
 /** Evidencias que sustentan la nota de un ítem. Se pueden subir o quitar mientras la valoración siga en borrador. */
 export function EvidenciasItem({

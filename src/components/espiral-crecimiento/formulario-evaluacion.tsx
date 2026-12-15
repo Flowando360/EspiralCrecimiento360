@@ -5,7 +5,7 @@ import { guardarBorrador, enviarValoracion } from '@/app/(dashboard)/espiral-cre
 import { cn } from '@/lib/utils';
 import { Check, ChevronDown, ChevronRight, ListChecks, Lock, Save, Send, X } from 'lucide-react';
 import { EvidenciasItem } from '@/components/espiral-crecimiento/evidencias-item';
-import type { EvidenciaVista } from '@/app/(dashboard)/espiral-crecimiento/evaluar/evidencias-actions';
+import type { EvidenciaVista } from '@/lib/evidencias/firmar';
 
 const DESCRIPTORES_ESCALA = [
   { nota: 1, nombre: 'No cumple' },

@@ -2,7 +2,7 @@ import { bloquesParaTipo } from '@/lib/desempeno/fuentes';
 import { createClient } from '@/lib/supabase/server';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { FormularioEvaluacion, type ItemEvaluacion } from '@/components/espiral-crecimiento/formulario-evaluacion';
-import { firmarEvidencias, type EvidenciaVista } from '../evidencias-actions';
+import { firmarEvidencias, type EvidenciaVista } from '@/lib/evidencias/firmar';
 import { notFound } from 'next/navigation';
 
 export default async function EvaluarPage({ params }: { params: { evaluacionId: string } }) {
