@@ -2,7 +2,13 @@
 
 Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefijo **PRU**; Mármoles recibirá datos reales después de comprobar que todo está OK.
 
-## ▶ Actualización (2026-12-07): esquema del Ser de Mármoles — LEER PRIMERO
+## ▶ Actualización (2026-12-14): aislamiento entre empresas — LEER PRIMERO
+- La Gerente de Mármoles veía 2 valoraciones de CONVERGIA (y CONVERGIA 2 de ella): la vista del organigrama cruzaba a los líderes sin jefe de todas las empresas. Ninguna tenía respuestas. El resto del ciclo de Mármoles está correcto.
+- Arreglo en `supabase/migrations/0149_aislamiento_vistas_por_empresa.sql` (filtra las vistas por empresa, cierra lectura sin sesión, quita las 4 valoraciones cruzadas y pone un candado). **Pendiente de aplicar. No subir esta rama al repositorio antes de aplicarla** (es público).
+- Después de aplicar: verificar, fusionar a `main` (también lleva un arreglo al generar ciclos: la lectura del organigrama se cortaba en 1000 filas).
+- Por revisar: dentro de una misma empresa, las vistas de indicadores y 360 siguen legibles por cualquier rol vía API.
+
+## Actualización (2026-12-07): esquema del Ser de Mármoles
 - **⚠️ URGENTE: la API de Anthropic respondió «saldo insuficiente»** (con la clave local de la Guía). Si es la misma cuenta de Vercel, están sin IA Gino, el Brief, la lectura de hoja de vida, las síntesis y la redacción del esquema para registros nuevos de la Guía. Diana debe recargar en la consola de Anthropic.
 - **Hecho:** relleno del esquema del Ser de las 14 Guías de Mármoles que tenían cuestionario (autorizado por Diana). Quedan 13 sin cuestionario enlazado. Respaldo de lo anterior fuera del repositorio, en `C:\Mis_Apps\_privado\respaldo_espiral_ser\`.
 - **Falta:** las 14 síntesis (líder y persona) quedaron vacías hasta que haya saldo; las genera la tarea diaria de Espiral o el botón «Generar informes con IA» de cada ficha.

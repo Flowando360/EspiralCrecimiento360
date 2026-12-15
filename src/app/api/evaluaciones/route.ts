@@ -59,7 +59,15 @@ export async function POST(req: NextRequest) {
   }
 
   const { data: colaboradores } = await query;
-  const { data: evaluadores } = await supabase.from('v_organigrama_evaluadores').select('*');
+  // Solo las filas de las personas del alcance y de a tandas: la API corta en 1000 filas. Si una
+  // lectura falla se detiene todo, porque sin evaluadores se retirarían tareas que sí corresponden.
+  const ids = (colaboradores ?? []).map((c) => c.id);
+  const evaluadores: any[] = [];
+  for (let i = 0; i < ids.length; i += 10) {
+    const { data, error } = await supabase.from('v_organigrama_evaluadores').select('*').in('colaborador_id', ids.slice(i, i + 10));
+    if (error) return NextResponse.json({ error: 'No pudimos leer el organigrama. Inténtalo de nuevo.' }, { status: 500 });
+    evaluadores.push(...(data ?? []));
+  }
 
   let evaluacionesCreadas = 0;
   let tareasCreadas = 0;
@@ -127,7 +135,7 @@ export async function POST(req: NextRequest) {
     if (errEval || !evaluacion) continue;
     evaluacionesCreadas++;
 
-    const asignaciones = (evaluadores ?? []).filter((e: any) => e.colaborador_id === colaborador.id);
+    const asignaciones = evaluadores.filter((e: any) => e.colaborador_id === colaborador.id);
     if (asignaciones.length > 0) {
       const { error: errTareas } = await supabase.from('evaluacion_tareas').upsert(
         asignaciones.map((a: any) => ({
