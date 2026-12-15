@@ -29,7 +29,7 @@ export default async function EquidadPage({ searchParams }: { searchParams: { ci
     .from('evaluacion_tareas')
     .select(
       `tipo_evaluador, evaluador_colaborador_id,
-       evaluacion:evaluaciones!inner(ciclo_id, colaborador:colaborador_evaluado_id(id, lider_id, nombre_completo, cargo:cargos(proceso_area))),
+       evaluacion:evaluaciones!inner(ciclo_id, colaborador:colaborador_evaluado_id(id, lider_id, es_externo, nombre_completo, cargo:cargos(proceso_area))),
        respuestas:respuestas_evaluacion(nota, no_aplica)`
     )
     .in('tipo_evaluador', ['lider', 'autoevaluacion'])
@@ -42,7 +42,7 @@ export default async function EquidadPage({ searchParams }: { searchParams: { ci
   for (const t of (tareasRaw ?? []) as any[]) {
     const ev = primero(t.evaluacion as any) as any;
     const col = primero(ev?.colaborador as any) as any;
-    if (!col) continue;
+    if (!col || col.es_externo) continue;
     const notas = ((t.respuestas ?? []) as any[]).filter((r) => !r.no_aplica && r.nota != null).map((r) => r.nota as number);
     if (notas.length === 0) continue;
     colabs.set(col.id, col);

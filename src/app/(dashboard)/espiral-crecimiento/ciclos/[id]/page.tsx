@@ -71,11 +71,15 @@ export default async function CicloDetallePage({ params }: { params: { id: strin
   // Selectores del panel de generación: equipos = colaboradores que tienen gente reportándoles
   const { data: todosColaboradores } = await supabase
     .from('colaboradores')
-    .select('id, nombre_completo, lider_id')
+    .select('id, nombre_completo, lider_id, es_externo, participa_encuentro, evaluador_encuentro_id')
     .eq('empresa_id', perfil?.empresa_id ?? '')
     .in('estado', ESTADOS_VIGENTES);
 
-  const idsConEquipo = new Set((todosColaboradores ?? []).filter((c) => c.lider_id).map((c) => c.lider_id));
+  // Quienes pueden entrar al ciclo. Para un externo, su «líder» es quien lo evalúa.
+  const evaluables = (todosColaboradores ?? [])
+    .filter((c) => !c.es_externo || c.participa_encuentro)
+    .map((c) => ({ ...c, lider_id: c.es_externo ? c.evaluador_encuentro_id ?? c.lider_id : c.lider_id }));
+  const idsConEquipo = new Set(evaluables.filter((c) => c.lider_id).map((c) => c.lider_id));
   const lideres = (todosColaboradores ?? [])
     .filter((c) => idsConEquipo.has(c.id))
     .map((c) => ({ id: c.id, nombre: c.nombre_completo }));
@@ -118,7 +122,7 @@ export default async function CicloDetallePage({ params }: { params: { id: strin
           cicloId={ciclo.id}
           lideres={lideres}
           yaGenerados={(evaluaciones ?? []).map((e: any) => primero(e.colaborador)?.id).filter(Boolean) as string[]}
-          colaboradores={(todosColaboradores ?? []).map((c) => ({ id: c.id, nombre: c.nombre_completo, liderId: c.lider_id }))}
+          colaboradores={evaluables.map((c) => ({ id: c.id, nombre: c.nombre_completo, liderId: c.lider_id }))}
         />
       )}
 

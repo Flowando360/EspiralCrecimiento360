@@ -3,6 +3,8 @@ import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { obtenerUmbralAnonimato } from '@/lib/informes/anonimato';
 import { coincideEquipo, hayFiltrosEquipo, type FiltrosEquipo } from '@/lib/informes/filtros-equipo';
 
+const primeroDe = (v: any) => (Array.isArray(v) ? v[0] : v);
+
 export interface FilaHistorico {
   cicloId: string;
   cicloNombre: string;
@@ -44,6 +46,10 @@ export async function obtenerInformeHistorico(filtros: FiltrosEquipo = {}) {
     colaboradorIds = colaboradorIds ? coinciden.filter((id) => colaboradorIds!.includes(id)) : coinciden;
   }
 
+  // Los externos que se evalúan no cuentan en los promedios de personal.
+  const { data: externos } = await supabase.from('colaboradores').select('id').eq('empresa_id', perfil.empresa_id).eq('es_externo', true);
+  const idsExternos = new Set((externos ?? []).map((e) => e.id as string));
+
   const { data: ciclos } = await supabase
     .from('ciclos_evaluacion')
     .select('id, nombre, fecha_apertura')
@@ -58,7 +64,8 @@ export async function obtenerInformeHistorico(filtros: FiltrosEquipo = {}) {
       .eq('evaluacion.ciclo_id', ciclo.id);
     if (colaboradorIds) query = query.in('evaluacion.colaborador_evaluado_id', colaboradorIds);
 
-    const { data: resultados } = await query;
+    const { data: todosLosResultados } = await query;
+    const resultados = (todosLosResultados ?? []).filter((r: any) => !idsExternos.has(primeroDe(r.evaluacion)?.colaborador_evaluado_id));
     const hacer = (resultados ?? []).map((r: any) => r.indice_hacer).filter((v): v is number => v != null);
     const deber = (resultados ?? []).map((r: any) => r.indice_deber).filter((v): v is number => v != null);
     const promedio = (valores: number[]) =>

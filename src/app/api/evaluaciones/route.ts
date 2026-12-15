@@ -8,7 +8,7 @@ import { ESTADOS_VIGENTES } from '@/lib/colaboradores/estados';
 /**
  * Abre un ciclo de evaluación y genera las evaluaciones de las personas
  * dentro del alcance pedido:
- *   - scope: 'todos'         -> todos los colaboradores activos de la empresa
+ *   - scope: 'todos'         -> todos los colaboradores activos de la empresa (y los externos que participan)
  *   - scope: 'equipo'        -> todos los colaboradores cuyo lider_id = liderId
  *   - scope: 'colaborador'   -> un único colaboradorId
  *
@@ -43,14 +43,14 @@ export async function POST(req: NextRequest) {
   // ── 1. Resolver el conjunto de colaboradores dentro del alcance pedido ──
   let query = supabase
     .from('colaboradores')
-    .select('id, cargo_id, cargo:cargos(tiene_personal_a_cargo, nivel_cargo)')
+    .select('id, cargo_id, lider_id, es_externo, evaluador_encuentro_id, cargo:cargos(tiene_personal_a_cargo, nivel_cargo)')
     .eq('empresa_id', perfil.empresa_id)
     .in('estado', ESTADOS_VIGENTES)
-    .eq('es_externo', false);
+    // Los externos entran solo si Talento Humano activó su participación en la ficha.
+    .or('es_externo.eq.false,participa_encuentro.eq.true');
 
   if (scope === 'equipo') {
     if (!liderId) return NextResponse.json({ error: 'liderId requerido para scope=equipo' }, { status: 400 });
-    query = query.eq('lider_id', liderId);
   } else if (scope === 'colaborador') {
     if (!colaboradorId) return NextResponse.json({ error: 'colaboradorId requerido para scope=colaborador' }, { status: 400 });
     query = query.eq('id', colaboradorId);
@@ -58,7 +58,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "scope debe ser 'todos', 'equipo' o 'colaborador'" }, { status: 400 });
   }
 
-  const { data: colaboradores } = await query;
+  const { data: enAlcance } = await query;
+  // El «equipo» de un externo es el de quien lo evalúa.
+  const colaboradores =
+    scope === 'equipo'
+      ? (enAlcance ?? []).filter((c) => (c.es_externo ? c.evaluador_encuentro_id ?? c.lider_id : c.lider_id) === liderId)
+      : enAlcance;
   // Solo las filas de las personas del alcance y de a tandas: la API corta en 1000 filas. Si una
   // lectura falla se detiene todo, porque sin evaluadores se retirarían tareas que sí corresponden.
   const ids = (colaboradores ?? []).map((c) => c.id);

@@ -126,6 +126,7 @@ export const moduloEspiralCrecimiento: ModuloAyuda = {
       camposYBotones: [
         { nombre: 'Datos del vínculo', explicacion: 'Responsable interno, documento, correo, teléfono, inicio del vínculo, fin del contrato o servicio (avisa si vence en 30 días o ya venció) y notas.' },
         { nombre: 'Documentos (contrato, RUT, ARL…) y Guía del Flow', explicacion: 'Accesos de admin_th a sus documentos y a su Guía del Flow.' },
+        { nombre: 'Encuentro de Crecimiento', explicacion: 'Solo Talento Humano. Activa «Participa en el Encuentro de Crecimiento», elige quién le evalúa (por defecto, su responsable) y guarda. Después genera su evaluación en el ciclo abierto, con «Un colaborador». Hace autoevaluación, ve su resultado, no tiene pares y no suma en los indicadores de personal.' },
         { nombre: 'Seguimiento del servicio', explicacion: 'Registro de seguimientos con fecha y una calificación opcional.' },
         { nombre: 'Editar / Pasar a colaborador vinculado', explicacion: 'Solo admin_th. Si la persona pasa a ser empleada, queda en período de prueba y con su historial.' },
       ],

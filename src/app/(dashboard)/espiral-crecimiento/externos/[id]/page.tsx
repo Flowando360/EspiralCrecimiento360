@@ -4,6 +4,8 @@ import { ArrowLeft, FolderLock, Pencil, Sparkles } from 'lucide-react';
 import { getPerfilActual } from '@/lib/supabase/get-perfil-actual';
 import { createClient } from '@/lib/supabase/server';
 import { SeguimientoExterno } from '@/components/espiral-crecimiento/seguimiento-externo';
+import { EncuentroExterno } from '@/components/espiral-crecimiento/encuentro-externo';
+import { ESTADOS_VIGENTES } from '@/lib/colaboradores/estados';
 import { AccionesExterno } from '@/components/espiral-crecimiento/acciones-externo';
 import { ETIQUETA_TIPO_EXTERNO, diasParaFecha } from '@/lib/colaboradores/externos';
 import { formatearFecha, primero } from '@/lib/utils';
@@ -18,7 +20,7 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
   const supabase = createClient();
   const { data: e } = await supabase
     .from('colaboradores')
-    .select('id, empresa_id, nombre_completo, email, telefono, estado, es_externo, lider_id, fecha_ingreso, tipo_externo, entidad_externa, servicio, fecha_fin_vinculo, notas_externo, lider:lider_id(nombre_completo)')
+    .select('id, empresa_id, nombre_completo, email, telefono, estado, es_externo, lider_id, fecha_ingreso, tipo_externo, entidad_externa, servicio, fecha_fin_vinculo, notas_externo, participa_encuentro, evaluador_encuentro_id, lider:lider_id(nombre_completo)')
     .eq('id', params.id)
     .maybeSingle();
   if (!e || e.empresa_id !== perfil.empresa_id) notFound();
@@ -38,6 +40,16 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
     .select('id, fecha, calificacion, comentario')
     .eq('colaborador_id', params.id)
     .order('fecha', { ascending: false });
+
+  const { data: internos } = esAdmin
+    ? await supabase
+        .from('colaboradores')
+        .select('id, nombre_completo')
+        .eq('empresa_id', perfil.empresa_id)
+        .eq('es_externo', false)
+        .in('estado', ESTADOS_VIGENTES)
+        .order('nombre_completo')
+    : { data: [] };
 
   const dias = diasParaFecha(e.fecha_fin_vinculo);
   const responsable = (primero(e.lider as any) as { nombre_completo?: string } | null)?.nombre_completo;
@@ -101,6 +113,16 @@ export default async function ExternoDetallePage({ params }: { params: { id: str
             <Sparkles size={14} className="text-ser" /> Guía del Flow
           </Link>
         </div>
+      )}
+
+      {esAdmin && (
+        <EncuentroExterno
+          colaboradorId={params.id}
+          participa={e.participa_encuentro}
+          evaluadorId={e.evaluador_encuentro_id}
+          responsableId={e.lider_id}
+          personas={(internos ?? []).map((p) => ({ id: p.id, nombre: p.nombre_completo }))}
+        />
       )}
 
       <SeguimientoExterno

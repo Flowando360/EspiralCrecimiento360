@@ -306,6 +306,36 @@ export async function convertirExternoEnColaborador(colaboradorId: string) {
   return { ok: true as const };
 }
 
+const EncuentroSchema = z.object({
+  colaboradorId: z.string().uuid(),
+  participa: z.boolean(),
+  evaluadorId: z.string().uuid().nullable(),
+});
+
+/** Activa (o quita) la participación de un externo en el Encuentro de Crecimiento y elige quién lo evalúa. */
+export async function configurarEncuentroExterno(input: z.infer<typeof EncuentroSchema>) {
+  const perfil = await adminTh();
+  if (!perfil) return { ok: false as const, error: 'No autorizado' };
+  const parsed = EncuentroSchema.safeParse(input);
+  if (!parsed.success) return { ok: false as const, error: 'Datos inválidos' };
+  const d = parsed.data;
+
+  const supabase = createClient();
+  const { data: c } = await supabase.from('colaboradores').select('id, empresa_id, es_externo, lider_id').eq('id', d.colaboradorId).maybeSingle();
+  if (!c || c.empresa_id !== perfil.empresa_id || !c.es_externo) return { ok: false as const, error: 'Externo no encontrado' };
+  if (d.participa && !d.evaluadorId && !c.lider_id) return { ok: false as const, error: 'Elige quién lo evalúa' };
+  if (d.evaluadorId && !(await responsableValido(supabase, perfil.empresa_id, d.evaluadorId)))
+    return { ok: false as const, error: 'Quien evalúa debe ser un colaborador de la empresa' };
+
+  const { error } = await supabase
+    .from('colaboradores')
+    .update({ participa_encuentro: d.participa, evaluador_encuentro_id: d.participa ? d.evaluadorId : null })
+    .eq('id', d.colaboradorId);
+  if (error) return { ok: false as const, error: error.message };
+  revalidatePath(`/espiral-crecimiento/externos/${d.colaboradorId}`);
+  return { ok: true as const };
+}
+
 const SeguimientoSchema = z.object({
   colaboradorId: z.string().uuid(),
   fecha: z.string().min(1),

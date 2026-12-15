@@ -2784,6 +2784,8 @@ export type Database = {
           entidad_externa: string | null
           eps: string | null
           es_externo: boolean
+          participa_encuentro: boolean
+          evaluador_encuentro_id: string | null
           estado: Database["public"]["Enums"]["estado_colaborador"]
           fecha_fin_vinculo: string | null
           fecha_ingreso: string
@@ -2817,6 +2819,8 @@ export type Database = {
           entidad_externa?: string | null
           eps?: string | null
           es_externo?: boolean
+          participa_encuentro?: boolean
+          evaluador_encuentro_id?: string | null
           estado?: Database["public"]["Enums"]["estado_colaborador"]
           fecha_fin_vinculo?: string | null
           fecha_ingreso: string
@@ -2850,6 +2854,8 @@ export type Database = {
           entidad_externa?: string | null
           eps?: string | null
           es_externo?: boolean
+          participa_encuentro?: boolean
+          evaluador_encuentro_id?: string | null
           estado?: Database["public"]["Enums"]["estado_colaborador"]
           fecha_fin_vinculo?: string | null
           fecha_ingreso?: string
