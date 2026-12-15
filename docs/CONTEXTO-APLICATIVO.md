@@ -1,12 +1,12 @@
 # Contexto del aplicativo (para Claude)
 
-Sin claves ni datos personales: este repositorio es público. Última revisión: 2026-12-06. El estado y los pendientes están al inicio de `docs/PRUEBAS-PENDIENTES.md`.
+Sin claves ni datos personales: este repositorio es público. Última revisión: 2026-12-14. El estado y los pendientes están al inicio de `docs/PRUEBAS-PENDIENTES.md`.
 
 ## Piezas y dónde viven
 | Pieza | Dónde | Notas |
 |---|---|---|
 | Aplicativo Espiral (Next.js 14, React, Tailwind, Supabase) | GitHub `Flowando360/EspiralCrecimiento360` · Vercel `espiral-crecimiento-360` (equipo `flow-ando360`) · `https://espiral-crecimiento-360.vercel.app` | Despliega desde `main`. |
-| Base de datos y accesos de Espiral | Supabase, proyecto `dsunoydgabtfdypmnana` | Plan gratuito: sin respaldos, se pausa tras 7 días sin uso. Migraciones en `supabase/migrations/` (aplicadas hasta la 0148). |
+| Base de datos y accesos de Espiral | Supabase, proyecto `dsunoydgabtfdypmnana` | Plan gratuito: sin respaldos, se pausa tras 7 días sin uso. Migraciones en `supabase/migrations/` (aplicadas hasta la 0151). |
 | Guía del Flow (aplicativo aparte, el Ser) | GitHub `Flowando360/GuiaDelFlow` · Vercel `guia-del-flow` · `https://guia-del-flow.vercel.app` | **Una sola aplicación para todas las empresas.** Escribe directo en la base de Espiral. |
 | Círculo de Crecimiento (versión inicial) | GitHub `Flowando360/CirculoCrecimiento` · Vercel `circulo-crecimiento` (**pausado desde 2026-11-04**, responde 503) · Supabase `zmpggzrmsuudxyjtobzy` | **Va a borrarse** cuando Diana lo confirme. Ya se migró de allí todo lo de Mármoles y la Guía del Flow. |
 | Correos | Resend (remitente `notificaciones@flowando.com`) | La app envía por Resend; Supabase Auth también usa Resend por SMTP. |
@@ -34,6 +34,8 @@ Cuatro dimensiones por persona: **Ser** (esquema descriptivo de la Guía del Flo
 | Nexa, Procesos y Cumplimiento, Dotación, panel Proveedor, auditor externo, tareas programadas (cron) | **Sin probar a fondo** |
 
 ## Decisiones ya tomadas (no las reabras)
+- **Externos (2026-12-14):** se evalúan solo si Talento Humano activa su participación y elige evaluador (0151); autoevaluación + evaluador, sin pares, fuera de los indicadores de personal.
+- **Lo que se pida para una empresa se resuelve en la lógica, para todas.**
 - **El Ser es un esquema, no la Guía (2026-11-13):** TH y el líder nunca ven la Guía del Flow ni la carta; ven el esquema de lo que tiene relevancia laboral (título, descripción formal, cómo aprovechar, cómo acompañar). No hay consentimiento dentro de Espiral: la persona autoriza en la Guía del Flow al registrarse y puede revocar allí. Detalle y orden de publicación en `docs/PRUEBAS-PENDIENTES.md`.
 - Supresión de datos de un candidato: **manual** de Talento Humano. El histórico de candidatos **se conserva siempre**; quien vuelve a postularse se reconoce por documento o correo y no se duplica.
 - Planes gratuitos/Hobby por ahora.

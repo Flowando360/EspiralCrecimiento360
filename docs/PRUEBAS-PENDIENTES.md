@@ -2,11 +2,26 @@
 
 Reglas: se prueba solo en **CONVERGIA**; todo registro de prueba lleva el prefijo **PRU**; Mármoles recibirá datos reales después de comprobar que todo está OK.
 
-## ▶ Actualización (2026-12-14): aislamiento entre empresas — LEER PRIMERO
-- La Gerente de Mármoles veía 2 valoraciones de CONVERGIA (y CONVERGIA 2 de ella): la vista del organigrama cruzaba a los líderes sin jefe de todas las empresas. Ninguna tenía respuestas. El resto del ciclo de Mármoles está correcto.
-- Por revisar: dentro de una misma empresa, las vistas de indicadores y 360 siguen legibles por cualquier rol vía API.
-- **Hecho (2026-12-14):** 0149 y 0150 aplicadas y publicadas. 0150 cierra lo hallado al revisar el resto: el rol Talento Humano de una empresa podía leer documentos y avisos de otra, y había funciones y una ruta sin control. Auditoría de lectura por rol: sin cruces.
-- **Hecho (0151):** los externos pueden participar en el Encuentro de Crecimiento (ficha del externo → activar y elegir quién evalúa; autoevaluación + evaluador, sin pares ni indicadores de personal). En Mármoles quedó configurada la externa de Operaciones Internacionales con la Gerente; **falta generar su evaluación** en Ciclos → «Un colaborador». Falta verlo en navegador.
+## ▶ DÓNDE QUEDAMOS (2026-12-14) — LEER PRIMERO
+Todo publicado en `main`, despliegue correcto. Migraciones aplicadas hasta la **0151**.
+
+### Mezcla entre empresas (resuelto)
+- Síntoma: la Gerente de Mármoles veía 2 valoraciones de CONVERGIA (y CONVERGIA 2 de ella). Causa: la vista del organigrama cruzaba como pares a los líderes sin jefe de todas las empresas. Ninguna tenía respuestas; se borraron. El resto del ciclo estaba correcto.
+- **0149:** vistas filtradas por empresa, sin lectura sin sesión, candado de evaluador de la misma empresa.
+- **0150:** archivos, avisos y reconocimientos aislados por empresa; funciones internas no ejecutables por usuarios.
+- Código: firma de evidencias fuera de `'use server'`; `/api/nexa/disparadores` exige Talento Humano; la generación de ciclos lee el organigrama por tandas (se cortaba en 1000 filas).
+- Verificado: `node scripts/auditar-aislamiento.js` sin cruces en 10 perfiles y sin sesión. Las escrituras solo se revisaron por reglas. No se revisó si hubo consultas ajenas antes del arreglo.
+
+### Externos que se evalúan (0151)
+- Ficha del externo → «Participa en el Encuentro de Crecimiento» → elegir quién evalúa (por defecto el responsable). Autoevaluación + evaluador, ve su resultado, sin pares, fuera de los indicadores de personal (también en equipo, equidad e histórico).
+- En Mármoles quedó configurada la externa de Operaciones Internacionales con la Gerente.
+
+### Pendiente
+1. **Generar la evaluación de esa externa:** Ciclos → ciclo oct-dic 2026 → Generar → «Un colaborador». Luego confirmar que la Gerente la ve.
+2. Probar en navegador lo de externos y el aislamiento (solo compilación, simulación deshecha y auditoría por consulta).
+3. Dentro de una misma empresa, las vistas de indicadores y 360 siguen legibles por cualquier rol vía API (recomendado como siguiente).
+4. 5 personas vigentes de Mármoles sin evaluación en el ciclo: confirmar con Talento Humano.
+5. Siguen abiertos los del 2026-12-07 (abajo), entre ellos el saldo de la API de Anthropic, que hoy no se volvió a comprobar.
 
 ## Actualización (2026-12-07): esquema del Ser de Mármoles
 - **⚠️ URGENTE: la API de Anthropic respondió «saldo insuficiente»** (con la clave local de la Guía). Si es la misma cuenta de Vercel, están sin IA Gino, el Brief, la lectura de hoja de vida, las síntesis y la redacción del esquema para registros nuevos de la Guía. Diana debe recargar en la consola de Anthropic.
