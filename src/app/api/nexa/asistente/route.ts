@@ -23,6 +23,24 @@ function fragmentosDelManual(pregunta: string): string {
   return hallazgos.map((h) => `--- ${h.titulo} (${h.tipo === 'manual' ? 'manual' : h.tipo === 'faq' ? 'pregunta frecuente' : 'glosario'}) ---\n${h.texto.slice(0, 3000)}`).join('\n\n');
 }
 
+/**
+ * Respuesta de respaldo cuando la IA no está disponible (sin saldo, sin clave o caída del servicio):
+ * Gino contesta con lo más parecido del manual y las preguntas frecuentes, sin gastar IA.
+ */
+function respuestaDesdeManual(pregunta: string): string {
+  const hallazgos = recuperarParaIA(pregunta, 3).filter((h) => h.tipo !== 'glosario' || h.texto.length > 0);
+  if (hallazgos.length === 0) {
+    return 'Ahora mismo no puedo responder con IA y no encontré nada parecido en el manual. Búscalo en el Centro de Ayuda o consulta con Talento Humano.';
+  }
+  const mejor = hallazgos[0]!;
+  const otros = hallazgos.slice(1).map((h) => `• ${h.titulo}`).join('\n');
+  return (
+    `Mi parte de IA no está disponible en este momento, pero esto es lo que dice el manual:\n\n${mejor.titulo}\n${mejor.texto.slice(0, 1800)}` +
+    (otros ? `\n\nTambién te puede servir:\n${otros}` : '') +
+    '\n\n(Búscalo completo en el Centro de Ayuda.)'
+  );
+}
+
 const ROL_EN_PALABRAS: Record<string, string> = {
   admin_th: 'de Talento Humano',
   lider: 'líder de un equipo',
@@ -84,8 +102,7 @@ export async function POST(req: NextRequest) {
   let respuesta: string;
 
   if (!apiKey) {
-    respuesta =
-      'El asistente de IA aún no está configurado. Pide a Talento Humano que agregue ANTHROPIC_API_KEY en las variables de entorno del proyecto.';
+    respuesta = respuestaDesdeManual(pregunta);
   } else {
     try {
       const supabaseContexto = createClient();
@@ -176,7 +193,7 @@ Hoy es ${formatearFecha(hoyISO())}. ` +
         // Se deja en los logs del servidor (Vercel) para poder diagnosticar sin
         // exponerle el detalle técnico al colaborador que usa el asistente.
         console.error('Error de la API de Anthropic:', r.status, JSON.stringify(data));
-        respuesta = 'Hubo un problema consultando el asistente. Ya quedó registrado para revisión.';
+        respuesta = respuestaDesdeManual(pregunta);
       } else {
         // El modelo puede enviar un bloque de razonamiento antes del texto: se juntan solo los de texto.
         const texto = ((data?.content ?? []) as { type: string; text?: string }[])
@@ -189,7 +206,7 @@ Hoy es ${formatearFecha(hoyISO())}. ` +
       }
     } catch (e) {
       console.error('Error de red consultando Anthropic:', e);
-      respuesta = 'Hubo un error al consultar el asistente. Intenta de nuevo en un momento.';
+      respuesta = respuestaDesdeManual(pregunta);
     }
   }
 

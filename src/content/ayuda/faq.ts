@@ -482,6 +482,35 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
       'Entra con tu usuario de líder a Inicio → «Encuentros de Crecimiento pendientes» y abre la valoración de cada persona. Califica de 1 a 5, usa «Guardar avance» si quieres parar y «Enviar valoración» al terminar. Después, en Espiral 360° → Ciclos de Crecimiento → el ciclo, abre «Ver ficha» de la persona para ver el resultado y preparar el Brief y el Acuerdo.',
   },
   {
+    pregunta: '¿Cómo veo mi autoevaluación y mi resultado de evaluación personal? (líder o colaborador)',
+    respuesta:
+      'Tu autoevaluación: si todavía no la has enviado, está en Inicio → «Encuentros de Crecimiento pendientes»; ábrela, califica de 1 a 5, usa «Guardar avance» y al final «Enviar valoración». Una vez enviada queda en solo lectura.\n\n' +
+      'Tu resultado: entra a Mi Perfil (menú de arriba) y pulsa las tarjetas HACER o DEBER; te lleva a tu resultado con el índice, el semáforo y el detalle por bloque. También lo encuentras en Informes → «Encuentro 360° Integrado».\n\n' +
+      'Si no te aparece nada, es porque Talento Humano aún no ha generado tu Encuentro de Crecimiento en un ciclo abierto, o porque tu resultado todavía no tiene valoraciones enviadas (el resultado solo cuenta las valoraciones enviadas).',
+  },
+  {
+    pregunta: '¿Cómo veo las evaluaciones y los resultados de mis colaboradores? (líder)',
+    respuesta:
+      'Entra a Espiral 360° → Ciclos de Crecimiento y abre el ciclo (por ejemplo, el del trimestre actual). Ahí ves una tabla con tu equipo: el avance de cada persona, la etapa, los semáforos de Hacer y Deber y, en «Resultado», el enlace «Ver ficha» con el detalle. A la derecha tienes también el Brief, el Acuerdo y los Objetivos de cada persona.\n\n' +
+      'Si quieres solo ver quién está en tu equipo, ve a Espiral 360° → Colaboradores (el título dice «Mi equipo»). Un líder ve únicamente a las personas que tiene a cargo en el organigrama.\n\n' +
+      'Si falta alguien, avisa a Talento Humano: puede que no esté ligado a ti en el organigrama (Administración → Organigrama) o que su Encuentro aún no se haya generado.',
+  },
+  {
+    pregunta: '¿Por qué no veo la evaluación de uno de mis colaboradores o aparece sin resultado?',
+    respuesta:
+      'Hay tres causas frecuentes: 1) esa persona no está registrada a tu cargo en el organigrama (lo corrige Talento Humano en Administración → Organigrama); 2) Talento Humano todavía no le generó el Encuentro en el ciclo abierto; 3) las valoraciones aún no se han enviado. El resultado solo cuenta valoraciones enviadas: si tu valoración o la autoevaluación de la persona están en borrador, el semáforo sale vacío. Revisa el «Avance» de la persona en Ciclos de Crecimiento → el ciclo.',
+  },
+  {
+    pregunta: '¿Un líder puede ver las respuestas de la autoevaluación de su colaborador, o las valoraciones de sus pares?',
+    respuesta:
+      'Como líder ves el resultado de cada persona de tu equipo (índices, semáforos y detalle por bloque) en Ciclos de Crecimiento → el ciclo → «Ver ficha». Las valoraciones de los pares y de los colaboradores a cargo se combinan y se muestran agrupadas, no una por una, para cuidar la confidencialidad de quien evalúa. El detalle de las valoraciones individuales lo gestiona Talento Humano.',
+  },
+  {
+    pregunta: '¿Cuándo puede mi colaborador ver su propio resultado y qué hago después como líder?',
+    respuesta:
+      'Cada persona ve su resultado en Mi Perfil (tarjetas HACER y DEBER). Como líder, lo ideal es llegar al Encuentro de Crecimiento (la conversación) con el resultado ya revisado: abre «Ver ficha», prepara el Brief (solo lo ven tú y Talento Humano), conversa con la persona y registra el Acuerdo. Si el semáforo sale bajo, se arma un plan de desarrollo (PDI).',
+  },
+  {
     pregunta: '¿Cómo creo un usuario para que alguien pueda entrar?',
     respuesta:
       'Administración → Usuarios y roles → «Nuevo usuario». Elige la ficha del colaborador (si ya existe), escribe nombre, usuario y correo, escoge el rol y guarda. Copia la clave inicial y entrégasela: la persona puede cambiarla con el icono de la llave.',
