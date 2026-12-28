@@ -42,14 +42,26 @@ export default async function CicloDetallePage({ params }: { params: { id: strin
 
   if (!ciclo) notFound();
 
-  const { data: evaluaciones } = await supabase
+  const { data: evaluacionesDelCiclo } = await supabase
     .from('evaluaciones')
     .select(
       `id, porcentaje_avance, publicado,
-       colaborador:colaborador_evaluado_id(id, nombre_completo, cargo:cargos(nombre)),
+       colaborador:colaborador_evaluado_id(id, nombre_completo, lider_id, evaluador_encuentro_id, cargo:cargos(nombre)),
        resultado:resultados_evaluacion(indice_hacer, indice_deber, semaforo_hacer, semaforo_deber)`
     )
     .eq('ciclo_id', params.id);
+
+  // Un líder ve solo a su equipo, a sí mismo y a los externos que él evalúa (la base deja leer a toda la empresa).
+  const evaluaciones =
+    perfil?.rol === 'lider'
+      ? (evaluacionesDelCiclo ?? []).filter((e) => {
+          const c = primero(e.colaborador as any) as any;
+          return (
+            !!perfil.colaborador_id &&
+            (c?.id === perfil.colaborador_id || c?.lider_id === perfil.colaborador_id || c?.evaluador_encuentro_id === perfil.colaborador_id)
+          );
+        })
+      : evaluacionesDelCiclo;
 
   const idsEvaluaciones = (evaluaciones ?? []).map((e) => e.id);
   const { data: briefsGuardados } =

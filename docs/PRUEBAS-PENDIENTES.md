@@ -16,6 +16,12 @@ Todo publicado en `main`, despliegue correcto. Migraciones aplicadas hasta la **
 - Ficha del externo → «Participa en el Encuentro de Crecimiento» → elegir quién evalúa (por defecto el responsable). Autoevaluación + evaluador, ve su resultado, sin pares, fuera de los indicadores de personal (también en equipo, equidad e histórico).
 - En Mármoles quedó configurada la externa de Operaciones Internacionales con la Gerente.
 
+### Vista de líder probada en producción (2026-12-28, cuenta de líder de CONVERGIA)
+- Inicio, Mi equipo, Mi Perfil (tarjetas HACER/DEBER abren el resultado propio) y Planes de Desarrollo salen filtrados a su equipo.
+- **Hallazgo corregido:** en Ciclos → detalle, un líder veía a TODAS las personas del ciclo (16) con sus semáforos. Ahora la pantalla filtra a su equipo, a sí mismo y a los externos que evalúa. Es parche de pantalla: la base sigue dejando leer a cualquier líder de la empresa (punto 3 de abajo).
+- Selector «Equipo de Sin nombre» en Colaboradores (el jefe del líder, que no está en su lista): ya no se ofrece.
+- Gino: sin saldo de Anthropic responde ahora con el manual (`respuestaDesdeManual`); 5 preguntas frecuentes nuevas sobre ver la propia evaluación y la del equipo.
+
 ### Pendiente
 1. **Generar la evaluación de esa externa:** Ciclos → ciclo oct-dic 2026 → Generar → «Un colaborador». Luego confirmar que la Gerente la ve.
 2. Probar en navegador lo de externos y el aislamiento (solo compilación, simulación deshecha y auditoría por consulta).

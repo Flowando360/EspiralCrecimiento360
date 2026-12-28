@@ -37,7 +37,8 @@ export function ListaColaboradores({
   const lideres = useMemo(
     () =>
       Array.from(new Set(colaboradores.map((c) => c.liderId).filter(Boolean) as string[]))
-        .map((id) => ({ id, nombre: nombresPorId[id] ?? 'Sin nombre' }))
+        .filter((id) => !!nombresPorId[id]) // el jefe de quien consulta puede no estar en su lista: no se ofrece un «Sin nombre»
+        .map((id) => ({ id, nombre: nombresPorId[id]! }))
         .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
     [colaboradores, nombresPorId]
   );
