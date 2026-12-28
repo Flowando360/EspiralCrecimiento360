@@ -482,7 +482,7 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
       'Entra con tu usuario de líder a Inicio → «Encuentros de Crecimiento pendientes» y abre la valoración de cada persona. Califica de 1 a 5, usa «Guardar avance» si quieres parar y «Enviar valoración» al terminar. Después, en Espiral 360° → Ciclos de Crecimiento → el ciclo, abre «Ver ficha» de la persona para ver el resultado y preparar el Brief y el Acuerdo.',
   },
   {
-    pregunta: '¿Cómo veo mi autoevaluación y mi resultado de evaluación personal? (líder o colaborador)',
+    pregunta: '¿Cómo veo mi autoevaluación y mi resultado de evaluación personal?',
     respuesta:
       'Tu autoevaluación: si todavía no la has enviado, está en Inicio → «Encuentros de Crecimiento pendientes»; ábrela, califica de 1 a 5, usa «Guardar avance» y al final «Enviar valoración». Una vez enviada queda en solo lectura.\n\n' +
       'Tu resultado: entra a Mi Perfil (menú de arriba) y pulsa las tarjetas HACER o DEBER; te lleva a tu resultado con el índice, el semáforo y el detalle por bloque. También lo encuentras en Informes → «Encuentro 360° Integrado».\n\n' +

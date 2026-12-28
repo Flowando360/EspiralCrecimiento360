@@ -28,14 +28,15 @@ function fragmentosDelManual(pregunta: string): string {
  * Gino contesta con lo más parecido del manual y las preguntas frecuentes, sin gastar IA.
  */
 function respuestaDesdeManual(pregunta: string): string {
-  const hallazgos = recuperarParaIA(pregunta, 3).filter((h) => h.tipo !== 'glosario' || h.texto.length > 0);
+  const hallazgos = recuperarParaIA(pregunta, 4);
   if (hallazgos.length === 0) {
     return 'Ahora mismo no puedo responder con IA y no encontré nada parecido en el manual. Búscalo en el Centro de Ayuda o consulta con Talento Humano.';
   }
-  const mejor = hallazgos[0]!;
-  const otros = hallazgos.slice(1).map((h) => `• ${h.titulo}`).join('\n');
+  const principales = hallazgos.slice(0, 2);
+  const otros = hallazgos.slice(2).map((h) => `• ${h.titulo}`).join('\n');
   return (
-    `Mi parte de IA no está disponible en este momento, pero esto es lo que dice el manual:\n\n${mejor.titulo}\n${mejor.texto.slice(0, 1800)}` +
+    'Mi parte de IA no está disponible en este momento, pero esto es lo que dice el manual:\n\n' +
+    principales.map((h) => `${h.titulo}\n${h.texto.slice(0, 1600)}`).join('\n\n———\n\n') +
     (otros ? `\n\nTambién te puede servir:\n${otros}` : '') +
     '\n\n(Búscalo completo en el Centro de Ayuda.)'
   );
