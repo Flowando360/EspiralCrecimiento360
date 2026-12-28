@@ -27,7 +27,8 @@ Todo publicado en `main`, despliegue correcto. Migraciones aplicadas hasta la **
 2. Probar en navegador lo de externos y el aislamiento (solo compilación, simulación deshecha y auditoría por consulta).
 3. Dentro de una misma empresa, las vistas de indicadores y 360 siguen legibles por cualquier rol vía API (recomendado como siguiente).
 4. 5 personas vigentes de Mármoles sin evaluación en el ciclo: confirmar con Talento Humano.
-5. Siguen abiertos los del 2026-12-07 (abajo), entre ellos el saldo de la API de Anthropic, que hoy no se volvió a comprobar.
+5. Siguen abiertos los del 2026-12-07 (abajo). **El saldo de la API de Anthropic sigue agotado (comprobado el 2026-12-28):** Gino responde solo desde el manual («Mi parte de IA no está disponible…»); el Brief, la lectura de hoja de vida y las síntesis tampoco tienen IA. Diana debe recargar en la consola de Anthropic.
+6. **Vista de líder (2026-12-28):** probada en producción; ver la sección «Vista de líder probada» más abajo. Falta cerrar en la base (migración de reglas) que un líder pueda leer evaluaciones de toda su empresa: hoy solo se filtra en pantalla.
 
 ## Actualización (2026-12-07): esquema del Ser de Mármoles
 - **⚠️ URGENTE: la API de Anthropic respondió «saldo insuficiente»** (con la clave local de la Guía). Si es la misma cuenta de Vercel, están sin IA Gino, el Brief, la lectura de hoja de vida, las síntesis y la redacción del esquema para registros nuevos de la Guía. Diana debe recargar en la consola de Anthropic.
